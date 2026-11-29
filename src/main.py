@@ -209,6 +209,7 @@ def run_morning_strategy(now=None, plans_dir=PLANS_DIR, dry_run=False, deps=None
         "dry_run": dry_run,
         "equity": equity,
         "coverage": data_coverage,
+        "sizing": dict(strategy.LIVE_SIZING),
         "scanned": int(len(scored)),
         "candidates": [{"ticker": s, "gate": "long" if r["gate_long"] else "short",
                         "score": strategy._clean(r["score"]), "decision": r["decision"],

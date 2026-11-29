@@ -183,7 +183,7 @@ class MorningTest(unittest.TestCase):
         self.assertEqual((p["strategy"], p["strategy_name"], p["entry"], p["stop_k"]), ("v2", "A", "open", 0.75))
         self.assertEqual(len(p["model_sha256"]), 64)
         self.assertEqual([(t["ticker"], t["side"], t["qty"], t["order_id"]) for t in p["targets"]],
-                         [("AAA", "long", 30, "id-AAA")])
+                         [("AAA", "long", 100, "id-AAA")])                   # 10% of $100k at $100
         self.assertEqual({c["ticker"]: c["decision"] for c in p["candidates"]},
                          {"AAA": "selected", "BBB": "below threshold"})
         self.assertEqual((p["candidates"][1]["gap_percent"], p["candidates"][1]["sentiment_score"]), (0.2, 0.5))

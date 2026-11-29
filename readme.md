@@ -24,7 +24,7 @@ edge. Every result, including the negative ones, is published in this repository
 | Gates | Long: sector-adjusted gap up **and** positive fresh news. Short: gap down **and** negative news. No fresh news, no trade |
 | Model | Ridge regression (numpy, λ = 1) on 8 standardised features, predicting the **market-relative return** (stock − β × sector ETF) from the open to the close. A gated stock trades when the prediction agrees with its gate by more than **0.306%** |
 | Selection | At most 10 trades a day, 3 per sector, strongest prediction first; shorts only if Alpaca reports the stock shortable and easy to borrow |
-| Sizing | Equal risk: `equity × 0.06% ÷ ATR%`, at most 4% of equity per stock and 20% per day, whole shares |
+| Sizing | Equal risk: `equity × 0.25% ÷ ATR%`, kept between **5% and 10%** of equity per stock, at most 30% per day, whole shares (live from 30 Nov 2026; the research used 0.06%, max 4%, 20%: see "Changes after the freeze") |
 | Orders | A market order at the open with a **stop-loss at 0.75 × ATR** attached as an Alpaca OTO leg; everything closed just before the close. Costs: 5 bps per side in every "net" figure |
 
 ## How it was tested (and what it found)
@@ -55,6 +55,17 @@ edge. Every result, including the negative ones, is published in this repository
 5. **Live confirmation** (now): the model is frozen (no retraining). Success is judged after the later of 60 sessions
    and 150 trades: primary, the IC over **every gated stock, traded or not**, is > 0 with t > 2; secondary, the mean net
    return per trade is > 0. Progress is in `data/confirmation.json`.
+
+## Changes after the freeze
+
+The model, the features, the gates, the threshold, the entry and the stop are exactly as pre-registered. Changes made
+since, each in a dated commit:
+
+| Date | Change | Effect on the pre-registered test |
+|---|---|---|
+| 29 Nov 2026 | Exit job waits for slow stop-loss cancels and retries closing orders; workflows check out the current branch tip; the safety net leaves an already-queued late exit alone | none: execution fixes (the 23-25 Nov trades were closed the next morning) |
+| 29 Nov 2026 | Confirmation judges each trade at the close (`performance_pct_net_close`), not at a late exit's next-morning price | keeps the secondary criterion as pre-registered |
+| 30 Nov 2026 | **Live sizing raised** (user decision): `equity × 0.25% ÷ ATR%`, between 5% and 10% of equity per stock, at most 30% per day (was 0.06%, max 4%, 20%). Each plan and target records the sizing it used (`sizing`) | none on the criteria (IC and mean net return **per trade** do not depend on size); gains, losses and drawdowns are about 4-6x larger. The frozen model file still records the research sizing and is unchanged, so its hash still matches |
 
 ## Daily lifecycle
 

@@ -13,9 +13,13 @@ import pandas as pd
 
 MAX_TRADES = 10
 MAX_PER_SECTOR = 3
+# Research sizing (frozen with the model; the backtest, exploration and hold-out used it, so it must not change):
 RISK_PER_ATR = 0.0006   # R: the loss if the stock moves 1 ATR against us, as a share of equity
 MAX_STOCK = 0.04        # at most 4% of equity per stock
 MAX_DAY = 0.20          # at most 20% of equity per day
+# Live sizing, changed after the freeze on the user's decision (2026-11-29, effective 2026-11-30): larger positions,
+# 5-10% of equity per stock. The pre-registered criteria (IC, mean net return per trade) do not depend on size.
+LIVE_SIZING = {"risk_per_atr": 0.0025, "min_stock": 0.05, "max_stock": 0.10, "max_day": 0.30, "since": "2026-11-30"}
 LIVE_ENTRIES = {"open"}  # the frozen strategy enters at the open; the 09:35 breakout path is not built
 
 
@@ -57,9 +61,11 @@ def _shares(notional: float, price: float) -> int:
     return int(math.floor(notional / price + 1e-9))
 
 
-def position_size(atr_pct: float, ref_price: float, equity: float) -> int:
-    """Whole shares worth equity x R / ATR%, capped at 4% of equity (sized from the 08:55 reference price)."""
-    notional = min(equity * RISK_PER_ATR / (atr_pct / 100.0), MAX_STOCK * equity)
+def position_size(atr_pct: float, ref_price: float, equity: float, risk_per_atr: float = RISK_PER_ATR,
+                  min_stock: float = 0.0, max_stock: float = MAX_STOCK) -> int:
+    """Whole shares worth equity x R / ATR%, kept between min_stock and max_stock of equity (sized from the 08:55
+    reference price). Defaults = the research sizing; the live bot passes LIVE_SIZING."""
+    notional = min(max(equity * risk_per_atr / (atr_pct / 100.0), min_stock * equity), max_stock * equity)
     return _shares(notional, ref_price)
 
 
@@ -162,6 +168,7 @@ def choose_trades(table: pd.DataFrame, frozen: dict, equity: float, is_shortable
     scored.loc[gated.index[signal & ~gated["shortable"]], "decision"] = "hard to borrow"
     scored.loc[gated.index[signal & gated["shortable"]], "decision"] = "daily or sector limit"
 
+    live = LIVE_SIZING
     pool = gated.rename_axis("symbol").reset_index()
     chosen = fade_candidates(pool) if fade else select_candidates(pool, threshold)
     planned = []
@@ -170,12 +177,15 @@ def choose_trades(table: pd.DataFrame, frozen: dict, equity: float, is_shortable
         planned.append({
             "ticker": r["symbol"], "side": r["side"], "sector": r["sector"], "score": _clean(r["pred"]),
             "threshold": threshold, "ref_price": _clean(r["ref_price"]), "prev_close": _clean(r["prev_close"]),
-            "atr_pct": _clean(r["atr_pct"]), "qty": position_size(r["atr_pct"], r["ref_price"], equity),
+            "atr_pct": _clean(r["atr_pct"]),
+            "qty": position_size(r["atr_pct"], r["ref_price"], equity, live["risk_per_atr"], live["min_stock"],
+                                 live["max_stock"]),
             "stop_price": stop_price(r["ref_price"], sign, spec["stop_k"], r["atr_pct"]) if spec.get("stop_k") else None,
             "features": {f: _clean(r.get(f)) for f in TARGET_FEATURES},
+            "sizing": dict(live),
         })
     targets = []
-    for t in apply_day_cap(planned, equity):
+    for t in apply_day_cap(planned, equity, cap=live["max_day"]):
         if t["qty"] < 1:
             scored.loc[t["ticker"], "decision"] = "position too small"
             continue

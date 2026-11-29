@@ -99,7 +99,7 @@ class LiveChoiceTest(unittest.TestCase):
     def test_a_long_signal_becomes_a_sized_target_with_a_stop_below_the_reference_price(self):
         scored, targets = self.choose([stock("AAA", 1.0)])
         t = targets[0]
-        self.assertEqual((t["ticker"], t["side"], t["qty"]), ("AAA", "long", 30))   # 0.06% / 2% ATR = 3% of $100k
+        self.assertEqual((t["ticker"], t["side"], t["qty"]), ("AAA", "long", 100))  # 0.25% / 2% ATR = 12.5%, max 10%
         self.assertEqual(t["stop_price"], 98.5)                                    # 100 x (1 - 0.75 x 2%)
         self.assertAlmostEqual(t["score"], 0.01)
         self.assertEqual(scored.loc["AAA", "decision"], "selected")
@@ -136,12 +136,29 @@ class LiveChoiceTest(unittest.TestCase):
         self.assertEqual(targets, [])
         self.assertTrue((scored.decision == "below threshold").all())
 
-    def test_sizing_caps_each_stock_at_4_percent_and_the_day_at_20_percent(self):
-        _, one = self.choose([stock("AAA", 1.0, atr_pct=1.0)])
-        self.assertEqual(one[0]["qty"], 40)                                        # 6% wanted, capped at 4%
+    def test_live_sizing_keeps_each_stock_between_5_and_10_percent(self):
+        # live sizing from 2026-11-30 (user decision): 0.25% of equity per ATR, at least 5%, at most 10% per stock
+        _, calm = self.choose([stock("AAA", 1.0, atr_pct=1.0)])
+        self.assertEqual(calm[0]["qty"], 100)                                      # 25% wanted, capped at 10%
+        _, middle = self.choose([stock("AAA", 1.0, atr_pct=4.0)])
+        self.assertEqual(middle[0]["qty"], 62)                                     # 6.25% of $100k at $100
+        _, wild = self.choose([stock("AAA", 1.0, atr_pct=12.8)])
+        self.assertEqual(wild[0]["qty"], 50)                                       # 1.95% wanted, raised to 5%
+
+    def test_the_day_is_capped_at_30_percent_of_equity(self):
         rows = [stock(f"S{i}", 1.0 + i / 10, sector=f"sec{i}", atr_pct=1.0) for i in range(10)]
         _, targets = self.choose(rows)
-        self.assertEqual([t["qty"] for t in targets], [20] * 10)                 # 10 x 4% scaled to 20%
+        self.assertEqual([t["qty"] for t in targets], [30] * 10)                 # 10 x 10% scaled to 30%
+
+    def test_a_share_worth_more_than_10_percent_of_equity_is_skipped(self):
+        scored, targets = self.choose([stock("AAA", 1.0, ref=15_000.0)])
+        self.assertEqual(targets, [])
+        self.assertEqual(scored.loc["AAA", "decision"], "position too small")
+
+    def test_each_target_records_the_sizing_it_used(self):
+        _, targets = self.choose([stock("AAA", 1.0)])
+        self.assertEqual(targets[0]["sizing"], {"risk_per_atr": 0.0025, "min_stock": 0.05, "max_stock": 0.10,
+                                                "max_day": 0.30, "since": "2026-11-30"})
 
     def test_the_fade_trades_against_the_gap(self):
         _, targets = self.choose([stock("UP", 0.3), stock("DOWN", -2.0)], kind="fade")
