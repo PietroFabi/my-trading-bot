@@ -24,6 +24,10 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
+        with:
+          # The branch's CURRENT tip, not the commit from when this run was triggered: a run queued behind
+          # another (e.g. the 13:05 UTC morning retry) must see the plan that run committed (bug, 23-27 Nov 2026).
+          ref: ${{ github.ref_name }}
 
       - name: Setup Python
         uses: actions/setup-python@v7

@@ -167,7 +167,11 @@ def _late_exit_price(ticker: str, session_date: str, session_close: dt.datetime,
     """
     tagged = broker.existing_order(late_exit_order_id(session_date, ticker), client)
     if tagged is not None:
-        return float(tagged.filled_avg_price) if broker.status_of(tagged) == "filled" else None
+        if broker.status_of(tagged) == "filled":
+            return float(tagged.filled_avg_price)
+        if broker.status_of(tagged) not in broker.FINAL_STATUSES:
+            return None  # still queued: wait for its fill
+        # cancelled/expired: the position was closed some other way, so look for that fill below
     orders = client.get_orders(GetOrdersRequest(
         status=QueryOrderStatus.CLOSED, symbols=[ticker], side=OrderSide.BUY if side == "short" else OrderSide.SELL,
         after=session_close, until=session_close + dt.timedelta(days=5), direction="asc", limit=20))

@@ -31,6 +31,11 @@ FINAL_STATUSES = {"filled", "canceled", "expired", "rejected", "replaced"}
 # How long the exit job waits for its closing orders to fill before reporting a failure.
 FILL_TIMEOUT_S = 60
 CANCEL_POLLS = 10
+# Minutes before the close, Alpaca took 10-20 s to finish cancelling stop legs (23-25 Nov 2026); a closing order sent
+# while the leg still holds the shares is rejected. So all cancels are requested first, then waited for together.
+CANCEL_WAIT_S = 30
+SUBMIT_ATTEMPTS = 3
+SUBMIT_RETRY_S = 3
 
 
 def status_of(order) -> str:
@@ -151,48 +156,99 @@ def _stop_leg_id(client, target: dict):
     return str(legs[0].id) if legs else None
 
 
+def _status_or_none(client, order_id: str):
+    """The order's status, or None if the read failed (a timeout must not abort the exit)."""
+    try:
+        return status_of(client.get_order_by_id(order_id))
+    except Exception as e:
+        print(f"   could not read order {order_id} ({e}); will retry")
+        return None
+
+
+def _wait_until_final(client, order_ids: list, sleep=time.sleep, timeout_s: int = CANCEL_WAIT_S) -> dict:
+    """Poll several orders together until each is final (or the timeout). Returns {id: last status seen}."""
+    seen: dict = {oid: None for oid in order_ids}
+    for _ in range(timeout_s):
+        for oid, st in seen.items():
+            if st not in FINAL_STATUSES:
+                seen[oid] = _status_or_none(client, oid) or st
+        if all(st in FINAL_STATUSES for st in seen.values()):
+            break
+        sleep(1)
+    return seen
+
+
 def place_exit_orders(plan: dict, client=None, sleep=time.sleep) -> bool:
     """
     Close every position opened this session with a market order shortly before the close, then wait until each
     closing order has FILLED.
 
-    Per target: settle the entry remainder -> cancel the stop leg and wait until it is final -> if the stop filled,
-    the trade is already closed (exit_reason "stop"), nothing to send -> re-read the position -> close
-    min(filled, held on that side) shares: sell a long, buy back a short. Never more than is held on the trade's
-    side, so a position can never flip. Idempotent: a re-run finds the closing order by its client id.
-    Returns True only when every held position is closed.
+      1. per target: settle the entry remainder and request the stop leg's cancel (all of them first, so the waiting
+         below happens once, not once per trade)
+      2. wait until every stop leg is final (Alpaca can take 10-20 s minutes before the close)
+      3. per target: if the stop filled, the trade is already closed (exit_reason "stop"); else close
+         min(filled, held on that side): sell a long, buy back a short, retrying a rejected order (e.g. shares still
+         reserved by a slow cancel). Never more than is held on the trade's side, so a position can never flip.
+    Idempotent: a re-run finds the closing order by its client id. Returns True only when every position is closed.
     """
     client = client or trading_client
-    pending, all_ok = [], True
+    pending, all_ok, todo = [], True, []
     for target in plan["targets"]:
         if not target.get("order_id"):
             continue
-        ticker, sign = target["ticker"], side_sign(target)
-        cid = exit_order_id(plan["session_date"], ticker)
+        ticker = target["ticker"]
         try:
-            closing = existing_order(cid, client)
+            closing = existing_order(exit_order_id(plan["session_date"], ticker), client)
             if closing is not None:
                 print(f"↩️  {ticker}: exit order already placed ('{status_of(closing)}')")
                 pending.append((ticker, closing.id))
                 continue
             entry = _settle_entry(client, client.get_order_by_id(target["order_id"]), sleep)
-            filled = int(float(entry.filled_qty or 0))
             leg = _stop_leg_id(client, target)
-            if leg and _cancel_and_wait(client, leg, sleep) == "filled":
+            if leg and (_status_or_none(client, leg) or "") not in FINAL_STATUSES:
+                try:
+                    client.cancel_order_by_id(leg)
+                except APIError as e:
+                    print(f"   cancel of {ticker}'s stop leg refused ({e}); checking its status")
+            todo.append((target, int(float(entry.filled_qty or 0)), leg, status_of(entry)))
+        except Exception as e:
+            print(f"❌ ERROR preparing the exit for {ticker}: {e}")
+            all_ok = False
+
+    legs = _wait_until_final(client, [leg for _, _, leg, _ in todo if leg], sleep)
+    for target, filled, leg, entry_status in todo:
+        ticker, sign = target["ticker"], side_sign(target)
+        cid = exit_order_id(plan["session_date"], ticker)
+        try:
+            if leg and legs.get(leg) == "filled":
                 print(f"🛑 {ticker}: the stop-loss filled earlier, the trade is already closed")
                 continue
             if filled == 0:
-                print(f"⏭️  {ticker}: entry ended as '{status_of(entry)}' with no fill, nothing to close")
+                print(f"⏭️  {ticker}: entry ended as '{entry_status}' with no fill, nothing to close")
                 continue
-            qty = min(filled, sign * _held_qty(client, ticker))
-            if qty <= 0:
-                print(f"⏭️  {ticker}: no shares held on the trade's side any more, nothing to close")
-                continue
-            closing = client.submit_order(order_data=MarketOrderRequest(
-                symbol=ticker, qty=qty, side=OrderSide.SELL if sign > 0 else OrderSide.BUY,
-                time_in_force=TimeInForce.DAY, client_order_id=cid))
-            print(f"📤 {'SELL' if sign > 0 else 'BUY TO COVER'} SENT: {qty} {ticker} at market (Order ID: {closing.id})")
-            pending.append((ticker, closing.id))
+            for attempt in range(1, SUBMIT_ATTEMPTS + 1):
+                if leg and _status_or_none(client, leg) == "filled":
+                    print(f"🛑 {ticker}: the stop-loss filled while closing, the trade is already closed")
+                    break
+                qty = min(filled, sign * _held_qty(client, ticker))
+                if qty <= 0:
+                    print(f"⏭️  {ticker}: no shares held on the trade's side any more, nothing to close")
+                    break
+                try:
+                    closing = client.submit_order(order_data=MarketOrderRequest(
+                        symbol=ticker, qty=qty, side=OrderSide.SELL if sign > 0 else OrderSide.BUY,
+                        time_in_force=TimeInForce.DAY, client_order_id=cid))
+                except Exception as e:
+                    if attempt == SUBMIT_ATTEMPTS:
+                        raise
+                    print(f"   {ticker}: closing order rejected ({e}); retrying in {SUBMIT_RETRY_S}s")
+                    sleep(SUBMIT_RETRY_S)
+                    if leg:
+                        _wait_until_final(client, [leg], sleep, timeout_s=SUBMIT_RETRY_S)
+                    continue
+                print(f"📤 {'SELL' if sign > 0 else 'BUY TO COVER'} SENT: {qty} {ticker} at market (Order ID: {closing.id})")
+                pending.append((ticker, closing.id))
+                break
         except Exception as e:
             print(f"❌ ERROR placing exit for {ticker}: {e}")
             all_ok = False
@@ -235,17 +291,24 @@ def close_leftover_positions(client=None, plans_dir=PLANS_DIR, sleep=time.sleep)
     open orders (e.g. a stop leg) are cancelled first and confirmed final, then a market order (sell a long, buy
     back a short) executes at the open, tagged "<session>-<ticker>-late-exit" with the session that opened it, so
     the evaluator can replace that session's estimated exit with this real fill.
+    A late exit that an earlier run already queued (still open, or filled) is left alone: cancelling it and closing
+    untagged (what a second morning run did on 24 Nov 2026) loses the tag the evaluator looks for.
     Returns (symbols being closed, symbols that could not be closed).
     """
     client = client or trading_client
     closed, failed = [], []
     for pos in client.get_all_positions():
         try:
+            origin = origin_session(pos.symbol, plans_dir)
+            queued = existing_order(late_exit_order_id(origin, pos.symbol), client) if origin else None
+            if queued is not None and status_of(queued) not in FINAL_STATUSES - {"filled"}:
+                print(f"🧹 Leftover {pos.symbol} from {origin}: its late exit is already queued ('{status_of(queued)}')")
+                closed.append(pos.symbol)
+                continue
             for order in client.get_orders(filter=GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[pos.symbol])):
                 _cancel_and_wait(client, order.id, sleep)
-            origin = origin_session(pos.symbol, plans_dir)
             held = _held_qty(client, pos.symbol)
-            if origin and held and existing_order(late_exit_order_id(origin, pos.symbol), client) is None:
+            if origin and held and queued is None:
                 client.submit_order(order_data=MarketOrderRequest(
                     symbol=pos.symbol, qty=abs(held), side=OrderSide.SELL if held > 0 else OrderSide.BUY,
                     time_in_force=TimeInForce.DAY, client_order_id=late_exit_order_id(origin, pos.symbol)))

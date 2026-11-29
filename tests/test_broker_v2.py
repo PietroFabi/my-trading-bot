@@ -1,3 +1,4 @@
+import datetime as dt
 import itertools
 import os
 import subprocess
@@ -25,6 +26,7 @@ class FakeClient:
         self.orders, self.by_cid, self.positions = {}, {}, {}
         self.submitted, self.cancelled, self.closed = [], [], []
         self.legs_in_response, self.on_cancel = legs_in_response, {}
+        self.clock = dt.datetime(2026, 11, 20, 14, 0, tzinfo=dt.timezone.utc)   # tests move it forward
         self._ids = itertools.count(1)
 
     # orders
@@ -33,7 +35,8 @@ class FakeClient:
         oid = f"o{next(self._ids)}"
         parent = SimpleNamespace(id=oid, client_order_id=order_data.client_order_id, symbol=order_data.symbol,
                                  qty=order_data.qty, side=order_data.side, status="accepted", filled_qty="0",
-                                 filled_avg_price=None, order_class=order_data.order_class, legs=None, stop_price=None)
+                                 filled_avg_price=None, order_class=order_data.order_class, legs=None, stop_price=None,
+                                 submitted_at=self.clock)
         self.orders[oid] = parent
         if order_data.client_order_id:
             self.by_cid[order_data.client_order_id] = parent
@@ -68,9 +71,12 @@ class FakeClient:
             self.orders[oid].status = "canceled"
 
     def get_orders(self, filter=None):
-        wanted = set(filter.symbols or []) if filter is not None else None
-        return [o for o in self.orders.values() if o.status not in broker.FINAL_STATUSES
-                and (wanted is None or o.symbol in wanted)]
+        wanted = set(filter.symbols or []) if filter is not None and filter.symbols else None
+        closed = filter is not None and getattr(filter.status, "value", filter.status) == "closed"
+        side = getattr(getattr(filter, "side", None), "value", None)
+        return [o for o in self.orders.values()
+                if (o.status in broker.FINAL_STATUSES) == closed and (wanted is None or o.symbol in wanted)
+                and (side is None or getattr(o.side, "value", o.side) == side)]
 
     # positions
     def get_open_position(self, symbol):
@@ -248,6 +254,84 @@ class ExitTest(unittest.TestCase):
         c.submit_order = submit
 
 
+class SlowCancelClient(FakeClient):
+    """Like Alpaca minutes before the close: a cancel stays 'pending_cancel' for a while, and a closing order sent
+    while the stop leg still holds the shares is rejected (403 insufficient qty)."""
+
+    def __init__(self, reads_until_canceled=15, flaky_reads=0, flaky_submits=0):
+        super().__init__()
+        self.reads_until_canceled, self.flaky_reads, self.flaky_submits = reads_until_canceled, flaky_reads, flaky_submits
+        self.pending = {}
+
+    def cancel_order_by_id(self, oid):
+        self.cancelled.append(oid)
+        if self.orders[oid].status not in broker.FINAL_STATUSES:
+            self.orders[oid].status = "pending_cancel"
+            self.pending[oid] = self.reads_until_canceled
+
+    def get_order_by_id(self, oid, filter=None):
+        if self.flaky_reads:
+            self.flaky_reads -= 1
+            raise ConnectionError("read timed out")
+        if oid in self.pending:
+            self.pending[oid] -= 1
+            if self.pending[oid] <= 0:
+                self.orders[oid].status = "canceled"
+                del self.pending[oid]
+        return super().get_order_by_id(oid, filter)
+
+    def submit_order(self, order_data):
+        cid = order_data.client_order_id or ""
+        if cid.endswith("-exit"):
+            held = [o for o in self.orders.values() if o.symbol == order_data.symbol and o.status == "pending_cancel"]
+            if held or self.flaky_submits:
+                self.flaky_submits = max(0, self.flaky_submits - 1)
+                raise APIError('{"code": 40310000, "message": "insufficient qty available for order"}',
+                               http_error=SimpleNamespace(response=SimpleNamespace(status_code=403)))
+        return super().submit_order(order_data)
+
+
+class SlowCancelTest(unittest.TestCase):
+    def entered(self, client, *targets):
+        p = plan(*targets)
+        broker.place_entries(p, client=client)
+        for t in p["targets"]:
+            client.fill(client.orders[t["order_id"]], t["qty"], position_sign=1 if t["side"] == "long" else -1)
+        ExitTest.close_fills(client)
+        return p
+
+    def exits(self, c):
+        return [o.client_order_id for o in c.submitted if (o.client_order_id or "").endswith("-exit")]
+
+    def test_a_stop_cancel_that_takes_15_seconds_before_the_close_is_waited_for(self):
+        c = SlowCancelClient(reads_until_canceled=15)
+        p = self.entered(c, target("MCO"), target("DIS", side="short", stop=101.5))
+        self.assertTrue(broker.place_exit_orders(p, client=c, sleep=lambda s: None))
+        self.assertEqual(self.exits(c), [f"{DAY}-MCO-exit", f"{DAY}-DIS-exit"])
+
+    def test_a_rejected_closing_order_is_retried(self):
+        c = SlowCancelClient(reads_until_canceled=1, flaky_submits=1)
+        p = self.entered(c, target("GS", side="short", stop=101.5))
+        self.assertTrue(broker.place_exit_orders(p, client=c, sleep=lambda s: None))
+        self.assertEqual(self.exits(c), [f"{DAY}-GS-exit"])
+
+    def test_a_failed_status_read_while_waiting_does_not_abort_the_exit(self):
+        c = SlowCancelClient(reads_until_canceled=3)
+        p = self.entered(c, target("APP"))
+        c.flaky_reads = 0
+        original = c.get_order_by_id
+        calls = {"n": 0}
+
+        def flaky(oid, filter=None):
+            calls["n"] += 1
+            if c.orders[oid].status == "pending_cancel" and calls["n"] % 2:
+                raise ConnectionError("read timed out")
+            return original(oid, filter)
+        c.get_order_by_id = flaky
+        self.assertTrue(broker.place_exit_orders(p, client=c, sleep=lambda s: None))
+        self.assertEqual(self.exits(c), [f"{DAY}-APP-exit"])
+
+
 class LeftoverTest(unittest.TestCase):
     def test_a_leftover_short_has_its_orders_cancelled_then_is_bought_back_with_a_late_exit_id(self):
         import json
@@ -266,6 +350,29 @@ class LeftoverTest(unittest.TestCase):
         last = c.submitted[-1]
         self.assertEqual((last.side.value, last.qty, last.client_order_id), ("buy", 10, f"{DAY}-SSS-late-exit"))
         self.assertLess(c.cancelled.index(stop_leg), len(c.cancelled))
+
+
+class QueuedLateExitTest(unittest.TestCase):
+    def test_a_late_exit_already_queued_by_an_earlier_run_is_left_alone(self):
+        # 24 Nov: a second morning run cancelled the first run's late exits and closed the positions untagged.
+        import json
+        import tempfile
+        c = FakeClient()
+        p = plan(target("DIS", side="short"))
+        broker.place_entries(p, client=c)
+        c.fill(c.orders[p["targets"][0]["order_id"]], 10, position_sign=-1)
+        c.orders[p["targets"][0]["stop_order_id"]].status = "expired"            # the DAY stop expired at the close
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, f"{DAY}.json"), "w") as f:
+                json.dump(p, f)
+            broker.close_leftover_positions(client=c, plans_dir=d)                 # first run queues the late exit
+            late = c.by_cid[f"{DAY}-DIS-late-exit"]
+            n = len(c.submitted)
+            closed, failed = broker.close_leftover_positions(client=c, plans_dir=d)   # a second run
+        self.assertEqual((closed, failed), (["DIS"], []))
+        self.assertNotIn(late.id, c.cancelled)
+        self.assertEqual(late.status, "accepted")
+        self.assertEqual((len(c.submitted), c.closed), (n, []))
 
 
 class LightImportTest(unittest.TestCase):

@@ -183,6 +183,29 @@ class LateExitTest(unittest.TestCase):
         self.assertEqual(results[0]["by_side"]["short"]["pnl_usd"]["EOD"], 30.0)
 
 
+class CancelledLateExitTest(unittest.TestCase):
+    def test_a_missed_exit_closed_by_an_untagged_order_is_still_revised(self):
+        p = v2_plan(FRI, target("DIS", side="short", stop=101.5))
+        c = trade_day(p)                                                         # exit missed
+        e = ev2.evaluate_plan_v2(p, 100_000.0, c, bars_for(FRI, {"DIS": 98.0}))
+        c.clock = at(MON, 9, 0)
+        tagged = c.submit_order(broker.MarketOrderRequest(symbol="DIS", qty=10, side=broker.OrderSide.BUY,
+                                                          time_in_force=broker.TimeInForce.DAY,
+                                                          client_order_id=f"{FRI}-DIS-late-exit"))
+        tagged.status = "canceled"                                               # cancelled by a second run
+        c.clock = at(MON, 9, 1)
+        untagged = c.submit_order(broker.MarketOrderRequest(symbol="DIS", qty=10, side=broker.OrderSide.BUY,
+                                                            time_in_force=broker.TimeInForce.DAY))
+        c.fill(untagged, 10, price=97.0)
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, f"{FRI}.json"), "w") as f:
+                json.dump(p, f)
+            results = [e]
+            self.assertTrue(evaluator.revise_missed_exits(results, plans_dir=d, client=c))
+        t = results[0]["trades"][0]
+        self.assertEqual((t["exit_status"], t["exit_price"], t["pnl_usd"]["EOD"]), ("late", 97.0, 30.0))
+
+
 class PendingTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
