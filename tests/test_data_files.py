@@ -28,7 +28,8 @@ DOCUMENTED = {
 }
 RESULTS_V2_ENTRY = ["strategy", "strategy_name", "model_sha256", "score_thresholds", "costs_bps", "portfolio_curve_net",
                     "ending_balance_net", "by_side"]
-RESULTS_V2_TRADE = ["side", "score", "features", "stop_price", "exit_reason", "performance_pct_net", "pnl_usd_net"]
+RESULTS_V2_TRADE = ["side", "score", "features", "stop_price", "exit_reason", "performance_pct_net", "pnl_usd_net",
+                    "performance_pct_net_close"]
 CONFIRMATION = ["sessions", "trades", "required", "progress", "ic", "ic_t", "mean_net_per_trade_pct", "mean_net_t",
                 "primary_passed", "secondary_passed", "status", "first_session", "updated_after"]
 CANDIDATES_CSV = ["session_date", "symbol", "gate", "sector_etf", "beta", "score", "decision", "target", "traded"]

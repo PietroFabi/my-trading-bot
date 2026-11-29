@@ -211,6 +211,8 @@ def revise_missed_exits(results: list, plans_dir=PLANS_DIR, client=None) -> bool
             if "pnl_usd" in t:
                 t["pnl_usd"]["EOD"] = round(t["pnl_usd"]["EOD"] + d, 2)
             if "pnl_usd_net" in t:  # v2 trade: keep the net figures and the side totals consistent
+                # keep the at-the-close return the strategy is judged on (entries from before the field existed)
+                t.setdefault("performance_pct_net_close", t["performance_pct_net"]["EOD"])
                 t["pnl_usd_net"]["EOD"] = round(t["pnl_usd_net"]["EOD"] + d_net, 2)
                 t["performance_pct_net"]["EOD"] = round(t["pnl_usd_net"]["EOD"] / t["allocation_usd"] * 100, 2)
                 side = entry.get("by_side", {}).get(t.get("side", "long"))

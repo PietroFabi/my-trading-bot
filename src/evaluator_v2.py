@@ -135,6 +135,9 @@ def _evaluate_trade(target: dict, plan: dict, client, frame, late: bool = True) 
         "exit_reason": exit_reason,
         "performance_pct_net": {k: round(v / invested * 100, 2) for k, v in pnl_net.items()},
         "pnl_usd_net": _round(pnl_net),
+        # The pre-registered measure (net return at the close, or at the stop): never revised, unlike the EOD money
+        # figures above, which a late exit (closed next morning after a failed exit) replaces with the real price.
+        "performance_pct_net_close": round(pnl_net["EOD"] / invested * 100, 2),
         "bars_incomplete": incomplete,
     }
     return trade, pnl, pnl_net
@@ -274,7 +277,9 @@ def update_confirmation(results: list, candidates_dir: str, confirmation_file: s
     cands = cands.dropna(subset=["score", "target"])
     ic, ic_t = model.information_coefficient(cands["score"], cands["target"], cands["session_date"]) \
         if len(cands) else (float("nan"), float("nan"))
-    net = pd.Series([t["performance_pct_net"]["EOD"] / 100 for t in trades], dtype=float)
+    # judged at the close as pre-registered: a late exit's next-morning price is an execution failure, not the strategy
+    net = pd.Series([t.get("performance_pct_net_close", t["performance_pct_net"]["EOD"]) / 100 for t in trades],
+                    dtype=float)
     net_t = float(net.mean() / (net.std(ddof=1) / math.sqrt(len(net)))) if len(net) > 1 and net.std(ddof=1) > 0 else None
     complete = len(v2) >= req_sessions and len(trades) >= req_trades
     primary = bool(ic > 0 and ic_t > t_req) if complete else None

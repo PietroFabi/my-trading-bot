@@ -149,7 +149,7 @@ used for sizing), `coverage` (data coverage shares), `candidates` (every gated s
 
 **Confirmation** (`data/confirmation.json`): `sessions` and `trades` so far, `required` (60 sessions, 150 trades,
 IC t > 2), `progress` (0–1 each), `ic` and `ic_t` (daily rank correlation of score vs outcome over all gated stocks),
-`mean_net_per_trade_pct` and `mean_net_t`, `primary_passed` and `secondary_passed` (null until complete), `status`
+`mean_net_per_trade_pct` and `mean_net_t` (from `performance_pct_net_close`), `primary_passed` and `secondary_passed` (null until complete), `status`
 ("in progress" | "passed" | "failed"), `first_session`, `updated_after`.
 
 **Research files:**
@@ -216,7 +216,9 @@ and add the fields listed after the example.
   invested, gross and net P&L per horizon, return %).
 - Trade: `side` ("long" | "short"), `score` (the model's predicted market-relative return), `features` (the inputs),
   `stop_price` (planned), `exit_reason` ("close" | "stop": once the stop fills, every later horizon uses the stop
-  price), `performance_pct_net`, `pnl_usd_net`, `bars_incomplete` (true if the stock stopped trading during the
+  price), `performance_pct_net`, `pnl_usd_net`,
+  `performance_pct_net_close` (the net return at the close or the stop: what the pre-registered test judges; unlike
+  the EOD money figures it is never revised when a failed exit is closed the next morning), `bars_incomplete` (true if the stock stopped trading during the
   day, e.g. a halt; its horizons then use the last known price).
 - `rejected` lists every gated stock that was not traded (often ~40 a day) with its decision as the `reason`.
 

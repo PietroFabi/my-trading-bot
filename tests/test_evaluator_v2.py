@@ -160,6 +160,56 @@ class TradeTest(unittest.TestCase):
         json.dumps(self.evaluate(p, c, {"LLL": 101.0}), allow_nan=False)
 
 
+class AtTheCloseTest(unittest.TestCase):
+    """The pre-registered secondary criterion is the net return per trade AT THE CLOSE. A missed exit closed the next
+    morning changes the money (results.json) but must not change what the strategy is judged on."""
+
+    def missed_short(self):
+        p = v2_plan(FRI, target("SSS", side="short", stop=101.5))
+        c = trade_day(p)                                                          # exit missed: valued at the close
+        e = ev2.evaluate_plan_v2(p, 100_000.0, c, bars_for(FRI, {"SSS": 98.0}))
+        late = c.submit_order(broker.MarketOrderRequest(symbol="SSS", qty=10, side=broker.OrderSide.BUY,
+                                                        time_in_force=broker.TimeInForce.DAY,
+                                                        client_order_id=f"{FRI}-SSS-late-exit"))
+        c.fill(late, 10, price=103.0)                                             # bought back higher next morning
+        return p, c, e
+
+    def revise(self, p, c, results):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, f"{FRI}.json"), "w") as f:
+                json.dump(p, f)
+            evaluator.revise_missed_exits(results, plans_dir=d, client=c)
+
+    def test_a_new_trade_records_its_net_return_at_the_close(self):
+        _, _, e = self.missed_short()
+        t = e["trades"][0]
+        self.assertEqual(t["performance_pct_net_close"], t["performance_pct_net"]["EOD"])
+        self.assertEqual(t["performance_pct_net_close"], 1.9)                      # +2% gross - 0.10% costs
+
+    def test_a_late_revision_changes_the_money_but_keeps_the_return_at_the_close(self):
+        p, c, e = self.missed_short()
+        results = [e]
+        self.revise(p, c, results)
+        t = results[0]["trades"][0]
+        self.assertEqual((t["exit_status"], t["performance_pct"]["EOD"]), ("late", -3.0))
+        self.assertEqual(t["performance_pct_net_close"], 1.9)
+
+    def test_an_entry_written_before_the_field_existed_keeps_its_close_value_when_revised(self):
+        p, c, e = self.missed_short()
+        del e["trades"][0]["performance_pct_net_close"]                           # as in the 23-25 Nov entries
+        results = [e]
+        self.revise(p, c, results)
+        self.assertEqual(results[0]["trades"][0]["performance_pct_net_close"], 1.9)
+
+    def test_confirmation_judges_the_trade_at_the_close(self):
+        p, c, e = self.missed_short()
+        results = [e]
+        self.revise(p, c, results)
+        with tempfile.TemporaryDirectory() as d:
+            conf = ev2.update_confirmation(results, d, os.path.join(d, "c.json"), os.path.join(d, "none.json"))
+        self.assertEqual(conf["mean_net_per_trade_pct"], 1.9)
+
+
 class LateExitTest(unittest.TestCase):
     def test_a_missed_short_exit_is_revised_with_the_right_sign(self):
         p = v2_plan(FRI, target("SSS", side="short", stop=101.5))
