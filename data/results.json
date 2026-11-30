@@ -999,7 +999,7 @@
     {
         "date": "2026-11-23",
         "starting_balance": 99040.29,
-        "ending_balance": 99022.4,
+        "ending_balance": 99010.78,
         "portfolio_curve": {
             "Open": 99040.29,
             "1_min": 99029.85,
@@ -1007,7 +1007,7 @@
             "30_min": 99040.97,
             "1_hour": 99040.22,
             "5_hour": 99033.97,
-            "EOD": 99022.4
+            "EOD": 99010.78
         },
         "invested_usd": 4156.37,
         "sentiment_threshold": null,
@@ -1053,15 +1053,15 @@
                 "qty": 4.0,
                 "allocation_usd": 1905.63,
                 "open_price": 476.41,
-                "exit_price": 480.96,
-                "exit_status": "missed",
+                "exit_price": 477.63,
+                "exit_status": "late",
                 "performance_pct": {
                     "1_min": -0.3,
                     "10_min": -0.55,
                     "30_min": 0.03,
                     "1_hour": 0.95,
                     "5_hour": 1.05,
-                    "EOD": 0.96
+                    "EOD": 0.26
                 },
                 "pnl_usd": {
                     "1_min": -5.69,
@@ -1069,7 +1069,7 @@
                     "30_min": 0.49,
                     "1_hour": 18.17,
                     "5_hour": 20.09,
-                    "EOD": 18.21
+                    "EOD": 4.88
                 },
                 "side": "long",
                 "score": 0.003195749249264172,
@@ -1094,7 +1094,7 @@
                     "30_min": -0.07,
                     "1_hour": 0.85,
                     "5_hour": 0.95,
-                    "EOD": 0.86
+                    "EOD": 0.16
                 },
                 "pnl_usd_net": {
                     "1_min": -7.59,
@@ -1102,9 +1102,10 @@
                     "30_min": -1.42,
                     "1_hour": 16.26,
                     "5_hour": 18.17,
-                    "EOD": 16.3
+                    "EOD": 2.98
                 },
-                "bars_incomplete": false
+                "bars_incomplete": false,
+                "performance_pct_net_close": 0.86
             },
             {
                 "ticker": "DIS",
@@ -1139,15 +1140,15 @@
                 "qty": 19.0,
                 "allocation_usd": 2250.74,
                 "open_price": 118.46,
-                "exit_price": 120.36,
-                "exit_status": "missed",
+                "exit_price": 120.27,
+                "exit_status": "late",
                 "performance_pct": {
                     "1_min": -0.21,
                     "10_min": 0.23,
                     "30_min": 0.01,
                     "1_hour": -0.81,
                     "5_hour": -1.17,
-                    "EOD": -1.6
+                    "EOD": -1.53
                 },
                 "pnl_usd": {
                     "1_min": -4.75,
@@ -1155,7 +1156,7 @@
                     "30_min": 0.19,
                     "1_hour": -18.24,
                     "5_hour": -26.41,
-                    "EOD": -36.1
+                    "EOD": -34.39
                 },
                 "side": "short",
                 "score": -0.003112455626888124,
@@ -1180,7 +1181,7 @@
                     "30_min": -0.09,
                     "1_hour": -0.91,
                     "5_hour": -1.27,
-                    "EOD": -1.7
+                    "EOD": -1.63
                 },
                 "pnl_usd_net": {
                     "1_min": -7.0,
@@ -1188,9 +1189,10 @@
                     "30_min": -2.06,
                     "1_hour": -20.5,
                     "5_hour": -28.67,
-                    "EOD": -38.37
+                    "EOD": -36.66
                 },
-                "bars_incomplete": false
+                "bars_incomplete": false,
+                "performance_pct_net_close": -1.7
             }
         ],
         "rejected": [
@@ -1750,9 +1752,9 @@
             "30_min": 99036.81,
             "1_hour": 99036.05,
             "5_hour": 99029.79,
-            "EOD": 99018.22
+            "EOD": 99006.61
         },
-        "ending_balance_net": 99018.22,
+        "ending_balance_net": 99006.61,
         "by_side": {
             "long": {
                 "trades": 1,
@@ -1763,7 +1765,7 @@
                     "30_min": 0.49,
                     "1_hour": 18.17,
                     "5_hour": 20.09,
-                    "EOD": 18.21
+                    "EOD": 4.88
                 },
                 "pnl_usd_net": {
                     "1_min": -7.59,
@@ -1771,7 +1773,7 @@
                     "30_min": -1.42,
                     "1_hour": 16.26,
                     "5_hour": 18.17,
-                    "EOD": 16.3
+                    "EOD": 2.98
                 },
                 "return_pct": {
                     "1_min": -0.3,
@@ -1779,7 +1781,7 @@
                     "30_min": 0.03,
                     "1_hour": 0.95,
                     "5_hour": 1.05,
-                    "EOD": 0.96
+                    "EOD": 0.26
                 }
             },
             "short": {
@@ -1791,7 +1793,7 @@
                     "30_min": 0.19,
                     "1_hour": -18.24,
                     "5_hour": -26.41,
-                    "EOD": -36.1
+                    "EOD": -34.39
                 },
                 "pnl_usd_net": {
                     "1_min": -7.0,
@@ -1799,7 +1801,7 @@
                     "30_min": -2.06,
                     "1_hour": -20.5,
                     "5_hour": -28.67,
-                    "EOD": -38.37
+                    "EOD": -36.66
                 },
                 "return_pct": {
                     "1_min": -0.21,
@@ -1807,23 +1809,23 @@
                     "30_min": 0.01,
                     "1_hour": -0.81,
                     "5_hour": -1.17,
-                    "EOD": -1.6
+                    "EOD": -1.53
                 }
             }
         }
     },
     {
         "date": "2026-11-24",
-        "starting_balance": 99022.4,
-        "ending_balance": 99030.78,
+        "starting_balance": 99010.78,
+        "ending_balance": 99046.38,
         "portfolio_curve": {
-            "Open": 99022.4,
-            "1_min": 99019.86,
-            "10_min": 99022.03,
-            "30_min": 99018.68,
-            "1_hour": 99033.28,
-            "5_hour": 99030.05,
-            "EOD": 99030.78
+            "Open": 99010.78,
+            "1_min": 99008.24,
+            "10_min": 99010.41,
+            "30_min": 99007.06,
+            "1_hour": 99021.66,
+            "5_hour": 99018.43,
+            "EOD": 99046.38
         },
         "invested_usd": 814.54,
         "sentiment_threshold": null,
@@ -1869,15 +1871,15 @@
                 "qty": 1.0,
                 "allocation_usd": 814.54,
                 "open_price": 814.54,
-                "exit_price": 806.16,
-                "exit_status": "missed",
+                "exit_price": 778.94,
+                "exit_status": "late",
                 "performance_pct": {
                     "1_min": -0.31,
                     "10_min": -0.05,
                     "30_min": -0.46,
                     "1_hour": 1.34,
                     "5_hour": 0.94,
-                    "EOD": 1.03
+                    "EOD": 4.37
                 },
                 "pnl_usd": {
                     "1_min": -2.54,
@@ -1885,7 +1887,7 @@
                     "30_min": -3.72,
                     "1_hour": 10.88,
                     "5_hour": 7.65,
-                    "EOD": 8.38
+                    "EOD": 35.6
                 },
                 "side": "short",
                 "score": -0.0035678063118997705,
@@ -1910,7 +1912,7 @@
                     "30_min": -0.56,
                     "1_hour": 1.24,
                     "5_hour": 0.84,
-                    "EOD": 0.93
+                    "EOD": 4.27
                 },
                 "pnl_usd_net": {
                     "1_min": -3.36,
@@ -1918,9 +1920,10 @@
                     "30_min": -4.54,
                     "1_hour": 10.07,
                     "5_hour": 6.84,
-                    "EOD": 7.57
+                    "EOD": 34.8
                 },
-                "bars_incomplete": false
+                "bars_incomplete": false,
+                "performance_pct_net_close": 0.93
             }
         ],
         "rejected": [
@@ -2312,15 +2315,15 @@
         },
         "costs_bps": 5,
         "portfolio_curve_net": {
-            "Open": 99022.4,
-            "1_min": 99019.04,
-            "10_min": 99021.22,
-            "30_min": 99017.86,
-            "1_hour": 99032.47,
-            "5_hour": 99029.24,
-            "EOD": 99029.97
+            "Open": 99010.78,
+            "1_min": 99007.42,
+            "10_min": 99009.6,
+            "30_min": 99006.24,
+            "1_hour": 99020.85,
+            "5_hour": 99017.62,
+            "EOD": 99045.58
         },
-        "ending_balance_net": 99029.97,
+        "ending_balance_net": 99045.58,
         "by_side": {
             "long": {
                 "trades": 0,
@@ -2359,7 +2362,7 @@
                     "30_min": -3.72,
                     "1_hour": 10.88,
                     "5_hour": 7.65,
-                    "EOD": 8.38
+                    "EOD": 35.6
                 },
                 "pnl_usd_net": {
                     "1_min": -3.36,
@@ -2367,7 +2370,7 @@
                     "30_min": -4.54,
                     "1_hour": 10.07,
                     "5_hour": 6.84,
-                    "EOD": 7.57
+                    "EOD": 34.8
                 },
                 "return_pct": {
                     "1_min": -0.31,
@@ -2375,23 +2378,23 @@
                     "30_min": -0.46,
                     "1_hour": 1.34,
                     "5_hour": 0.94,
-                    "EOD": 1.03
+                    "EOD": 4.37
                 }
             }
         }
     },
     {
         "date": "2026-11-25",
-        "starting_balance": 99030.78,
-        "ending_balance": 99053.97,
+        "starting_balance": 99046.38,
+        "ending_balance": 99104.26,
         "portfolio_curve": {
-            "Open": 99030.78,
-            "1_min": 99036.07,
-            "10_min": 99017.39,
-            "30_min": 99032.81,
-            "1_hour": 99018.54,
-            "5_hour": 99057.92,
-            "EOD": 99053.97
+            "Open": 99046.38,
+            "1_min": 99051.67,
+            "10_min": 99032.99,
+            "30_min": 99048.41,
+            "1_hour": 99034.14,
+            "5_hour": 99073.52,
+            "EOD": 99104.26
         },
         "invested_usd": 734.53,
         "sentiment_threshold": null,
@@ -2413,15 +2416,15 @@
                 "qty": 2.0,
                 "allocation_usd": 734.53,
                 "open_price": 367.26,
-                "exit_price": 378.86,
-                "exit_status": "missed",
+                "exit_price": 396.2,
+                "exit_status": "late",
                 "performance_pct": {
                     "1_min": 0.72,
                     "10_min": -1.82,
                     "30_min": 0.28,
                     "1_hour": -1.67,
                     "5_hour": 3.69,
-                    "EOD": 3.16
+                    "EOD": 7.88
                 },
                 "pnl_usd": {
                     "1_min": 5.29,
@@ -2429,7 +2432,7 @@
                     "30_min": 2.03,
                     "1_hour": -12.24,
                     "5_hour": 27.14,
-                    "EOD": 23.19
+                    "EOD": 57.88
                 },
                 "side": "long",
                 "score": 0.003924123291640722,
@@ -2454,7 +2457,7 @@
                     "30_min": 0.18,
                     "1_hour": -1.77,
                     "5_hour": 3.59,
-                    "EOD": 3.06
+                    "EOD": 7.78
                 },
                 "pnl_usd_net": {
                     "1_min": 4.55,
@@ -2462,9 +2465,10 @@
                     "30_min": 1.29,
                     "1_hour": -12.97,
                     "5_hour": 26.39,
-                    "EOD": 22.44
+                    "EOD": 57.11
                 },
-                "bars_incomplete": false
+                "bars_incomplete": false,
+                "performance_pct_net_close": 3.06
             }
         ],
         "rejected": [
@@ -2874,15 +2878,15 @@
         },
         "costs_bps": 5,
         "portfolio_curve_net": {
-            "Open": 99030.78,
-            "1_min": 99035.33,
-            "10_min": 99016.66,
-            "30_min": 99032.07,
-            "1_hour": 99017.81,
-            "5_hour": 99057.17,
-            "EOD": 99053.22
+            "Open": 99046.38,
+            "1_min": 99050.93,
+            "10_min": 99032.26,
+            "30_min": 99047.67,
+            "1_hour": 99033.41,
+            "5_hour": 99072.77,
+            "EOD": 99103.49
         },
-        "ending_balance_net": 99053.22,
+        "ending_balance_net": 99103.49,
         "by_side": {
             "long": {
                 "trades": 1,
@@ -2893,7 +2897,7 @@
                     "30_min": 2.03,
                     "1_hour": -12.24,
                     "5_hour": 27.14,
-                    "EOD": 23.19
+                    "EOD": 57.88
                 },
                 "pnl_usd_net": {
                     "1_min": 4.55,
@@ -2901,7 +2905,7 @@
                     "30_min": 1.29,
                     "1_hour": -12.97,
                     "5_hour": 26.39,
-                    "EOD": 22.44
+                    "EOD": 57.11
                 },
                 "return_pct": {
                     "1_min": 0.72,
@@ -2909,7 +2913,7 @@
                     "30_min": 0.28,
                     "1_hour": -1.67,
                     "5_hour": 3.69,
-                    "EOD": 3.16
+                    "EOD": 7.88
                 }
             },
             "short": {
@@ -2944,16 +2948,16 @@
     },
     {
         "date": "2026-11-27",
-        "starting_balance": 99053.97,
-        "ending_balance": 99043.18,
+        "starting_balance": 99104.26,
+        "ending_balance": 99093.47,
         "portfolio_curve": {
-            "Open": 99053.97,
-            "1_min": 99043.7,
-            "10_min": 99058.1,
-            "30_min": 99054.05,
-            "1_hour": 99040.56,
-            "5_hour": 99033.81,
-            "EOD": 99043.18
+            "Open": 99104.26,
+            "1_min": 99093.99,
+            "10_min": 99108.39,
+            "30_min": 99104.34,
+            "1_hour": 99090.85,
+            "5_hour": 99084.1,
+            "EOD": 99093.47
         },
         "invested_usd": 3143.32,
         "sentiment_threshold": null,
@@ -3625,15 +3629,15 @@
         },
         "costs_bps": 5,
         "portfolio_curve_net": {
-            "Open": 99053.97,
-            "1_min": 99040.55,
-            "10_min": 99054.96,
-            "30_min": 99050.91,
-            "1_hour": 99037.41,
-            "5_hour": 99030.65,
-            "EOD": 99040.03
+            "Open": 99104.26,
+            "1_min": 99090.84,
+            "10_min": 99105.25,
+            "30_min": 99101.2,
+            "1_hour": 99087.7,
+            "5_hour": 99080.94,
+            "EOD": 99090.32
         },
-        "ending_balance_net": 99040.03,
+        "ending_balance_net": 99090.32,
         "by_side": {
             "long": {
                 "trades": 0,
