@@ -1,0 +1,585 @@
+{
+    "session_date": "2026-12-07",
+    "market_open": "2026-12-07T09:30:00-05:00",
+    "market_close": "2026-12-07T16:00:00-05:00",
+    "planned_at": "2026-12-07T08:55:55.730846-05:00",
+    "scan_as_of": "2026-12-07T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99172.75,
+    "coverage": {
+        "daily": 0.996,
+        "premarket": 0.753,
+        "news": 0.35,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "ABT",
+            "gate": "long",
+            "score": -0.0016409164505481757,
+            "decision": "below threshold",
+            "gap_percent": 0.6128503997688162,
+            "sentiment_score": 0.5636339923366904
+        },
+        {
+            "ticker": "ARE",
+            "gate": "short",
+            "score": 0.0012997582305957537,
+            "decision": "below threshold",
+            "gap_percent": -1.463907117617358,
+            "sentiment_score": -0.7589174136519432
+        },
+        {
+            "ticker": "ALL",
+            "gate": "long",
+            "score": -0.0007133107560918984,
+            "decision": "below threshold",
+            "gap_percent": 1.3650473091738835,
+            "sentiment_score": 0.23466365582266188
+        },
+        {
+            "ticker": "AMZN",
+            "gate": "long",
+            "score": -0.0014096098873134667,
+            "decision": "below threshold",
+            "gap_percent": 0.22002200220021528,
+            "sentiment_score": 0.715260457651122
+        },
+        {
+            "ticker": "AAPL",
+            "gate": "long",
+            "score": -0.0012428828080088684,
+            "decision": "below threshold",
+            "gap_percent": 0.31803856940468833,
+            "sentiment_score": 0.8322135417011716
+        },
+        {
+            "ticker": "BAC",
+            "gate": "short",
+            "score": -0.0028351279479306947,
+            "decision": "below threshold",
+            "gap_percent": -0.2136752136752018,
+            "sentiment_score": -0.8050120177993971
+        },
+        {
+            "ticker": "BA",
+            "gate": "short",
+            "score": -0.0008456623993494868,
+            "decision": "below threshold",
+            "gap_percent": -1.0561095049855584,
+            "sentiment_score": -0.4248082056896384
+        },
+        {
+            "ticker": "BSX",
+            "gate": "long",
+            "score": 0.0020779923533246585,
+            "decision": "below threshold",
+            "gap_percent": 0.9339559706470935,
+            "sentiment_score": 0.827861743979156
+        },
+        {
+            "ticker": "CVX",
+            "gate": "long",
+            "score": -0.0019974859499082656,
+            "decision": "below threshold",
+            "gap_percent": 0.7441948094766948,
+            "sentiment_score": 0.8346814395917385
+        },
+        {
+            "ticker": "KO",
+            "gate": "long",
+            "score": -0.002319610977333391,
+            "decision": "below threshold",
+            "gap_percent": 1.0698913497701579,
+            "sentiment_score": 0.9279410559684038
+        },
+        {
+            "ticker": "CMCSA",
+            "gate": "long",
+            "score": -0.0007344453702552356,
+            "decision": "below threshold",
+            "gap_percent": 1.0224948875255713,
+            "sentiment_score": 0.5468535963445902
+        },
+        {
+            "ticker": "CRWD",
+            "gate": "long",
+            "score": -0.0018216147531093527,
+            "decision": "below threshold",
+            "gap_percent": 0.6322247577718709,
+            "sentiment_score": 0.820881169541111
+        },
+        {
+            "ticker": "DAL",
+            "gate": "long",
+            "score": -0.0019874123297250646,
+            "decision": "below threshold",
+            "gap_percent": -0.3118253777884328,
+            "sentiment_score": 0.703465761616826
+        },
+        {
+            "ticker": "DASH",
+            "gate": "long",
+            "score": -0.0016871348963271322,
+            "decision": "below threshold",
+            "gap_percent": 0.3442441215940173,
+            "sentiment_score": 0.8852899391204119
+        },
+        {
+            "ticker": "EW",
+            "gate": "long",
+            "score": 0.0004464459347045402,
+            "decision": "below threshold",
+            "gap_percent": 1.1795300455094138,
+            "sentiment_score": 0.8592969364595561
+        },
+        {
+            "ticker": "FSLR",
+            "gate": "long",
+            "score": -0.0006243077512191837,
+            "decision": "below threshold",
+            "gap_percent": -1.0156354403314194,
+            "sentiment_score": 0.15578410029411316
+        },
+        {
+            "ticker": "FTNT",
+            "gate": "long",
+            "score": -0.000842012239763206,
+            "decision": "below threshold",
+            "gap_percent": 0.42075736325386526,
+            "sentiment_score": 0.269360285878556
+        },
+        {
+            "ticker": "GEV",
+            "gate": "short",
+            "score": 0.0012996208992683113,
+            "decision": "below threshold",
+            "gap_percent": -6.378236560235351,
+            "sentiment_score": -0.002550892723459835
+        },
+        {
+            "ticker": "HPE",
+            "gate": "short",
+            "score": -0.002547549168417847,
+            "decision": "below threshold",
+            "gap_percent": -3.3967979229770684,
+            "sentiment_score": -0.0037547569065780302
+        },
+        {
+            "ticker": "HD",
+            "gate": "long",
+            "score": -0.0025985469321955865,
+            "decision": "below threshold",
+            "gap_percent": 0.33633229630873895,
+            "sentiment_score": 0.46343478560447693
+        },
+        {
+            "ticker": "HUBB",
+            "gate": "long",
+            "score": -0.0017459145346281732,
+            "decision": "below threshold",
+            "gap_percent": 0.28677881901320035,
+            "sentiment_score": 0.7942999452352524
+        },
+        {
+            "ticker": "IBM",
+            "gate": "long",
+            "score": -0.001408594858752959,
+            "decision": "below threshold",
+            "gap_percent": 1.6222608181515774,
+            "sentiment_score": 0.8512619426473975
+        },
+        {
+            "ticker": "JCI",
+            "gate": "short",
+            "score": 0.0018662624338460897,
+            "decision": "below threshold",
+            "gap_percent": -3.375147272853285,
+            "sentiment_score": -0.06212684512138367
+        },
+        {
+            "ticker": "LLY",
+            "gate": "long",
+            "score": 0.0004983512918789703,
+            "decision": "below threshold",
+            "gap_percent": 1.2239566875223984,
+            "sentiment_score": 0.8044501175480002
+        },
+        {
+            "ticker": "MA",
+            "gate": "long",
+            "score": -0.0025506826895966206,
+            "decision": "below threshold",
+            "gap_percent": 0.6053647875939427,
+            "sentiment_score": 0.7368511863959085
+        },
+        {
+            "ticker": "MCD",
+            "gate": "long",
+            "score": -0.0020638403790896017,
+            "decision": "below threshold",
+            "gap_percent": 0.7518268690275498,
+            "sentiment_score": 0.07571241458115358
+        },
+        {
+            "ticker": "MU",
+            "gate": "short",
+            "score": -0.0004840947500264005,
+            "decision": "below threshold",
+            "gap_percent": -5.813665621389685,
+            "sentiment_score": -0.8508276231586933
+        },
+        {
+            "ticker": "MSFT",
+            "gate": "long",
+            "score": -0.0037821457712750887,
+            "decision": "below threshold",
+            "gap_percent": 0.5111111111111066,
+            "sentiment_score": 0.5635217123727736
+        },
+        {
+            "ticker": "MRNA",
+            "gate": "short",
+            "score": 0.001965167305170915,
+            "decision": "below threshold",
+            "gap_percent": -1.3183863582537314,
+            "sentiment_score": -0.05718814209103584
+        },
+        {
+            "ticker": "MS",
+            "gate": "short",
+            "score": -0.004980012504425532,
+            "decision": "selected",
+            "gap_percent": -0.5650382577987112,
+            "sentiment_score": -0.20080266599559687
+        },
+        {
+            "ticker": "OXY",
+            "gate": "long",
+            "score": -0.0014453283480055984,
+            "decision": "below threshold",
+            "gap_percent": 0.7148093841642167,
+            "sentiment_score": 0.07896488904953003
+        },
+        {
+            "ticker": "PLTR",
+            "gate": "long",
+            "score": -0.002058593802539321,
+            "decision": "below threshold",
+            "gap_percent": -1.3545413669064699,
+            "sentiment_score": 0.7595853041857482
+        },
+        {
+            "ticker": "PEP",
+            "gate": "long",
+            "score": -0.0008964170722968669,
+            "decision": "below threshold",
+            "gap_percent": 1.1000940869942966,
+            "sentiment_score": 0.6943007921800017
+        },
+        {
+            "ticker": "PFE",
+            "gate": "long",
+            "score": -0.0026469674293880478,
+            "decision": "below threshold",
+            "gap_percent": 0.625433125433128,
+            "sentiment_score": 0.14477748480788505
+        },
+        {
+            "ticker": "PG",
+            "gate": "long",
+            "score": -0.002090815623223431,
+            "decision": "below threshold",
+            "gap_percent": 1.0802820104616861,
+            "sentiment_score": 0.9202643316239119
+        },
+        {
+            "ticker": "QCOM",
+            "gate": "long",
+            "score": -0.0017178536957911977,
+            "decision": "below threshold",
+            "gap_percent": -1.444711983700686,
+            "sentiment_score": 0.30964800119081914
+        },
+        {
+            "ticker": "RDDT",
+            "gate": "short",
+            "score": 0.0006327558669726388,
+            "decision": "below threshold",
+            "gap_percent": -0.6058116849779305,
+            "sentiment_score": -0.8989461045712233
+        },
+        {
+            "ticker": "HOOD",
+            "gate": "short",
+            "score": -0.0001973892162564193,
+            "decision": "below threshold",
+            "gap_percent": -1.869968143643208,
+            "sentiment_score": -0.9210267793387175
+        },
+        {
+            "ticker": "CRM",
+            "gate": "long",
+            "score": -0.0018284744601186325,
+            "decision": "below threshold",
+            "gap_percent": 1.6811851523053978,
+            "sentiment_score": 0.46864686709693915
+        },
+        {
+            "ticker": "NOW",
+            "gate": "long",
+            "score": -0.0032022671314082354,
+            "decision": "below threshold",
+            "gap_percent": 1.2313521193464405,
+            "sentiment_score": 0.8761695651337504
+        },
+        {
+            "ticker": "SBUX",
+            "gate": "long",
+            "score": -0.003522858495033606,
+            "decision": "below threshold",
+            "gap_percent": 0.48459358142085573,
+            "sentiment_score": 0.9362526219338179
+        },
+        {
+            "ticker": "SMCI",
+            "gate": "short",
+            "score": -0.0014113055342746313,
+            "decision": "below threshold",
+            "gap_percent": -4.076640847941293,
+            "sentiment_score": -0.9385678777471185
+        },
+        {
+            "ticker": "SNPS",
+            "gate": "long",
+            "score": -0.002318941513008039,
+            "decision": "below threshold",
+            "gap_percent": 0.07873047115265486,
+            "sentiment_score": 0.40820750780403614
+        },
+        {
+            "ticker": "UBER",
+            "gate": "long",
+            "score": -0.0010269229454599477,
+            "decision": "below threshold",
+            "gap_percent": 0.12391573729864103,
+            "sentiment_score": 0.6138801798224449
+        },
+        {
+            "ticker": "UNH",
+            "gate": "short",
+            "score": -0.0016670584973428226,
+            "decision": "below threshold",
+            "gap_percent": 0.04694057874972124,
+            "sentiment_score": -0.6220978125929832
+        },
+        {
+            "ticker": "VLO",
+            "gate": "short",
+            "score": -0.0022896979525348716,
+            "decision": "below threshold",
+            "gap_percent": -0.007576182726298786,
+            "sentiment_score": -0.13487926125526428
+        },
+        {
+            "ticker": "VRT",
+            "gate": "short",
+            "score": -0.0006413971184159325,
+            "decision": "below threshold",
+            "gap_percent": -4.980682886081233,
+            "sentiment_score": -0.4038955476159796
+        },
+        {
+            "ticker": "V",
+            "gate": "long",
+            "score": -0.0023506223451634934,
+            "decision": "below threshold",
+            "gap_percent": 0.7007448314267695,
+            "sentiment_score": 0.6613878821954131
+        },
+        {
+            "ticker": "DIS",
+            "gate": "short",
+            "score": 4.1296881977213504e-05,
+            "decision": "below threshold",
+            "gap_percent": 0.207644389756223,
+            "sentiment_score": -0.9438709812238812
+        },
+        {
+            "ticker": "WM",
+            "gate": "long",
+            "score": -0.0020019074898265277,
+            "decision": "below threshold",
+            "gap_percent": 0.6914327796416098,
+            "sentiment_score": 0.3236544243991375
+        },
+        {
+            "ticker": "WFC",
+            "gate": "short",
+            "score": -0.004000681734152698,
+            "decision": "selected",
+            "gap_percent": 0.06204243702692125,
+            "sentiment_score": -0.4668082270399581
+        },
+        {
+            "ticker": "WDAY",
+            "gate": "long",
+            "score": -0.0022331842994855193,
+            "decision": "below threshold",
+            "gap_percent": 0.5763024435223585,
+            "sentiment_score": 0.7079905718564987
+        }
+    ],
+    "targets": [
+        {
+            "ticker": "MS",
+            "side": "short",
+            "sector": "Financials",
+            "score": -0.004980012504425532,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 168.94,
+            "prev_close": 169.9,
+            "atr_pct": 3.216252407944747,
+            "qty": 45,
+            "stop_price": 173.02,
+            "features": {
+                "gap_pct": -0.5650382577987112,
+                "excess_gap_pct": -0.9675035642682057,
+                "gap_atr": -0.30081705088763877,
+                "rvol": 0.17053876145454297,
+                "trend": -0.07918245966313375,
+                "dist_52w_high": -0.2725941872981701,
+                "news_today": -0.20080266599559687,
+                "baseline": 0.42468701414673743,
+                "surprise": -0.5292604985819752,
+                "news_volume": 0.7184649885442354,
+                "n_fresh": 11.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Morgan Stanley Upgrades American Assets Trust to Equalweight",
+                    "url": "https://www.marketscreener.com/news/morgan-stanley-upgrades-american-assets-trust-to-equalweight-from-underweight-ce7851d3db8af32c",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-07T06:32:57-05:00",
+                    "score": 0.8473,
+                    "price_move": false
+                },
+                {
+                    "headline": "Morgan Stanley Arranges Financing for CoreWeave",
+                    "url": "https://www.actuia.com/veille/2026-12-06/",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-06T09:02:43-05:00",
+                    "score": 0.0351,
+                    "price_move": false
+                },
+                {
+                    "headline": "Morgan Stanley Assumes Coverage of Wise plc",
+                    "url": "https://stockanalysis.com/quote/bst/Z4Z/",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-05T21:01:42-05:00",
+                    "score": 0.5606,
+                    "price_move": false
+                },
+                {
+                    "headline": "Morgan Stanley Downgrades Bank of America to Equal Weight",
+                    "url": "https://www.moomoo.com/hans/news/post/1006697171/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-05T21:01:42-05:00",
+                    "score": -0.5766,
+                    "price_move": false
+                },
+                {
+                    "headline": "Morgan Stanley Downgrades Bank of America to Hold",
+                    "url": "https://www.moomoo.com/hans/news/post/1006697171/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-05T09:01:25-05:00",
+                    "score": -0.2544,
+                    "price_move": false
+                }
+            ],
+            "order_id": "2e8cb041-ba38-4fbf-81e5-0b7cab7cc091",
+            "stop_order_id": "7bc1df1a-6d80-4f9b-8873-84b7c60876dd"
+        },
+        {
+            "ticker": "WFC",
+            "side": "short",
+            "sector": "Financials",
+            "score": -0.004000681734152698,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 80.64,
+            "prev_close": 80.59,
+            "atr_pct": 2.5490936213087916,
+            "qty": 120,
+            "stop_price": 82.18,
+            "features": {
+                "gap_pct": 0.06204243702692125,
+                "excess_gap_pct": -0.3145594429700332,
+                "gap_atr": -0.1234005061016659,
+                "rvol": 0.261684740565706,
+                "trend": -0.02356804510185695,
+                "dist_52w_high": -0.17512274959083474,
+                "news_today": -0.4668082270399581,
+                "baseline": 0.3782139717786278,
+                "surprise": -0.5070133192911516,
+                "news_volume": 0.13353139262452257,
+                "n_fresh": 3.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Wells Fargo Downgrades thredUP to Equalweight",
+                    "url": "https://www.marketscreener.com/news/wells-fargo-downgrades-thredup-to-equalweight-from-overweight-price-target-is-2-ce7851d3db88f022",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-07T06:32:47-05:00",
+                    "score": -0.415,
+                    "price_move": false
+                },
+                {
+                    "headline": "Wells Fargo Downgrades Carter's to Underweight",
+                    "url": "https://www.marketscreener.com/news/wells-fargo-downgrades-carter-s-to-underweight-from-equalweight-price-target-is-30-ce7851d3db88f123",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-07T06:32:47-05:00",
+                    "score": -0.5439,
+                    "price_move": false
+                },
+                {
+                    "headline": "Wells Fargo Technology Conference",
+                    "url": "https://www.barchart.com/press-releases/9140687/docusign-to-present-at-the-wells-fargo-technology-conference-on-december-7-2026",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-04T22:01:29-05:00",
+                    "score": 0.0034,
+                    "price_move": false
+                }
+            ],
+            "order_id": "6b05d48f-895a-436e-856c-2f8a25eed584",
+            "stop_order_id": "e2577552-1753-498d-84c5-dc0144bbe938"
+        }
+    ]
+}
