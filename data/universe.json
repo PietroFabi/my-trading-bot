@@ -1,5 +1,5 @@
 {
-    "fetched_on": "2026-12-01",
+    "fetched_on": "2026-12-09",
     "source": "wikipedia",
     "members": [
         {
@@ -43,12 +43,6 @@
             "yahoo": "AMD",
             "sector": "Information Technology",
             "sector_etf": "XLK"
-        },
-        {
-            "symbol": "AES",
-            "yahoo": "AES",
-            "sector": "Utilities",
-            "sector_etf": "XLU"
         },
         {
             "symbol": "AFL",
@@ -373,12 +367,6 @@
             "yahoo": "BBY",
             "sector": "Consumer Discretionary",
             "sector_etf": "XLY"
-        },
-        {
-            "symbol": "TECH",
-            "yahoo": "TECH",
-            "sector": "Health Care",
-            "sector_etf": "XLV"
         },
         {
             "symbol": "BIIB",
@@ -2367,6 +2355,12 @@
             "sector_etf": "XLF"
         },
         {
+            "symbol": "RKT",
+            "yahoo": "RKT",
+            "sector": "Financials",
+            "sector_etf": "XLF"
+        },
+        {
             "symbol": "ROK",
             "yahoo": "ROK",
             "sector": "Industrials",
@@ -2449,6 +2443,12 @@
             "yahoo": "NOW",
             "sector": "Information Technology",
             "sector_etf": "XLK"
+        },
+        {
+            "symbol": "SN",
+            "yahoo": "SN",
+            "sector": "Consumer Discretionary",
+            "sector_etf": "XLY"
         },
         {
             "symbol": "SHW",

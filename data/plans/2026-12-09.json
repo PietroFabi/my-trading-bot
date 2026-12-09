@@ -1,0 +1,373 @@
+{
+    "session_date": "2026-12-09",
+    "market_open": "2026-12-09T09:30:00-05:00",
+    "market_close": "2026-12-09T16:00:00-05:00",
+    "planned_at": "2026-12-09T08:56:10.027443-05:00",
+    "scan_as_of": "2026-12-09T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99384.71,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.652,
+        "news": 0.342,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "AMD",
+            "gate": "long",
+            "score": -0.002571728062055188,
+            "decision": "below threshold",
+            "gap_percent": -0.6110368531602073,
+            "sentiment_score": 0.020978134125471115
+        },
+        {
+            "ticker": "AKAM",
+            "gate": "short",
+            "score": 0.0021186343399232153,
+            "decision": "below threshold",
+            "gap_percent": -1.686850906530546,
+            "sentiment_score": -0.036286265790725365
+        },
+        {
+            "ticker": "GOOG",
+            "gate": "long",
+            "score": 0.0003523879413949233,
+            "decision": "below threshold",
+            "gap_percent": 0.06427194172677897,
+            "sentiment_score": 0.6487145544321758
+        },
+        {
+            "ticker": "AAPL",
+            "gate": "short",
+            "score": -0.005040745666163883,
+            "decision": "selected",
+            "gap_percent": -0.2118344866544275,
+            "sentiment_score": -0.8295199293062804
+        },
+        {
+            "ticker": "ADP",
+            "gate": "long",
+            "score": -0.0019585417284981948,
+            "decision": "below threshold",
+            "gap_percent": 0.40098225109570507,
+            "sentiment_score": 0.7848794497549535
+        },
+        {
+            "ticker": "CVX",
+            "gate": "long",
+            "score": -0.0019163962188628986,
+            "decision": "below threshold",
+            "gap_percent": -0.14120969639914716,
+            "sentiment_score": 0.10210070665925741
+        },
+        {
+            "ticker": "C",
+            "gate": "long",
+            "score": -0.0005549334302037357,
+            "decision": "below threshold",
+            "gap_percent": 0.12350035285815242,
+            "sentiment_score": 0.80805191167033
+        },
+        {
+            "ticker": "CMCSA",
+            "gate": "long",
+            "score": 0.0010265091611374763,
+            "decision": "below threshold",
+            "gap_percent": 0.10984987184181616,
+            "sentiment_score": 0.5736300693824887
+        },
+        {
+            "ticker": "DASH",
+            "gate": "short",
+            "score": -0.0012755067313084466,
+            "decision": "below threshold",
+            "gap_percent": -1.1721443346357163,
+            "sentiment_score": -0.2958075052473892
+        },
+        {
+            "ticker": "DHI",
+            "gate": "long",
+            "score": -0.002297012677711566,
+            "decision": "below threshold",
+            "gap_percent": 1.3932956269830488,
+            "sentiment_score": 0.8592028245329857
+        },
+        {
+            "ticker": "EME",
+            "gate": "long",
+            "score": 0.00022065762091371744,
+            "decision": "below threshold",
+            "gap_percent": 0.03545716620161343,
+            "sentiment_score": 0.33687731623649597
+        },
+        {
+            "ticker": "XOM",
+            "gate": "long",
+            "score": -0.003583981389096658,
+            "decision": "below threshold",
+            "gap_percent": -0.12596780140101682,
+            "sentiment_score": 0.06682698449542314
+        },
+        {
+            "ticker": "FIS",
+            "gate": "short",
+            "score": 0.00024887916426491214,
+            "decision": "below threshold",
+            "gap_percent": -0.833664152441449,
+            "sentiment_score": -0.49555184692144394
+        },
+        {
+            "ticker": "GEHC",
+            "gate": "short",
+            "score": 0.0019811838847861763,
+            "decision": "below threshold",
+            "gap_percent": -1.269035532994922,
+            "sentiment_score": -0.712291769683361
+        },
+        {
+            "ticker": "HPE",
+            "gate": "long",
+            "score": -0.0013481827167213258,
+            "decision": "below threshold",
+            "gap_percent": -1.0173802458668835,
+            "sentiment_score": 0.8058040319686296
+        },
+        {
+            "ticker": "HRL",
+            "gate": "short",
+            "score": -0.0005304567236070508,
+            "decision": "below threshold",
+            "gap_percent": -0.773195876288657,
+            "sentiment_score": -0.6875888556241989
+        },
+        {
+            "ticker": "IP",
+            "gate": "short",
+            "score": 0.0011225589816847735,
+            "decision": "below threshold",
+            "gap_percent": -0.9430894308943061,
+            "sentiment_score": -0.8040823936462402
+        },
+        {
+            "ticker": "INVH",
+            "gate": "short",
+            "score": 0.0015818412122688284,
+            "decision": "below threshold",
+            "gap_percent": -0.4722121322194073,
+            "sentiment_score": -0.7352388799190521
+        },
+        {
+            "ticker": "LRCX",
+            "gate": "long",
+            "score": -0.001078036710729266,
+            "decision": "below threshold",
+            "gap_percent": -1.2515545206784329,
+            "sentiment_score": 0.17137476801872253
+        },
+        {
+            "ticker": "LLY",
+            "gate": "long",
+            "score": -0.0011044069596185186,
+            "decision": "below threshold",
+            "gap_percent": 0.20363738501509854,
+            "sentiment_score": 0.7555116042494774
+        },
+        {
+            "ticker": "LULU",
+            "gate": "short",
+            "score": 0.006633398026679849,
+            "decision": "below threshold",
+            "gap_percent": -5.326674989596347,
+            "sentiment_score": -0.5980247624998163
+        },
+        {
+            "ticker": "MU",
+            "gate": "long",
+            "score": -0.0020000527631351063,
+            "decision": "below threshold",
+            "gap_percent": 0.28073366909719955,
+            "sentiment_score": 0.27037398895871173
+        },
+        {
+            "ticker": "NKE",
+            "gate": "short",
+            "score": -0.0017179519786857597,
+            "decision": "below threshold",
+            "gap_percent": -0.7562536358348027,
+            "sentiment_score": -0.664702700582896
+        },
+        {
+            "ticker": "NVDA",
+            "gate": "long",
+            "score": -0.002364319085742743,
+            "decision": "below threshold",
+            "gap_percent": 1.5170183274295423,
+            "sentiment_score": 0.2917481652765958
+        },
+        {
+            "ticker": "ORCL",
+            "gate": "long",
+            "score": -0.0008181368215867151,
+            "decision": "below threshold",
+            "gap_percent": -0.6997324552377115,
+            "sentiment_score": 0.3720159626914595
+        },
+        {
+            "ticker": "PANW",
+            "gate": "short",
+            "score": 0.0018740635353608737,
+            "decision": "below threshold",
+            "gap_percent": -2.0929294644562835,
+            "sentiment_score": -0.8691200930625201
+        },
+        {
+            "ticker": "PNW",
+            "gate": "long",
+            "score": 0.0006180265069359998,
+            "decision": "below threshold",
+            "gap_percent": 0.3449975357318724,
+            "sentiment_score": 0.6949306279420853
+        },
+        {
+            "ticker": "PHM",
+            "gate": "long",
+            "score": -0.0020175685785999405,
+            "decision": "below threshold",
+            "gap_percent": 1.9249512670565183,
+            "sentiment_score": 0.6587503738701344
+        },
+        {
+            "ticker": "O",
+            "gate": "long",
+            "score": -0.0023519333543729447,
+            "decision": "below threshold",
+            "gap_percent": 0.3374957813027324,
+            "sentiment_score": 0.9338579121977091
+        },
+        {
+            "ticker": "CRM",
+            "gate": "short",
+            "score": -0.001325712206296561,
+            "decision": "below threshold",
+            "gap_percent": -1.7068382593521614,
+            "sentiment_score": -0.6978302448987961
+        },
+        {
+            "ticker": "SNDK",
+            "gate": "short",
+            "score": -0.0013251024374528741,
+            "decision": "below threshold",
+            "gap_percent": -2.4218749999999845,
+            "sentiment_score": -0.9209366645663977
+        },
+        {
+            "ticker": "SNPS",
+            "gate": "long",
+            "score": -0.003241369431191417,
+            "decision": "below threshold",
+            "gap_percent": 4.147114170696264,
+            "sentiment_score": 0.823701374232769
+        },
+        {
+            "ticker": "VZ",
+            "gate": "short",
+            "score": 0.0007770490417308879,
+            "decision": "below threshold",
+            "gap_percent": -1.2645319192331361,
+            "sentiment_score": -0.42939624935388565
+        },
+        {
+            "ticker": "VMC",
+            "gate": "long",
+            "score": -0.0009672628024797361,
+            "decision": "below threshold",
+            "gap_percent": 0.7801545928455944,
+            "sentiment_score": 0.9281825423240662
+        },
+        {
+            "ticker": "WDC",
+            "gate": "long",
+            "score": -0.0004209416922368367,
+            "decision": "below threshold",
+            "gap_percent": -0.6096743936754634,
+            "sentiment_score": 0.8834995767101645
+        }
+    ],
+    "targets": [
+        {
+            "ticker": "AAPL",
+            "side": "short",
+            "sector": "Information Technology",
+            "score": -0.005040745666163883,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 353.3,
+            "prev_close": 354.05,
+            "atr_pct": 2.091098930777451,
+            "qty": 28,
+            "stop_price": 358.84,
+            "features": {
+                "gap_pct": -0.2118344866544275,
+                "excess_gap_pct": -0.10184838852621862,
+                "gap_atr": -0.04870567672680716,
+                "rvol": 0.19030718663915208,
+                "trend": 0.02353018544930019,
+                "dist_52w_high": -0.02086855305822677,
+                "news_today": -0.8295199293062804,
+                "baseline": 0.06590552817518662,
+                "surprise": -0.5372552744888801,
+                "news_volume": -0.048790164169432056,
+                "n_fresh": 3.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Apple Restores Services Following Brief Outage",
+                    "url": "https://www.moomoo.com/news/post/1007098324/apple-restores-certain-services-following-brief-outage",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-09T06:31:39-05:00",
+                    "score": -0.8705,
+                    "price_move": false
+                },
+                {
+                    "headline": "Apple Challenges EU's $2 Billion Antitrust Fine",
+                    "url": "https://www.morningstar.com/news/dow-jones/202612092088/apple-challenges-eus-2-billion-antitrust-fine",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-09T06:31:39-05:00",
+                    "score": -0.9195,
+                    "price_move": false
+                },
+                {
+                    "headline": "Apple Developing Robotic Smart Display Device",
+                    "url": "https://www.moomoo.com/news/post/1007026378/market-chatter-apple-pushing-to-introduce-robotic-homeview-next-year",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-08T20:01:20-05:00",
+                    "score": 0.0985,
+                    "price_move": false
+                }
+            ],
+            "order_id": "9cee4ed2-1afb-459b-8283-af53a2893e7a",
+            "stop_order_id": "9736e428-7c3a-4581-92f1-152f67cfac55"
+        }
+    ]
+}
