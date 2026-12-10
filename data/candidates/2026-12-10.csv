@@ -1,0 +1,37 @@
+session_date,symbol,gate,sector,sector_etf,beta,score,decision,gap_atr,news_today,surprise,target,traded
+2026-12-10,ADBE,short,Information Technology,XLK,0,0.00604351,below threshold,-1.44875,-0.797841,-0.390289,0.0323706,False
+2026-12-10,AMD,short,Information Technology,XLK,1.95446,-0.0028685,below threshold,-0.00151619,-0.185383,-0.243755,0.00247005,False
+2026-12-10,BAC,long,Financials,XLF,1.12857,-0.0011533,below threshold,0.0210887,0.0215762,-0.0726239,0.00777862,False
+2026-12-10,BIIB,long,Health Care,XLV,1.05268,-0.00238338,below threshold,0.617823,0.51787,-0.0564524,0.00287034,False
+2026-12-10,BMY,long,Health Care,XLV,1.04711,-0.00177371,below threshold,0.0770493,0.872038,0.104596,0.0044067,False
+2026-12-10,AVGO,long,Information Technology,XLK,1.20611,0.000393191,below threshold,0.668624,0.938721,0.590427,0.0293868,False
+2026-12-10,CCL,short,Consumer Discretionary,XLY,1.5867,-7.52544e-05,below threshold,-0.236984,-0.000161724,-0.175376,0.0099397,False
+2026-12-10,CIEN,short,Information Technology,XLK,1.77579,0.0040104,below threshold,-0.646854,-0.82617,-0.146121,-0.00353232,False
+2026-12-10,C,long,Financials,XLF,1.33973,-0.000217026,below threshold,0.00326994,0.707242,0.278551,0.00810313,False
+2026-12-10,CLX,long,Consumer Staples,XLP,1.17893,0.000828826,below threshold,0.306613,0.561893,-0.0635159,-0.0149722,False
+2026-12-10,KO,long,Consumer Staples,XLP,0.894657,-0.00343507,below threshold,0.0778729,0.0359941,-0.180379,-0.00107292,False
+2026-12-10,COHR,long,Information Technology,XLK,2.17901,0.000193792,below threshold,0.119938,0.0371174,-0.120469,0.0594528,False
+2026-12-10,CEG,short,Utilities,XLU,1.62317,0.00029961,below threshold,-0.23223,-0.574387,-0.261037,0.00336399,False
+2026-12-10,FCX,long,Materials,XLB,1.64505,-0.00145044,below threshold,0.0186938,0.610171,0.122001,0.00492115,False
+2026-12-10,GE,long,Industrials,XLI,1.30111,-0.00132309,below threshold,0.154953,0.533741,0.0801358,0.0111961,False
+2026-12-10,GEV,long,Industrials,XLI,1.91004,-0.00109312,below threshold,0.0231742,0.815516,0.15504,0.00372006,False
+2026-12-10,GS,short,Financials,XLF,1.30188,-8.0555e-05,below threshold,-0.00904404,-0.0375573,-0.0857916,0.00768153,False
+2026-12-10,HLT,short,Consumer Discretionary,XLY,0.550556,-0.00245834,below threshold,-0.109536,-0.730737,-0.59579,-0.000935481,False
+2026-12-10,HD,short,Consumer Discretionary,XLY,0.788179,0.00020191,below threshold,-0.218441,-0.795961,-0.372273,-0.00170629,False
+2026-12-10,HUM,short,Health Care,XLV,0.745559,0.000326764,below threshold,-0.0903824,-0.93355,-0.465696,0.00375272,False
+2026-12-10,INTC,short,Information Technology,XLK,1.96942,-0.00325597,selected,-0.0627357,-0.859185,-0.596652,0.0133174,True
+2026-12-10,JNJ,long,Health Care,XLV,0.850484,-0.0026517,below threshold,0.0159806,0.00189639,-0.190849,-0.0149492,False
+2026-12-10,JPM,short,Financials,XLF,1.19931,-0.00266685,below threshold,-0.0106135,-0.213073,-0.050416,0.000111917,False
+2026-12-10,MU,long,Information Technology,XLK,2.21357,-0.000894099,below threshold,0.168385,0.504454,0.110253,0.0406122,False
+2026-12-10,MSFT,short,Information Technology,XLK,0.380638,-0.00259068,below threshold,-0.123794,-0.0263879,-0.253825,-0.0143633,False
+2026-12-10,MRNA,long,Health Care,XLV,3,-0.000466877,below threshold,0.0333392,0.0768641,-0.0518772,0.0100602,False
+2026-12-10,MS,long,Financials,XLF,1.30053,-0.00188316,below threshold,0.0682133,0.348923,-0.0217483,,False
+2026-12-10,OXY,long,Energy,XLE,1.26315,-0.00237886,below threshold,0.0316337,0.294311,0.0872518,-0.00725676,False
+2026-12-10,ORCL,long,Information Technology,XLK,1.27319,0.000162951,below threshold,0.120628,0.801701,0.244824,0.0140715,False
+2026-12-10,PLTR,long,Information Technology,XLK,0.927618,-0.00118806,below threshold,0.0264693,0.880241,0.145337,-0.00860384,False
+2026-12-10,PANW,long,Information Technology,XLK,0.717774,6.92273e-05,below threshold,0.0775958,0.92717,0.188818,0.00095591,False
+2026-12-10,PFE,long,Health Care,XLV,0.750922,-0.00235583,below threshold,0.156442,0.839411,0.191206,-0.011978,False
+2026-12-10,RCL,short,Consumer Discretionary,XLY,1.23747,0.000568039,below threshold,-0.261624,-0.00285769,-0.0622575,0.00291602,False
+2026-12-10,SNDK,long,Information Technology,XLK,2.46884,-0.00146147,below threshold,0.0385671,0.00375429,0.0702886,0.00686876,False
+2026-12-10,TTWO,short,Communication Services,XLC,0.78226,1.16381e-06,below threshold,-0.126024,-0.787574,-0.392016,-0.0355165,False
+2026-12-10,UPS,short,Industrials,XLI,0.701187,0.00206907,below threshold,-0.612151,-0.627855,-0.416686,-0.000152528,False
