@@ -1,0 +1,373 @@
+{
+    "session_date": "2026-12-10",
+    "market_open": "2026-12-10T09:30:00-05:00",
+    "market_close": "2026-12-10T16:00:00-05:00",
+    "planned_at": "2026-12-10T08:56:09.129820-05:00",
+    "scan_as_of": "2026-12-10T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99388.78,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.696,
+        "news": 0.306,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "ADBE",
+            "gate": "short",
+            "score": 0.00604351459097181,
+            "decision": "below threshold",
+            "gap_percent": -6.198942815953867,
+            "sentiment_score": -0.7978406026959419
+        },
+        {
+            "ticker": "AMD",
+            "gate": "short",
+            "score": -0.002868498542213411,
+            "decision": "below threshold",
+            "gap_percent": -1.8476647253625744,
+            "sentiment_score": -0.1853826023770714
+        },
+        {
+            "ticker": "BAC",
+            "gate": "long",
+            "score": -0.0011533017062934161,
+            "decision": "below threshold",
+            "gap_percent": -0.7967269595176463,
+            "sentiment_score": 0.021576227620244026
+        },
+        {
+            "ticker": "BIIB",
+            "gate": "long",
+            "score": -0.00238338195380385,
+            "decision": "below threshold",
+            "gap_percent": 1.4396822770147422,
+            "sentiment_score": 0.5178700387477875
+        },
+        {
+            "ticker": "BMY",
+            "gate": "long",
+            "score": -0.0017737140990329988,
+            "decision": "below threshold",
+            "gap_percent": -0.5613472333600655,
+            "sentiment_score": 0.8720384733751417
+        },
+        {
+            "ticker": "AVGO",
+            "gate": "long",
+            "score": 0.0003931906808349385,
+            "decision": "below threshold",
+            "gap_percent": 2.582798621866811,
+            "sentiment_score": 0.9387209262451546
+        },
+        {
+            "ticker": "CCL",
+            "gate": "short",
+            "score": -7.525444575691323e-05,
+            "decision": "below threshold",
+            "gap_percent": -0.9395973154362469,
+            "sentiment_score": -0.00016172416508197784
+        },
+        {
+            "ticker": "CIEN",
+            "gate": "short",
+            "score": 0.004010396226056815,
+            "decision": "below threshold",
+            "gap_percent": -7.09933774834437,
+            "sentiment_score": -0.8261696621775627
+        },
+        {
+            "ticker": "C",
+            "gate": "long",
+            "score": -0.00021702572246918,
+            "decision": "below threshold",
+            "gap_percent": -0.9951132829853271,
+            "sentiment_score": 0.7072417786676444
+        },
+        {
+            "ticker": "CLX",
+            "gate": "long",
+            "score": 0.0008288262044905712,
+            "decision": "below threshold",
+            "gap_percent": -0.03480076561683809,
+            "sentiment_score": 0.5618930943310261
+        },
+        {
+            "ticker": "KO",
+            "gate": "long",
+            "score": -0.0034350651701871714,
+            "decision": "below threshold",
+            "gap_percent": -0.48917568692755653,
+            "sentiment_score": 0.03599408144312478
+        },
+        {
+            "ticker": "COHR",
+            "gate": "long",
+            "score": 0.00019379203651438465,
+            "decision": "below threshold",
+            "gap_percent": -0.8680843994018916,
+            "sentiment_score": 0.03711737506091595
+        },
+        {
+            "ticker": "CEG",
+            "gate": "short",
+            "score": 0.0002996098868684533,
+            "decision": "below threshold",
+            "gap_percent": -1.5846814130075937,
+            "sentiment_score": -0.5743869319558144
+        },
+        {
+            "ticker": "FCX",
+            "gate": "long",
+            "score": -0.0014504354798718757,
+            "decision": "below threshold",
+            "gap_percent": -0.16700686583782653,
+            "sentiment_score": 0.6101713590323925
+        },
+        {
+            "ticker": "GE",
+            "gate": "long",
+            "score": -0.0013230890352699657,
+            "decision": "below threshold",
+            "gap_percent": -0.7280711891829328,
+            "sentiment_score": 0.5337406964972615
+        },
+        {
+            "ticker": "GEV",
+            "gate": "long",
+            "score": -0.0010931175546411074,
+            "decision": "below threshold",
+            "gap_percent": -1.5495825972029253,
+            "sentiment_score": 0.8155156965367496
+        },
+        {
+            "ticker": "GS",
+            "gate": "short",
+            "score": -8.05550395976451e-05,
+            "decision": "below threshold",
+            "gap_percent": -1.005868587740899,
+            "sentiment_score": -0.03755727782845497
+        },
+        {
+            "ticker": "HLT",
+            "gate": "short",
+            "score": -0.0024583386277338315,
+            "decision": "below threshold",
+            "gap_percent": -0.2607737183106251,
+            "sentiment_score": -0.7307365557515
+        },
+        {
+            "ticker": "HD",
+            "gate": "short",
+            "score": 0.00020190963283312532,
+            "decision": "below threshold",
+            "gap_percent": -0.576122297644166,
+            "sentiment_score": -0.7959609515964985
+        },
+        {
+            "ticker": "HUM",
+            "gate": "short",
+            "score": 0.0003267636546517991,
+            "decision": "below threshold",
+            "gap_percent": -0.9363207547169905,
+            "sentiment_score": -0.9335495568811893
+        },
+        {
+            "ticker": "INTC",
+            "gate": "short",
+            "score": -0.0032559713181716113,
+            "decision": "selected",
+            "gap_percent": -2.3457862728062495,
+            "sentiment_score": -0.8591847651634987
+        },
+        {
+            "ticker": "JNJ",
+            "gate": "long",
+            "score": -0.0026516976340661817,
+            "decision": "below threshold",
+            "gap_percent": -0.5926926251031528,
+            "sentiment_score": 0.0018963906913995743
+        },
+        {
+            "ticker": "JPM",
+            "gate": "short",
+            "score": -0.0026668527904434407,
+            "decision": "below threshold",
+            "gap_percent": -0.924238063257532,
+            "sentiment_score": -0.21307326749863087
+        },
+        {
+            "ticker": "MU",
+            "gate": "long",
+            "score": -0.000894098775722156,
+            "decision": "below threshold",
+            "gap_percent": -0.6535151810358908,
+            "sentiment_score": 0.504453531774605
+        },
+        {
+            "ticker": "MSFT",
+            "gate": "short",
+            "score": -0.002590679601902896,
+            "decision": "below threshold",
+            "gap_percent": -0.7927668217257433,
+            "sentiment_score": -0.026387891426108798
+        },
+        {
+            "ticker": "MRNA",
+            "gate": "long",
+            "score": -0.000466876521922419,
+            "decision": "below threshold",
+            "gap_percent": -1.9811471481067322,
+            "sentiment_score": 0.07686406560242176
+        },
+        {
+            "ticker": "MS",
+            "gate": "long",
+            "score": -0.0018831622385557015,
+            "decision": "below threshold",
+            "gap_percent": -0.7658513417240553,
+            "sentiment_score": 0.3489228843606536
+        },
+        {
+            "ticker": "OXY",
+            "gate": "long",
+            "score": -0.0023788559123691703,
+            "decision": "below threshold",
+            "gap_percent": -0.42279411764705177,
+            "sentiment_score": 0.2943107221909265
+        },
+        {
+            "ticker": "ORCL",
+            "gate": "long",
+            "score": 0.00016295146055008954,
+            "decision": "below threshold",
+            "gap_percent": -0.352289884247603,
+            "sentiment_score": 0.8017014589065873
+        },
+        {
+            "ticker": "PLTR",
+            "gate": "long",
+            "score": -0.0011880646302315978,
+            "decision": "below threshold",
+            "gap_percent": -0.7483679210232963,
+            "sentiment_score": 0.8802406401373446
+        },
+        {
+            "ticker": "PANW",
+            "gate": "long",
+            "score": 6.92273049092471e-05,
+            "decision": "below threshold",
+            "gap_percent": -0.24568407660078284,
+            "sentiment_score": 0.9271702449768782
+        },
+        {
+            "ticker": "PFE",
+            "gate": "long",
+            "score": -0.0023558330757268734,
+            "decision": "below threshold",
+            "gap_percent": -0.21149101163201456,
+            "sentiment_score": 0.8394111953675747
+        },
+        {
+            "ticker": "RCL",
+            "gate": "short",
+            "score": 0.0005680394196268967,
+            "decision": "below threshold",
+            "gap_percent": -0.9544197663009513,
+            "sentiment_score": -0.0028576888144016266
+        },
+        {
+            "ticker": "SNDK",
+            "gate": "long",
+            "score": -0.0014614686235615948,
+            "decision": "below threshold",
+            "gap_percent": -1.8482123742239454,
+            "sentiment_score": 0.0037542935460805893
+        },
+        {
+            "ticker": "TTWO",
+            "gate": "short",
+            "score": 1.1638060708103488e-06,
+            "decision": "below threshold",
+            "gap_percent": -0.5571493908777203,
+            "sentiment_score": -0.7875743433833122
+        },
+        {
+            "ticker": "UPS",
+            "gate": "short",
+            "score": 0.0020690663103260336,
+            "decision": "below threshold",
+            "gap_percent": -2.0562390158172295,
+            "sentiment_score": -0.6278548911213875
+        }
+    ],
+    "targets": [
+        {
+            "ticker": "INTC",
+            "side": "short",
+            "sector": "Information Technology",
+            "score": -0.0032559713181716113,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 56.2,
+            "prev_close": 57.55,
+            "atr_pct": 7.925292933595218,
+            "qty": 88,
+            "stop_price": 59.54,
+            "features": {
+                "gap_pct": -2.3457862728062495,
+                "excess_gap_pct": -0.49719872029063916,
+                "gap_atr": -0.06273568995576428,
+                "rvol": 0.6077977333054063,
+                "trend": -0.2694695464991733,
+                "dist_52w_high": -0.6051984545135229,
+                "news_today": -0.8591847651634987,
+                "baseline": 0.3341201798705804,
+                "surprise": -0.5966524725170396,
+                "news_volume": 0.3566749439387324,
+                "n_fresh": 2.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Citigroup Adjusts Intel Price Target to $90",
+                    "url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-intel-to-90-from-100-keeps-buy-rating-ce7850dbd088f421",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-10T07:32:08-05:00",
+                    "score": -0.7411,
+                    "price_move": false
+                },
+                {
+                    "headline": "Intel Warns of Prolonged PC Industry Downturn",
+                    "url": "https://www.bigstocks.com/release/60892",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-09T20:01:18-05:00",
+                    "score": -0.9641,
+                    "price_move": false
+                }
+            ],
+            "order_id": "c65c3d84-586a-4db4-ad9b-8fb46cc75b52",
+            "stop_order_id": "f6b3f0af-e4a9-4ff7-bfa0-eeae1a8b7da9"
+        }
+    ]
+}
