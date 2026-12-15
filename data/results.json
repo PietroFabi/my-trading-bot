@@ -9920,5 +9920,625 @@
                 }
             }
         }
+    },
+    {
+        "date": "2026-12-15",
+        "starting_balance": 99926.96,
+        "ending_balance": 99986.22,
+        "portfolio_curve": {
+            "Open": 99926.96,
+            "1_min": 99735.15,
+            "10_min": 99768.44,
+            "30_min": 99860.25,
+            "1_hour": 99905.67,
+            "5_hour": 99844.71,
+            "EOD": 99986.22
+        },
+        "invested_usd": 22397.77,
+        "sentiment_threshold": null,
+        "trades": [
+            {
+                "ticker": "XOM",
+                "sentiment_score": -0.8601614688309002,
+                "gap_percent": -0.7802684652515879,
+                "headlines": [
+                    {
+                        "headline": "ExxonMobil Warns US Senators Windfall Tax Could Increase Energy Costs",
+                        "url": "https://www.marketscreener.com/news/exxonmobil-warns-us-senators-windfall-tax-could-increase-energy-costs-ce7850ded088f024",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-15T06:32:17-05:00",
+                        "score": -0.9186,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Former ExxonMobil Upstream President Liam Mallon Joins MoreThan Capital Advisory Board",
+                        "url": "https://www.prnewswire.com/news-releases/morethan-capital-appoints-liam-mallon-former-president-of-exxonmobil-upstream-to-its-global-advisory-board-302966353.html",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-14T17:31:43-05:00",
+                        "score": 0.0199,
+                        "price_move": false
+                    }
+                ],
+                "qty": 66.0,
+                "allocation_usd": 9784.5,
+                "open_price": 148.25,
+                "exit_price": 146.79,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": -0.98,
+                    "10_min": -1.01,
+                    "30_min": -1.27,
+                    "1_hour": -0.76,
+                    "5_hour": 0.15,
+                    "EOD": 0.99
+                },
+                "pnl_usd": {
+                    "1_min": -96.36,
+                    "10_min": -99.01,
+                    "30_min": -124.74,
+                    "1_hour": -73.92,
+                    "5_hour": 14.52,
+                    "EOD": 96.48
+                },
+                "side": "short",
+                "score": -0.004244218204138957,
+                "features": {
+                    "gap_pct": -0.7802684652515879,
+                    "excess_gap_pct": -0.06937715006598377,
+                    "gap_atr": -0.028244960414750536,
+                    "rvol": 0.6585460452291989,
+                    "trend": -0.10935706323475813,
+                    "dist_52w_high": -0.20397877984084878,
+                    "news_today": -0.8601614688309002,
+                    "baseline": 0.26422762543081646,
+                    "surprise": -0.5621945471308583,
+                    "news_volume": 0.3331444465285383,
+                    "n_fresh": 2.0
+                },
+                "stop_price": 152.81,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": -1.09,
+                    "10_min": -1.11,
+                    "30_min": -1.38,
+                    "1_hour": -0.86,
+                    "5_hour": 0.05,
+                    "EOD": 0.89
+                },
+                "pnl_usd_net": {
+                    "1_min": -106.19,
+                    "10_min": -108.84,
+                    "30_min": -134.59,
+                    "1_hour": -83.74,
+                    "5_hour": 4.74,
+                    "EOD": 86.74
+                },
+                "performance_pct_net_close": 0.89,
+                "bars_incomplete": false
+            },
+            {
+                "ticker": "MS",
+                "sentiment_score": -0.8438653190375562,
+                "gap_percent": 0.33659539986286013,
+                "headlines": [
+                    {
+                        "headline": "Morgan Stanley Acts as Joint Book-Running Manager for Erasca Offering",
+                        "url": "https://www.globenewswire.com/news-release/2026/12/14/3421193/0/en/erasca-announces-proposed-public-offering-of-300-million-of-common-stock.html",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-14T16:32:03-05:00",
+                        "score": 0.014,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Morgan Stanley Adjusts Price Target on MetLife",
+                        "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-metlife-to-110-from-120-ce7850deda89f124",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-14T16:32:03-05:00",
+                        "score": -0.8877,
+                        "price_move": false
+                    }
+                ],
+                "qty": 48.0,
+                "allocation_usd": 7698.07,
+                "open_price": 160.38,
+                "exit_price": 158.69,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": 0.02,
+                    "10_min": 0.03,
+                    "30_min": 0.35,
+                    "1_hour": 0.72,
+                    "5_hour": 0.77,
+                    "EOD": 1.05
+                },
+                "pnl_usd": {
+                    "1_min": 1.27,
+                    "10_min": 2.23,
+                    "30_min": 26.95,
+                    "1_hour": 55.51,
+                    "5_hour": 59.35,
+                    "EOD": 80.87
+                },
+                "side": "short",
+                "score": -0.003163345177142208,
+                "features": {
+                    "gap_pct": 0.33659539986286013,
+                    "excess_gap_pct": -0.2530662214860806,
+                    "gap_atr": -0.0789505679361,
+                    "rvol": 0.4376345532831001,
+                    "trend": -0.10705667641136307,
+                    "dist_52w_high": -0.3069106566200215,
+                    "news_today": -0.8438653190375562,
+                    "baseline": 0.33627284875015934,
+                    "surprise": -0.5900690838938578,
+                    "news_volume": -0.7576857016975165,
+                    "n_fresh": 2.0
+                },
+                "stop_price": 164.84,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": -0.08,
+                    "10_min": -0.07,
+                    "30_min": 0.25,
+                    "1_hour": 0.62,
+                    "5_hour": 0.67,
+                    "EOD": 0.95
+                },
+                "pnl_usd_net": {
+                    "1_min": -6.43,
+                    "10_min": -5.47,
+                    "30_min": 19.27,
+                    "1_hour": 47.84,
+                    "5_hour": 51.68,
+                    "EOD": 73.21
+                },
+                "performance_pct_net_close": 0.95,
+                "bars_incomplete": false
+            },
+            {
+                "ticker": "AMD",
+                "sentiment_score": -0.5748020461196202,
+                "gap_percent": 0.9155446756425878,
+                "headlines": [
+                    {
+                        "headline": "DZ Bank Adjusts AMD Fair Value Target",
+                        "url": "https://www.finanzen.ch/analyse/amd-advanced-micro-devices--kaufen-1125449",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-15T07:31:48-05:00",
+                        "score": -0.8336,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Jefferies Maintains Buy Rating on AMD",
+                        "url": "https://www.moomoo.com/news/post/1007623525/jefferies-maintains-advanced-micro-devices-amdus-with-buy-rating-maintains",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-15T07:31:48-05:00",
+                        "score": 0.1883,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Stifel Maintains Buy Rating and $725 Price Target for AMD",
+                        "url": "https://www.moomoo.com/news/post/1007526069/stifel-maintains-advanced-micro-devices-amdus-with-buy-rating-maintains",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-14T17:31:36-05:00",
+                        "score": 0.0712,
+                        "price_move": false
+                    }
+                ],
+                "qty": 12.0,
+                "allocation_usd": 4915.2,
+                "open_price": 409.6,
+                "exit_price": 419.44,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": -1.97,
+                    "10_min": -1.26,
+                    "30_min": 0.63,
+                    "1_hour": -0.06,
+                    "5_hour": -3.18,
+                    "EOD": -2.4
+                },
+                "pnl_usd": {
+                    "1_min": -96.72,
+                    "10_min": -61.74,
+                    "30_min": 31.08,
+                    "1_hour": -2.88,
+                    "5_hour": -156.12,
+                    "EOD": -118.09
+                },
+                "side": "short",
+                "score": -0.0031542848582669846,
+                "features": {
+                    "gap_pct": 0.9155446756425878,
+                    "excess_gap_pct": -0.536730670188853,
+                    "gap_atr": -0.059875780274365326,
+                    "rvol": 1.2375596510854603,
+                    "trend": -0.18719384709054665,
+                    "dist_52w_high": -0.37399015975217154,
+                    "news_today": -0.5748020461196202,
+                    "baseline": 0.012532006777104629,
+                    "surprise": -0.35240043173803487,
+                    "news_volume": 0.531879032963823,
+                    "n_fresh": 3.0
+                },
+                "stop_price": 439.96,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": -2.07,
+                    "10_min": -1.36,
+                    "30_min": 0.53,
+                    "1_hour": -0.16,
+                    "5_hour": -3.28,
+                    "EOD": -2.5
+                },
+                "pnl_usd_net": {
+                    "1_min": -101.68,
+                    "10_min": -66.69,
+                    "30_min": 26.18,
+                    "1_hour": -7.8,
+                    "5_hour": -161.11,
+                    "EOD": -123.06
+                },
+                "performance_pct_net_close": -2.5,
+                "bars_incomplete": false
+            }
+        ],
+        "rejected": [
+            {
+                "ticker": "ADBE",
+                "gap_percent": -0.6977992485238893,
+                "sentiment_score": -0.49847427755594254,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0005749794286964913
+            },
+            {
+                "ticker": "AMZN",
+                "gap_percent": 1.472678458622867,
+                "sentiment_score": 0.4672472432724999,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0011340321905871187
+            },
+            {
+                "ticker": "T",
+                "gap_percent": -0.44345898004435336,
+                "sentiment_score": -0.8679143878036878,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0018796560995885886
+            },
+            {
+                "ticker": "BAC",
+                "gap_percent": 0.3901943063714386,
+                "sentiment_score": -0.0635944753104827,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0015303220011500672
+            },
+            {
+                "ticker": "BLK",
+                "gap_percent": 0.6590565721000585,
+                "sentiment_score": 0.6770663186907768,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0010571474001516974
+            },
+            {
+                "ticker": "BSX",
+                "gap_percent": 0.5646589902568611,
+                "sentiment_score": 0.11542195733636618,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0022475415918071207
+            },
+            {
+                "ticker": "BMY",
+                "gap_percent": 0.10934937124111865,
+                "sentiment_score": -0.8684685043990612,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.001725607512372513
+            },
+            {
+                "ticker": "COHR",
+                "gap_percent": 2.047755037283827,
+                "sentiment_score": 0.14859383273869753,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0014254429577767605
+            },
+            {
+                "ticker": "CMCSA",
+                "gap_percent": 2.642665645346609,
+                "sentiment_score": 0.7385738068279784,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0016438171219703883
+            },
+            {
+                "ticker": "COST",
+                "gap_percent": 0.21031102878752428,
+                "sentiment_score": 0.9252430219203234,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0030931246981556523
+            },
+            {
+                "ticker": "CSX",
+                "gap_percent": 0.8234802590348922,
+                "sentiment_score": 0.8936309507116675,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002380771639053288
+            },
+            {
+                "ticker": "DHI",
+                "gap_percent": -0.12215276280806986,
+                "sentiment_score": -0.022301679477095604,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.00021284498315875657
+            },
+            {
+                "ticker": "EQIX",
+                "gap_percent": 1.3429678157865332,
+                "sentiment_score": 0.8862126115709543,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001324288273537727
+            },
+            {
+                "ticker": "GE",
+                "gap_percent": 0.9846040189125382,
+                "sentiment_score": 0.8415983929298818,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0012413182320177817
+            },
+            {
+                "ticker": "GIS",
+                "gap_percent": 0.3182686187141792,
+                "sentiment_score": 0.43666178826242685,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0012482601467387945
+            },
+            {
+                "ticker": "GS",
+                "gap_percent": 0.3237871312570695,
+                "sentiment_score": -0.016677666486183153,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0009137761855569153
+            },
+            {
+                "ticker": "JKHY",
+                "gap_percent": -0.6395197076481507,
+                "sentiment_score": -0.5426252484321594,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0007314338481076988
+            },
+            {
+                "ticker": "JPM",
+                "gap_percent": 0.13941310483185365,
+                "sentiment_score": -0.8142241873281106,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0025042634150058774
+            },
+            {
+                "ticker": "MA",
+                "gap_percent": 0.5269169268255602,
+                "sentiment_score": 0.9019431211054325,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0020072656397658035
+            },
+            {
+                "ticker": "NEM",
+                "gap_percent": 1.7979700338327742,
+                "sentiment_score": 0.5003038148017017,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0024013633546354656
+            },
+            {
+                "ticker": "NXPI",
+                "gap_percent": 1.5007274994803588,
+                "sentiment_score": 0.8944972585886717,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001529066474244215
+            },
+            {
+                "ticker": "ORCL",
+                "gap_percent": 5.538235294117655,
+                "sentiment_score": 0.8016099456751429,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.00021781940910701818
+            },
+            {
+                "ticker": "RDDT",
+                "gap_percent": -3.0921262352566092,
+                "sentiment_score": -0.36008358746767044,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0037546973569481416
+            },
+            {
+                "ticker": "CRM",
+                "gap_percent": 0.29787234042553123,
+                "sentiment_score": 0.02716939003028285,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0029405804531645297
+            },
+            {
+                "ticker": "STX",
+                "gap_percent": 1.196477145194108,
+                "sentiment_score": -0.015106316655874252,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0003401838143114959
+            },
+            {
+                "ticker": "SNPS",
+                "gap_percent": 0.7893286296990265,
+                "sentiment_score": 0.419565842486918,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002192089948087564
+            },
+            {
+                "ticker": "TSLA",
+                "gap_percent": 2.223019003226967,
+                "sentiment_score": 0.48289968339574907,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.00010996097008452777
+            },
+            {
+                "ticker": "TXN",
+                "gap_percent": 1.0082108077143381,
+                "sentiment_score": 0.5398905668407679,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0019467953197070697
+            },
+            {
+                "ticker": "VZ",
+                "gap_percent": -1.0506798516687232,
+                "sentiment_score": -0.3781049884855747,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0020297362765091887
+            },
+            {
+                "ticker": "V",
+                "gap_percent": 0.49686253469873876,
+                "sentiment_score": 0.8599884654263805,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0010535041518252015
+            },
+            {
+                "ticker": "DIS",
+                "gap_percent": 1.126994932304659,
+                "sentiment_score": 0.9313008533790708,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0007252785951891471
+            }
+        ],
+        "strategy": "v2",
+        "strategy_name": "A",
+        "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+        "score_thresholds": {
+            "long": 0.0030626992545541637,
+            "short": -0.0030626992545541637
+        },
+        "costs_bps": 5,
+        "portfolio_curve_net": {
+            "Open": 99926.96,
+            "1_min": 99712.66,
+            "10_min": 99745.97,
+            "30_min": 99837.82,
+            "1_hour": 99883.26,
+            "5_hour": 99822.27,
+            "EOD": 99963.85
+        },
+        "ending_balance_net": 99963.85,
+        "by_side": {
+            "long": {
+                "trades": 0,
+                "invested_usd": 0.0,
+                "pnl_usd": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "pnl_usd_net": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "return_pct": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                }
+            },
+            "short": {
+                "trades": 3,
+                "invested_usd": 22397.77,
+                "pnl_usd": {
+                    "1_min": -191.81,
+                    "10_min": -158.52,
+                    "30_min": -66.71,
+                    "1_hour": -21.29,
+                    "5_hour": -82.25,
+                    "EOD": 59.26
+                },
+                "pnl_usd_net": {
+                    "1_min": -214.3,
+                    "10_min": -180.99,
+                    "30_min": -89.14,
+                    "1_hour": -43.7,
+                    "5_hour": -104.69,
+                    "EOD": 36.89
+                },
+                "return_pct": {
+                    "1_min": -0.86,
+                    "10_min": -0.71,
+                    "30_min": -0.3,
+                    "1_hour": -0.1,
+                    "5_hour": -0.37,
+                    "EOD": 0.26
+                }
+            }
+        }
     }
 ]

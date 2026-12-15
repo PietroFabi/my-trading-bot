@@ -1,0 +1,35 @@
+session_date,symbol,gate,sector,sector_etf,beta,score,decision,gap_atr,news_today,surprise,target,traded
+2026-12-15,ADBE,short,Information Technology,XLK,0,-0.000574979,below threshold,-0.157846,-0.498474,-0.240678,-0.0218326,False
+2026-12-15,AMD,short,Information Technology,XLK,1.95153,-0.00315428,selected,-0.0598758,-0.574802,-0.3524,0.0431082,True
+2026-12-15,AMZN,long,Consumer Discretionary,XLY,1.23145,-0.00113403,below threshold,0.0351982,0.467247,0.0845736,0.00721416,False
+2026-12-15,T,short,Communication Services,XLC,0.329721,-0.00187966,below threshold,-0.234434,-0.867914,-0.603443,-0.0022591,False
+2026-12-15,BAC,short,Financials,XLF,1.13151,-0.00153032,below threshold,-0.0449479,-0.0635945,-0.0722711,0.0190993,False
+2026-12-15,BLK,long,Financials,XLF,1.28394,-0.00105715,below threshold,0.0296297,0.677066,0.121175,0.0118014,False
+2026-12-15,BSX,long,Health Care,XLV,0.717436,0.00224754,below threshold,0.0133213,0.115422,-0.00696275,0.0212552,False
+2026-12-15,BMY,short,Health Care,XLV,1.06523,-0.00172561,below threshold,-0.175018,-0.868469,-0.469321,0.00627262,False
+2026-12-15,COHR,long,Information Technology,XLK,2.14487,0.00142544,below threshold,0.0489548,0.148594,-0.0833461,0.0133255,False
+2026-12-15,CMCSA,long,Communication Services,XLC,0.724152,-0.00164382,below threshold,0.695668,0.738574,0.100338,-0.0284188,False
+2026-12-15,COST,long,Consumer Staples,XLP,0.841202,-0.00309312,below threshold,0.0892387,0.925243,0.15326,-0.0144605,False
+2026-12-15,CSX,long,Industrials,XLI,0.60364,-0.00238077,below threshold,0.189932,0.893631,0.324019,-0.00927402,False
+2026-12-15,DHI,short,Consumer Discretionary,XLY,0.807406,0.000212845,below threshold,-0.283132,-0.0223017,-0.112241,-0.00727909,False
+2026-12-15,EQIX,long,Real Estate,XLRE,0.734826,-0.00132429,below threshold,0.32822,0.886213,0.2672,0.0254325,False
+2026-12-15,XOM,short,Energy,XLE,1.06233,-0.00424422,selected,-0.028245,-0.860161,-0.562195,-0.00103066,True
+2026-12-15,GE,long,Industrials,XLI,1.30809,-0.00124132,below threshold,0.0712254,0.841598,0.21419,0.00131694,False
+2026-12-15,GIS,long,Consumer Staples,XLP,1.27008,-0.00124826,below threshold,0.0710322,0.436662,0.145142,-0.00392738,False
+2026-12-15,GS,short,Financials,XLF,1.29659,-0.000913776,below threshold,-0.0759067,-0.0166777,-0.0997443,0.0138259,False
+2026-12-15,JKHY,short,Financials,XLF,0.680026,0.000731434,below threshold,-0.240242,-0.542625,-0.147995,-0.0272976,False
+2026-12-15,JPM,short,Financials,XLF,1.18527,-0.00250426,below threshold,-0.146293,-0.814224,-0.406882,0.0148296,False
+2026-12-15,MA,long,Financials,XLF,0.990765,-0.00200727,below threshold,0.0433835,0.901943,0.0563748,-0.00749739,False
+2026-12-15,MS,short,Financials,XLF,1.31839,-0.00316335,selected,-0.0789506,-0.843865,-0.590069,0.00392487,True
+2026-12-15,NEM,long,Materials,XLB,1.67038,-0.00240136,below threshold,0.274962,0.500304,0.134086,0.0211672,False
+2026-12-15,NXPI,long,Information Technology,XLK,0.984852,-0.00152907,below threshold,0.13782,0.894497,0.208031,0.0037345,False
+2026-12-15,ORCL,long,Information Technology,XLK,1.24662,0.000217819,below threshold,0.675458,0.80161,0.207547,0.0710155,False
+2026-12-15,RDDT,short,Communication Services,XLC,1.77427,0.0037547,below threshold,-0.715916,-0.360084,0.0712136,0.0738551,False
+2026-12-15,CRM,long,Information Technology,XLK,0.120216,-0.00294058,below threshold,0.0405515,0.0271694,-0.0413608,-0.0211092,False
+2026-12-15,STX,short,Information Technology,XLK,1.72367,-0.000340184,below threshold,-0.0103214,-0.0151063,0.0528858,-0.00273815,False
+2026-12-15,SNPS,long,Information Technology,XLK,0.876828,-0.00219209,below threshold,0.0293395,0.419566,-0.0523382,-0.00464004,False
+2026-12-15,TSLA,long,Consumer Discretionary,XLY,1.5826,-0.000109961,below threshold,0.0913426,0.4829,0.140732,0.0188842,False
+2026-12-15,TXN,long,Information Technology,XLK,0.939316,-0.0019468,below threshold,0.0579188,0.539891,-0.0394846,-0.00933341,False
+2026-12-15,VZ,short,Communication Services,XLC,0.264804,0.00202974,below threshold,-0.543482,-0.378105,-0.215481,0.00141295,False
+2026-12-15,V,long,Financials,XLF,0.945435,-0.0010535,below threshold,0.0393832,0.859988,0.111131,-0.012465,False
+2026-12-15,DIS,long,Communication Services,XLC,0.781794,-0.000725279,below threshold,0.369061,0.931301,0.237926,-0.0181945,False
