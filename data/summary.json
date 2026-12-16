@@ -1,0 +1,372 @@
+[
+    {
+        "date": "2026-11-16",
+        "starting_balance": 100000.0,
+        "ending_balance": 100000.0,
+        "trades": []
+    },
+    {
+        "date": "2026-11-17",
+        "starting_balance": 100000.0,
+        "ending_balance": 100000.0,
+        "trades": []
+    },
+    {
+        "date": "2026-11-18",
+        "starting_balance": 100000.0,
+        "ending_balance": 100361.85,
+        "trades": [
+            {
+                "ticker": "SNOW",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": 361.85
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-19",
+        "starting_balance": 100361.85,
+        "ending_balance": 99955.17,
+        "trades": [
+            {
+                "ticker": "COIN",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": -406.68
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-20",
+        "starting_balance": 99955.17,
+        "ending_balance": 99040.29,
+        "trades": [
+            {
+                "ticker": "CRWD",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": -435.78
+                }
+            },
+            {
+                "ticker": "SNOW",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": -479.1
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-23",
+        "starting_balance": 99040.29,
+        "ending_balance": 99010.78,
+        "ending_balance_net": 99006.61,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "MCO",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": 4.88
+                }
+            },
+            {
+                "ticker": "DIS",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -34.39
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-24",
+        "starting_balance": 99010.78,
+        "ending_balance": 99046.38,
+        "ending_balance_net": 99045.58,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "GS",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 35.6
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-25",
+        "starting_balance": 99046.38,
+        "ending_balance": 99104.26,
+        "ending_balance_net": 99103.49,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "APP",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": 57.88
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-27",
+        "starting_balance": 99104.26,
+        "ending_balance": 99093.47,
+        "ending_balance_net": 99090.32,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "DELL",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -9.34
+                }
+            },
+            {
+                "ticker": "XOM",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 2.66
+                }
+            },
+            {
+                "ticker": "NVDA",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -4.11
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-11-30",
+        "starting_balance": 99093.47,
+        "ending_balance": 99173.97,
+        "ending_balance_net": 99164.37,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "AAPL",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 80.5
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-01",
+        "starting_balance": 99173.97,
+        "ending_balance": 99173.97,
+        "ending_balance_net": 99173.97,
+        "strategy": "v2",
+        "trades": []
+    },
+    {
+        "date": "2026-12-02",
+        "starting_balance": 99173.97,
+        "ending_balance": 99173.97,
+        "ending_balance_net": 99173.97,
+        "strategy": "v2",
+        "trades": []
+    },
+    {
+        "date": "2026-12-03",
+        "starting_balance": 99173.97,
+        "ending_balance": 99173.97,
+        "ending_balance_net": 99173.97,
+        "strategy": "v2",
+        "trades": []
+    },
+    {
+        "date": "2026-12-04",
+        "starting_balance": 99173.97,
+        "ending_balance": 99173.97,
+        "ending_balance_net": 99173.97,
+        "strategy": "v2",
+        "trades": []
+    },
+    {
+        "date": "2026-12-07",
+        "starting_balance": 99173.97,
+        "ending_balance": 99386.3,
+        "ending_balance_net": 99369.12,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "MS",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 59.67
+                }
+            },
+            {
+                "ticker": "WFC",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 152.66
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "starting_balance": 99386.3,
+        "ending_balance": 99386.3,
+        "ending_balance_net": 99386.3,
+        "strategy": "v2",
+        "trades": []
+    },
+    {
+        "date": "2026-12-09",
+        "starting_balance": 99386.3,
+        "ending_balance": 99390.59,
+        "ending_balance_net": 99380.73,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "AAPL",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 4.29
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
+        "starting_balance": 99390.59,
+        "ending_balance": 99645.89,
+        "ending_balance_net": 99641.05,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "INTC",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 255.3
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "starting_balance": 99645.89,
+        "ending_balance": 99701.06,
+        "ending_balance_net": 99690.02,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "MSFT",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -13.28
+                }
+            },
+            {
+                "ticker": "APP",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": 68.45
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-14",
+        "starting_balance": 99701.06,
+        "ending_balance": 99926.96,
+        "ending_balance_net": 99908.18,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "APP",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": -186.52
+                }
+            },
+            {
+                "ticker": "NVDA",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 175.41
+                }
+            },
+            {
+                "ticker": "COIN",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 155.28
+                }
+            },
+            {
+                "ticker": "AMD",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 81.73
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-15",
+        "starting_balance": 99926.96,
+        "ending_balance": 99986.22,
+        "ending_balance_net": 99963.85,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "XOM",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 96.48
+                }
+            },
+            {
+                "ticker": "MS",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 80.87
+                }
+            },
+            {
+                "ticker": "AMD",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -118.09
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-16",
+        "starting_balance": 99986.22,
+        "ending_balance": 99848.39,
+        "ending_balance_net": 99832.06,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "MSFT",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -2.02
+                }
+            },
+            {
+                "ticker": "KO",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -135.81
+                }
+            }
+        ]
+    }
+]

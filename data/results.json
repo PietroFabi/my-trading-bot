@@ -10540,5 +10540,661 @@
                 }
             }
         }
+    },
+    {
+        "date": "2026-12-16",
+        "starting_balance": 99986.22,
+        "ending_balance": 99848.39,
+        "portfolio_curve": {
+            "Open": 99986.22,
+            "1_min": 100004.57,
+            "10_min": 99991.69,
+            "30_min": 100006.87,
+            "1_hour": 99980.43,
+            "5_hour": 99829.84,
+            "EOD": 99848.39
+        },
+        "invested_usd": 16264.63,
+        "sentiment_threshold": null,
+        "trades": [
+            {
+                "ticker": "MSFT",
+                "sentiment_score": -0.47736782911151987,
+                "gap_percent": 0.3498152884342298,
+                "headlines": [
+                    {
+                        "headline": "Microsoft 365 users targeted by 'Hostile Harbor' phishing campaign",
+                        "url": "https://htsyndication.com/hindustan-delhi/article/18-%E0%A4%B8%E0%A5%87%E0%A4%95%E0%A4%82%E0%A4%A1-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%B9%E0%A5%88%E0%A4%95-%E0%A4%B9%E0%A5%8B-%E0%A4%B0%E0%A4%B9%E0%A4%BE-microsoft-%E0%A4%85%E0%A4%95%E0%A4%BE%E0%A4%89%E0%A4%82%E0%A4%9F--2%2C800-%E0%A4%B8%E0%A5%87-%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%BE-%E0%A4%85%E0%A4%95%E0%A4%BE%E0%A4%89%E0%A4%82%E0%A4%9F-%E0%A4%AA%E0%A4%B0-%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%AC%E0%A4%B0-%E0%A4%85%E0%A4%9F%E0%A5%88%E0%A4%95/107096950",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-16T07:31:35-05:00",
+                        "score": -0.5305,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Oracle Leases AI Chips Previously Used by Microsoft at a Premium",
+                        "url": "https://www.varindia.com/news/oracle-leases-ai-chips-previously-used-by-microsoft-at-a-12-premium",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-16T06:32:35-05:00",
+                        "score": 0.2657,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Microsoft President Warns of Potential AI-Related Cyber Disruptions to Critical Infrastructure",
+                        "url": "https://goachronicle.com/microsoft-warns-ai-could-disrupt-water-food-and-power-systems-within-60-days/",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-15T22:01:42-05:00",
+                        "score": -0.045,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Microsoft Releases Security Update for Internet Information Services (IIS)",
+                        "url": "https://www.barchart.com/story/news/9297266/microsoft-releases-update-to-address-its-second-security-flaw-in-a-week-what-all-the-issues-mean-for-msft-stock",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-15T20:01:31-05:00",
+                        "score": -0.7985,
+                        "price_move": false
+                    }
+                ],
+                "qty": 15.0,
+                "allocation_usd": 6348.63,
+                "open_price": 423.24,
+                "exit_price": 423.38,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": 0.4,
+                    "10_min": 0.48,
+                    "30_min": 0.66,
+                    "1_hour": 0.73,
+                    "5_hour": -0.37,
+                    "EOD": -0.03
+                },
+                "pnl_usd": {
+                    "1_min": 25.38,
+                    "10_min": 30.33,
+                    "30_min": 41.73,
+                    "1_hour": 46.61,
+                    "5_hour": -23.52,
+                    "EOD": -2.02
+                },
+                "side": "short",
+                "score": -0.004527988309292984,
+                "features": {
+                    "gap_pct": 0.3498152884342298,
+                    "excess_gap_pct": -0.442017846406798,
+                    "gap_atr": -0.11810936706568756,
+                    "rvol": 0.8962859303024783,
+                    "trend": -0.16450387752337703,
+                    "dist_52w_high": -0.24214039166592138,
+                    "news_today": -0.47736782911151987,
+                    "baseline": 0.18828602829573238,
+                    "surprise": -0.4437692382715015,
+                    "news_volume": 0.1278333715098848,
+                    "n_fresh": 4.0
+                },
+                "stop_price": 435.65,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": 0.3,
+                    "10_min": 0.38,
+                    "30_min": 0.56,
+                    "1_hour": 0.63,
+                    "5_hour": -0.47,
+                    "EOD": -0.13
+                },
+                "pnl_usd_net": {
+                    "1_min": 19.04,
+                    "10_min": 24.0,
+                    "30_min": 35.4,
+                    "1_hour": 40.28,
+                    "5_hour": -29.88,
+                    "EOD": -8.37
+                },
+                "performance_pct_net_close": -0.13,
+                "bars_incomplete": false
+            },
+            {
+                "ticker": "KO",
+                "sentiment_score": -0.00977544014436509,
+                "gap_percent": -0.8250294653380452,
+                "headlines": [
+                    {
+                        "headline": "Citigroup Adjusts Price Target on The Coca-Cola Company",
+                        "url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-coca-cola-to-107-from-103-ce7850dfd08df626",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-16T07:31:59-05:00",
+                        "score": 0.6844,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "The Coca-Cola Company Opposes Proposed Indian School-Zone Food Restrictions",
+                        "url": "https://www.moomoo.com/news/post/1007778721/market-chatter-mondelez-pepsico-coca-cola-among-firms-opposing-india",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-16T07:31:59-05:00",
+                        "score": -0.8155,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "The Coca-Cola Company Assigns North American Media Business to Omnicom Media",
+                        "url": "https://vir.com.vn/comvergence-report-projects-omnicom-media-near-77-billion-billings-167364.html",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-16T06:31:42-05:00",
+                        "score": 0.4271,
+                        "price_move": false
+                    }
+                ],
+                "qty": 108.0,
+                "allocation_usd": 9916.0,
+                "open_price": 91.81,
+                "exit_price": 93.07,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": -0.07,
+                    "10_min": -0.25,
+                    "30_min": -0.21,
+                    "1_hour": -0.53,
+                    "5_hour": -1.34,
+                    "EOD": -1.37
+                },
+                "pnl_usd": {
+                    "1_min": -7.03,
+                    "10_min": -24.86,
+                    "30_min": -21.08,
+                    "1_hour": -52.4,
+                    "5_hour": -132.86,
+                    "EOD": -135.81
+                },
+                "side": "short",
+                "score": -0.0034869275490202684,
+                "features": {
+                    "gap_pct": -0.8250294653380452,
+                    "excess_gap_pct": -0.358224210413264,
+                    "gap_atr": -0.20230860728184377,
+                    "rvol": 0.19278338151408317,
+                    "trend": -0.01931699709270307,
+                    "dist_52w_high": -0.07955449482895782,
+                    "news_today": -0.00977544014436509,
+                    "baseline": 0.43027891150500475,
+                    "surprise": -0.2640326109896219,
+                    "news_volume": 0.4902063365632549,
+                    "n_fresh": 3.0
+                },
+                "stop_price": 93.79,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": -0.17,
+                    "10_min": -0.35,
+                    "30_min": -0.31,
+                    "1_hour": -0.63,
+                    "5_hour": -1.44,
+                    "EOD": -1.47
+                },
+                "pnl_usd_net": {
+                    "1_min": -16.95,
+                    "10_min": -34.79,
+                    "30_min": -31.01,
+                    "1_hour": -62.34,
+                    "5_hour": -142.84,
+                    "EOD": -145.79
+                },
+                "performance_pct_net_close": -1.47,
+                "bars_incomplete": false
+            }
+        ],
+        "rejected": [
+            {
+                "ticker": "ALL",
+                "gap_percent": -0.8797178416507845,
+                "sentiment_score": -0.8985269200056791,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0010403807739839377
+            },
+            {
+                "ticker": "GOOG",
+                "gap_percent": 0.6140892939904052,
+                "sentiment_score": 0.49853408988565207,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0012760541800715636
+            },
+            {
+                "ticker": "AMGN",
+                "gap_percent": -0.3361489398379547,
+                "sentiment_score": 0.07267745211720467,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0020588242175002412
+            },
+            {
+                "ticker": "BAC",
+                "gap_percent": 0.06785795068988687,
+                "sentiment_score": 0.8560548663254121,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0001236622836797126
+            },
+            {
+                "ticker": "BLK",
+                "gap_percent": 0.6474230301659389,
+                "sentiment_score": 0.47417594683295033,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002375545124568326
+            },
+            {
+                "ticker": "BX",
+                "gap_percent": 0.9748919341488138,
+                "sentiment_score": 0.6842371551319957,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.000978819105082602
+            },
+            {
+                "ticker": "AVGO",
+                "gap_percent": 3.331961708815556,
+                "sentiment_score": 0.5940930247306824,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0002921807767283887
+            },
+            {
+                "ticker": "CAT",
+                "gap_percent": 3.2762346263008446,
+                "sentiment_score": 0.9118253160268068,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0014214178383597962
+            },
+            {
+                "ticker": "CIEN",
+                "gap_percent": 5.374506692705161,
+                "sentiment_score": 0.7764635402709246,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0007309486904949627
+            },
+            {
+                "ticker": "COIN",
+                "gap_percent": -1.6168327796234672,
+                "sentiment_score": -0.909440990537405,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0009157947229141176
+            },
+            {
+                "ticker": "CEG",
+                "gap_percent": 1.3166584117549895,
+                "sentiment_score": 0.8522129226475955,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001935478217124097
+            },
+            {
+                "ticker": "DDOG",
+                "gap_percent": 0.3288242527936802,
+                "sentiment_score": -0.571753369109286,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.002867219175720644
+            },
+            {
+                "ticker": "DELL",
+                "gap_percent": 3.9222259470331755,
+                "sentiment_score": 0.8590934751373783,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0003673853507729937
+            },
+            {
+                "ticker": "EQT",
+                "gap_percent": 1.1640439749946108,
+                "sentiment_score": 0.820044023450464,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0008884378226787774
+            },
+            {
+                "ticker": "P",
+                "gap_percent": 4.39560439560438,
+                "sentiment_score": 0.8686847174540162,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0012906286156882264
+            },
+            {
+                "ticker": "GEV",
+                "gap_percent": 4.275235074204153,
+                "sentiment_score": 0.818647062405944,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002357388684502176
+            },
+            {
+                "ticker": "GM",
+                "gap_percent": 1.3722338978860105,
+                "sentiment_score": 0.8044001124799252,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0016371223690860542
+            },
+            {
+                "ticker": "HBAN",
+                "gap_percent": 0.39588281868565556,
+                "sentiment_score": 0.009881017729640007,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0017079865395594968
+            },
+            {
+                "ticker": "IP",
+                "gap_percent": -1.076716016150736,
+                "sentiment_score": -0.010127443820238113,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0007047979647157346
+            },
+            {
+                "ticker": "JPM",
+                "gap_percent": 0.35208842670706453,
+                "sentiment_score": 0.8777381705422831,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 6.72958241074202e-05
+            },
+            {
+                "ticker": "KLAC",
+                "gap_percent": 6.035716976866845,
+                "sentiment_score": 0.8371845173749117,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0008813856894462644
+            },
+            {
+                "ticker": "LLY",
+                "gap_percent": -0.9261733012734918,
+                "sentiment_score": 0.8966360157355666,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0020828723540134457
+            },
+            {
+                "ticker": "MPC",
+                "gap_percent": 1.699970175961818,
+                "sentiment_score": 0.3096564132720232,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0031656771657605043
+            },
+            {
+                "ticker": "MRVL",
+                "gap_percent": 4.867256637168138,
+                "sentiment_score": 0.8789439765070995,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0008764223803552179
+            },
+            {
+                "ticker": "META",
+                "gap_percent": 1.6435565286139875,
+                "sentiment_score": 0.5148054202534059,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0005583928208416383
+            },
+            {
+                "ticker": "MRNA",
+                "gap_percent": 0.1463660064949801,
+                "sentiment_score": 0.09825684130191803,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0022040738989077863
+            },
+            {
+                "ticker": "NKE",
+                "gap_percent": -0.3254437869822491,
+                "sentiment_score": -0.9362109042704105,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.002067765320542148
+            },
+            {
+                "ticker": "PLTR",
+                "gap_percent": 0.47201618341199403,
+                "sentiment_score": -0.8793864622712135,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0002332530267471466
+            },
+            {
+                "ticker": "PANW",
+                "gap_percent": 2.373487398780827,
+                "sentiment_score": 0.2798248446972142,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001272606722628822
+            },
+            {
+                "ticker": "PEP",
+                "gap_percent": -1.2740244612696516,
+                "sentiment_score": -0.13572236429004356,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0017120457087959583
+            },
+            {
+                "ticker": "PSX",
+                "gap_percent": 0.9262883235486186,
+                "sentiment_score": 0.8982185233272868,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.000495884981418042
+            },
+            {
+                "ticker": "PG",
+                "gap_percent": -0.3084264432029804,
+                "sentiment_score": 0.8236610144376755,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001678331531506285
+            },
+            {
+                "ticker": "QCOM",
+                "gap_percent": 2.71270036991369,
+                "sentiment_score": 0.5401820957992993,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0007823895954085708
+            },
+            {
+                "ticker": "PWR",
+                "gap_percent": 2.5270509710825673,
+                "sentiment_score": 0.08461061771959066,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0018330149240254347
+            },
+            {
+                "ticker": "CRM",
+                "gap_percent": -1.5456238361266195,
+                "sentiment_score": -0.7729665040969849,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0008353245071539659
+            },
+            {
+                "ticker": "SKYD",
+                "gap_percent": -0.19329896907216426,
+                "sentiment_score": -0.018414387479424477,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0023837091032628127
+            },
+            {
+                "ticker": "SMCI",
+                "gap_percent": 2.9397818871503167,
+                "sentiment_score": -0.46283430978655815,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0005563975275973703
+            },
+            {
+                "ticker": "TMO",
+                "gap_percent": 0.06488900961263422,
+                "sentiment_score": 0.8721900060772896,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002233584524016265
+            },
+            {
+                "ticker": "UAL",
+                "gap_percent": -0.5025455891881858,
+                "sentiment_score": -0.445024164277984,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0009438635081223489
+            },
+            {
+                "ticker": "VLO",
+                "gap_percent": 1.7420537897310462,
+                "sentiment_score": 0.9299840545281768,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0022397788897650568
+            },
+            {
+                "ticker": "WMT",
+                "gap_percent": -0.5483549351944172,
+                "sentiment_score": 0.40744447708129883,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0017470822026739692
+            },
+            {
+                "ticker": "WFC",
+                "gap_percent": 0.13655605626108347,
+                "sentiment_score": 0.2260257374991436,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0020990948294566714
+            }
+        ],
+        "strategy": "v2",
+        "strategy_name": "A",
+        "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+        "score_thresholds": {
+            "long": 0.0030626992545541637,
+            "short": -0.0030626992545541637
+        },
+        "costs_bps": 5,
+        "portfolio_curve_net": {
+            "Open": 99986.22,
+            "1_min": 99988.32,
+            "10_min": 99975.43,
+            "30_min": 99990.62,
+            "1_hour": 99964.16,
+            "5_hour": 99813.5,
+            "EOD": 99832.06
+        },
+        "ending_balance_net": 99832.06,
+        "by_side": {
+            "long": {
+                "trades": 0,
+                "invested_usd": 0.0,
+                "pnl_usd": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "pnl_usd_net": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "return_pct": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                }
+            },
+            "short": {
+                "trades": 2,
+                "invested_usd": 16264.63,
+                "pnl_usd": {
+                    "1_min": 18.35,
+                    "10_min": 5.47,
+                    "30_min": 20.65,
+                    "1_hour": -5.79,
+                    "5_hour": -156.38,
+                    "EOD": -137.83
+                },
+                "pnl_usd_net": {
+                    "1_min": 2.1,
+                    "10_min": -10.79,
+                    "30_min": 4.4,
+                    "1_hour": -22.06,
+                    "5_hour": -172.72,
+                    "EOD": -154.16
+                },
+                "return_pct": {
+                    "1_min": 0.11,
+                    "10_min": 0.03,
+                    "30_min": 0.13,
+                    "1_hour": -0.04,
+                    "5_hour": -0.96,
+                    "EOD": -0.85
+                }
+            }
+        }
     }
 ]
