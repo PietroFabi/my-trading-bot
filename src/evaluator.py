@@ -1,10 +1,8 @@
 """
 Evaluator: turn each finished session's real Alpaca fills into an entry in results.json.
 
-- Entry price  = the buy's real fill (market order executed at the open).
-- Exit price   = the sell's real fill (market order just before the close). If the exit was
-                 missed, the official close is used and the trade is flagged.
-- Curve points = the real share count valued at Yahoo 1-minute prices.
+The scoring itself is in evaluator_v2.py. This file finds the sessions to record, carries the balance forward and
+corrects missed exits. The v1 sessions (until 20 Nov 2026) are all recorded; the code that scored them is in git history.
 
 The session date always comes from the plan file, never from the clock, so a
 run that GitHub starts hours late still records the right day.
@@ -12,7 +10,6 @@ run that GitHub starts hours late still records the right day.
 import datetime as dt
 import os
 
-import yfinance as yf
 from alpaca.trading.enums import OrderSide, QueryOrderStatus
 from alpaca.trading.requests import GetOrdersRequest
 
@@ -24,139 +21,8 @@ from storage import (CANDIDATES_DIR, CONFIRMATION_FILE, PREREG_FILE, RESULTS_FIL
 
 INITIAL_CAPITAL = broker.FUND_SIZE_USD  # starting value of the fund shown on the site
 
-# Minutes after the open. On half days, points past the close use the closing price.
-TIMEFRAMES = {
-    "1_min": 1,
-    "10_min": 10,
-    "30_min": 30,
-    "1_hour": 60,
-    "5_hour": 300,
-}
-# Keys the portfolio site reads from portfolio_curve. Do not rename.
-CURVE_KEYS = ["Open", "1_min", "10_min", "30_min", "1_hour", "5_hour", "EOD"]
-
 # Wait this long after the close before expecting closing fills and complete 1-minute bars.
 SETTLE_AFTER_CLOSE = dt.timedelta(minutes=10)
-# The first/last bar must be this close to the open/close, or the data has a hole.
-MAX_EDGE_GAP = dt.timedelta(minutes=5)
-
-
-class NotReady(Exception):
-    """The session's orders have not reached a final state yet; try again later."""
-
-
-def _minute_bars(ticker: str, session_date: dt.date, session_open: dt.datetime, session_close: dt.datetime):
-    """Regular-hours 1-minute bars for one ticker on one explicit date."""
-    data = yf.download(
-        [ticker],
-        start=session_date,
-        end=session_date + dt.timedelta(days=1),
-        interval="1m",
-        progress=False,
-    )
-    if data.empty:
-        raise RuntimeError(f"{ticker}: no 1-minute data for {session_date}")
-    bars = data.xs(ticker, axis=1, level="Ticker") if data.columns.nlevels > 1 else data
-    bars = bars.dropna(subset=["Open", "Close"])
-    # Keep regular hours only. A bar's timestamp is its start: 09:30 covers 09:30-09:31.
-    bars = bars[(bars.index >= session_open) & (bars.index < session_close)]
-    if bars.empty:
-        raise RuntimeError(f"{ticker}: no regular-hours bars for {session_date}")
-    if bars.index[0] - session_open > MAX_EDGE_GAP or session_close - bars.index[-1] > MAX_EDGE_GAP + dt.timedelta(minutes=1):
-        raise RuntimeError(f"{ticker}: incomplete session data ({bars.index[0]:%H:%M}-{bars.index[-1]:%H:%M})")
-    return bars
-
-
-def _price_at(bars, t: dt.datetime) -> float:
-    """Price at clock time t = close of the last bar that started before t."""
-    return float(bars[bars.index < t]["Close"].iloc[-1])
-
-
-def _evaluate_trade(target: dict, plan: dict, client):
-    """Returns (trade_dict, {curve_key: dollar_pnl}) or None if the buy never filled."""
-    ticker = target["ticker"]
-    session_date = dt.date.fromisoformat(plan["session_date"])
-    session_open = dt.datetime.fromisoformat(plan["market_open"])
-    session_close = dt.datetime.fromisoformat(plan["market_close"])
-
-    buy = client.get_order_by_id(target["order_id"])
-    if broker.status_of(buy) not in broker.FINAL_STATUSES:
-        raise NotReady(f"{ticker}: buy order is still '{broker.status_of(buy)}'")
-    qty = float(buy.filled_qty or 0)
-    if qty == 0:
-        print(f"  -> {ticker}: buy ended as '{broker.status_of(buy)}' with no fill. Not a trade.")
-        return None
-    entry = float(buy.filled_avg_price)
-
-    sell = broker.existing_order(exit_order_id(plan["session_date"], ticker), client)
-    if sell is not None and broker.status_of(sell) not in broker.FINAL_STATUSES:
-        raise NotReady(f"{ticker}: exit order is still '{broker.status_of(sell)}'")
-
-    bars = _minute_bars(ticker, session_date, session_open, session_close)
-    if sell is not None and float(sell.filled_qty or 0) > 0:
-        exit_price, exit_status = float(sell.filled_avg_price), "filled"
-    else:
-        # No closing fill: value the position at the official close and say so.
-        exit_price, exit_status = _price_at(bars, session_close), "missed"
-
-    prices = {label: _price_at(bars, min(session_open + dt.timedelta(minutes=m), session_close))
-              for label, m in TIMEFRAMES.items()}
-    prices["EOD"] = exit_price
-
-    pnl = {k: qty * (p - entry) for k, p in prices.items()}
-    trade = {
-        "ticker": ticker,
-        "sentiment_score": target["sentiment_score"],
-        "gap_percent": target.get("gap_percent"),
-        "headlines": target.get("headlines", []),  # the evidence FinBERT scored
-        "qty": qty,
-        "allocation_usd": round(qty * entry, 2),
-        "open_price": round(entry, 2),   # real opening fill
-        "exit_price": round(exit_price, 2),
-        "exit_status": exit_status,
-        "performance_pct": {k: round((p - entry) / entry * 100, 2) for k, p in prices.items()},
-        "pnl_usd": {k: round(v, 2) for k, v in pnl.items()},
-    }
-    return trade, pnl
-
-
-def _evaluate_plan(plan: dict, starting_balance: float, client) -> dict:
-    trades, curve = [], {k: starting_balance for k in CURVE_KEYS}
-    # Every stock the model looked at but did not end up holding, with the reason.
-    rejected = [
-        {**{k: c.get(k) for k in ("ticker", "gap_percent", "sentiment_score", "headlines")},
-         "reason": "sentiment below threshold"}
-        for c in plan.get("candidates", []) if c.get("decision") == "rejected"
-    ]
-    for target in plan["targets"]:
-        evidence = {k: target.get(k) for k in ("ticker", "gap_percent", "sentiment_score", "headlines")}
-        if not target.get("order_id"):
-            rejected.append({**evidence, "reason": target.get("skip_reason", "order could not be placed")})
-            continue
-        print(f"\nEvaluating {target['ticker']} (Sentiment: {target['sentiment_score']})...")
-        scored = _evaluate_trade(target, plan, client)
-        if scored is None:
-            rejected.append({**evidence, "reason": "buy order was not filled"})
-            continue
-        trade, pnl = scored
-        for key, dollars in pnl.items():
-            curve[key] += dollars
-            print(f"  -> {key}: {trade['performance_pct'][key]:+.2f}% (${dollars:+.2f})")
-        if trade["exit_status"] == "missed":
-            print(f"  -> ⚠️  no closing fill for {trade['ticker']}; valued at the official close")
-        trades.append(trade)
-
-    curve = {k: round(v, 2) for k, v in curve.items()}
-    return {
-        "date": plan["session_date"],
-        "starting_balance": round(starting_balance, 2),
-        "ending_balance": curve["EOD"],
-        "portfolio_curve": curve,
-        "invested_usd": round(sum(t["allocation_usd"] for t in trades), 2),
-        "sentiment_threshold": plan.get("sentiment_threshold"),
-        "trades": trades,
-        "rejected": rejected,
-    }
 
 
 def _late_exit_price(ticker: str, session_date: str, session_close: dt.datetime, client, side: str = "long"):
@@ -255,6 +121,23 @@ def save_results(results_file, results) -> None:
     ])
 
 
+def _log_missing_candidates(results, plans_dir, bars_fn, scores_dir, candidates_dir) -> bool:
+    """Write the would-have-traded log of every recorded v2 session that has none, so a failed price download is
+    retried on the next run. Returns True if any was written."""
+    logged = False
+    for entry in results:
+        date = entry["date"]
+        if entry.get("strategy") != "v2" or os.path.exists(os.path.join(candidates_dir, f"{date}.csv")):
+            continue
+        try:
+            plan = load_json(plan_path(date, plans_dir), default=None)
+            if plan and evaluator_v2.log_candidates(plan, entry, bars_fn, scores_dir, candidates_dir):
+                logged = True
+        except Exception as e:
+            print(f"::warning::Could not write the would-have-traded log for {date} (the next run will retry): {e}")
+    return logged
+
+
 def evaluate_pending(now=None, plans_dir=PLANS_DIR, results_file=RESULTS_FILE, client=None, bars_fn=None,
                      scores_dir=SCORES_DIR, candidates_dir=CANDIDATES_DIR, confirmation_file=CONFIRMATION_FILE,
                      prereg_file=PREREG_FILE, score_band_file=SCORE_BAND_FILE) -> int:
@@ -274,6 +157,8 @@ def evaluate_pending(now=None, plans_dir=PLANS_DIR, results_file=RESULTS_FILE, c
     # so new sessions carry forward the corrected balance.
     if revise_missed_exits(results, plans_dir, client):
         save_results(results_file, results)
+    if _log_missing_candidates(results, plans_dir, bars_fn, scores_dir, candidates_dir):
+        evaluator_v2.update_confirmation(results, candidates_dir, confirmation_file, prereg_file)
 
     written = 0
     for path in all_plan_paths(plans_dir):
@@ -286,30 +171,26 @@ def evaluate_pending(now=None, plans_dir=PLANS_DIR, results_file=RESULTS_FILE, c
             print(f"Session has not finished settling (closes {session_close:%H:%M %Z}). Try later.")
             break
 
-        v2 = plan.get("strategy") == "v2"
+        if plan.get("strategy") != "v2":
+            raise RuntimeError(f"{plan['session_date']} is a v1 plan missing from results.json: restore results.json from git")
         # One continuous fund: v2 continues v1's balance (the paper account was not reset at the switch-over);
         # entries with "strategy": "v2" mark where the strategy changed.
         starting_balance = float(results[-1]["ending_balance"]) if results else INITIAL_CAPITAL
         try:
-            entry = evaluator_v2.evaluate_plan_v2(plan, starting_balance, client, bars_fn, now=now) if v2 \
-                else _evaluate_plan(plan, starting_balance, client)
-        except (NotReady, evaluator_v2.NotReady) as e:
+            entry = evaluator_v2.evaluate_plan_v2(plan, starting_balance, client, bars_fn, now=now)
+        except evaluator_v2.NotReady as e:
             print(f"Not ready yet: {e}. Try later.")
             break
         results.append(entry)
         save_results(results_file, results)
-        if v2:
-            try:
-                evaluator_v2.log_candidates(plan, entry, bars_fn, scores_dir, candidates_dir)
-            except Exception as e:
-                print(f"::warning::Could not write the would-have-traded log for {plan['session_date']}: {e}")
-            conf = evaluator_v2.update_confirmation(results, candidates_dir, confirmation_file, prereg_file)
-            print(f"Confirmation: {conf['sessions']} sessions, {conf['trades']} trades, IC {conf['ic']} (t {conf['ic_t']})")
-            if dt.date.fromisoformat(plan["session_date"]).weekday() == 4 and os.path.exists(score_band_file):
-                import alerts  # weekly drift check, on Fridays
-                note = alerts.score_drift_notice(candidates_dir, load_json(score_band_file, default=None))
-                if note:
-                    print(f"::notice::{note}")
+        _log_missing_candidates(results, plans_dir, bars_fn, scores_dir, candidates_dir)
+        conf = evaluator_v2.update_confirmation(results, candidates_dir, confirmation_file, prereg_file)
+        print(f"Confirmation: {conf['sessions']} sessions, {conf['trades']} trades, IC {conf['ic']} (t {conf['ic_t']})")
+        if dt.date.fromisoformat(plan["session_date"]).weekday() == 4 and os.path.exists(score_band_file):
+            import alerts  # weekly drift check, on Fridays
+            note = alerts.score_drift_notice(candidates_dir, load_json(score_band_file, default=None))
+            if note:
+                print(f"::notice::{note}")
         written += 1
         print(f"\nRecorded {plan['session_date']}: ending balance ${entry['ending_balance']:,.2f}")
 

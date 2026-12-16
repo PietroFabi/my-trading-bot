@@ -46,6 +46,11 @@ def run_exits(now=None, plans_dir=PLANS_DIR) -> int:
         print("Nothing left to sell for today.")
         return 0
 
+    if place_exit_orders(plan):
+        return 0
+    if now_ny() > close - WINDOW_END:
+        return 1
+    print("Some positions are not confirmed closed. Trying once more.")  # orders already sent are found by their id
     return 0 if place_exit_orders(plan) else 1
 
 

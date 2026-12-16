@@ -1,6 +1,5 @@
 """
-Evaluator for v2 (long/short) sessions. src/evaluator.py dispatches here for plans with "strategy": "v2"; v1 plans
-keep their own code path untouched.
+Evaluator for v2 (long/short) sessions. src/evaluator.py calls it for each finished session.
 
 Per trade (real Alpaca fills, Alpaca SIP 1-minute bars as in the backtest):
   entry      the entry's real fill (market order at the open)
@@ -271,10 +270,16 @@ def update_confirmation(results: list, candidates_dir: str, confirmation_file: s
     t_req = float((re.findall(r"t > ([\d.]+)", live.get("primary", "")) or [2.0])[0])
 
     v2 = [e for e in results if e.get("strategy") == "v2"]
+    n_trades = 0
+    for i, e in enumerate(v2, 1):
+        n_trades += len(e["trades"])
+        if i >= req_sessions and n_trades >= req_trades:
+            v2 = v2[:i]  # the pre-registered period ends here: later sessions must not change the verdict
+            break
     trades = [t for e in v2 for t in e["trades"]]
     frames = [pd.read_csv(p) for p in sorted(glob.glob(os.path.join(candidates_dir, "*.csv")))]
     cands = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=["score", "target", "session_date"])
-    cands = cands.dropna(subset=["score", "target"])
+    cands = cands[cands["session_date"].isin([e["date"] for e in v2])].dropna(subset=["score", "target"])
     ic, ic_t = model.information_coefficient(cands["score"], cands["target"], cands["session_date"]) \
         if len(cands) else (float("nan"), float("nan"))
     # judged at the close as pre-registered: a late exit's next-morning price is an execution failure, not the strategy

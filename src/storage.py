@@ -41,10 +41,7 @@ def load_json(path, default):
     if not os.path.exists(path):
         return default
     with open(path, "r") as f:
-        try:
-            return json.load(f)
-        except json.JSONDecodeError:
-            return default
+        return json.load(f)  # a damaged file must fail the job: read as "missing", it would leave trades open silently
 
 
 def save_json(path, data):

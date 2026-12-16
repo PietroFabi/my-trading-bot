@@ -35,17 +35,3 @@ def get_sessions(trading_client, start: dt.date, end: dt.date) -> list:
         Session(date=d.date, open=d.open.replace(tzinfo=NY), close=d.close.replace(tzinfo=NY))
         for d in days
     ]
-
-
-def session_on(trading_client, day: dt.date):
-    """The session on `day`, or None if the market is closed that day."""
-    sessions = get_sessions(trading_client, day, day)
-    return sessions[0] if sessions else None
-
-
-def previous_session(trading_client, day: dt.date) -> Session:
-    """The last session strictly before `day`."""
-    sessions = get_sessions(trading_client, day - dt.timedelta(days=10), day - dt.timedelta(days=1))
-    if not sessions:
-        raise RuntimeError(f"No trading session found in the 10 days before {day}")
-    return sessions[-1]

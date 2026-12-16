@@ -15,6 +15,7 @@ concurrency:
 jobs:
   run-exits:
     runs-on: ubuntu-24.04 # pinned: ubuntu-latest is moving to 26.04; upgrade on purpose, not by surprise
+    timeout-minutes: 10 # normally under 2 minutes; a stuck run should fail and email, not hang for hours
     permissions:
       contents: read # places orders via Alpaca, writes nothing to the repo
 

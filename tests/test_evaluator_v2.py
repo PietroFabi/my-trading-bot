@@ -113,7 +113,7 @@ class TradeTest(unittest.TestCase):
         p = v2_plan(FRI, target("LLL"), target("SSS", side="short", stop=101.5))
         c = trade_day(p, exit_px=101.0)
         e = self.evaluate(p, c, {"LLL": 101.0, "SSS": 101.0})
-        for k in evaluator.CURVE_KEYS[1:]:
+        for k in ev2.CURVE_KEYS[1:]:
             total = e["by_side"]["long"]["pnl_usd"][k] + e["by_side"]["short"]["pnl_usd"][k]
             self.assertAlmostEqual(total, e["portfolio_curve"][k] - e["starting_balance"], places=2)
         self.assertAlmostEqual(e["by_side"]["long"]["invested_usd"] + e["by_side"]["short"]["invested_usd"],
@@ -269,7 +269,7 @@ class PendingTest(unittest.TestCase):
             json.dump({"live_confirmation": {"length": "the later of 60 sessions and 150 trades"}}, f)
         with open(self.results, "w") as f:
             json.dump([{"date": "2026-11-19", "starting_balance": 100_000.0, "ending_balance": 99_000.0,
-                        "portfolio_curve": {k: 99_000.0 for k in evaluator.CURVE_KEYS}, "trades": [], "rejected": []}], f)
+                        "portfolio_curve": {k: 99_000.0 for k in ev2.CURVE_KEYS}, "trades": [], "rejected": []}], f)
 
     def tearDown(self):
         self.dir.cleanup()
@@ -328,21 +328,51 @@ class PendingTest(unittest.TestCase):
             results = json.load(f)
         self.assertEqual(results[-1]["starting_balance"], results[-2]["ending_balance"])
 
-    def test_v1_plans_still_go_through_the_v1_evaluator(self):
-        called = []
-        original = evaluator._evaluate_plan
-        evaluator._evaluate_plan = lambda plan, start, client: called.append(plan["session_date"]) or {
-            "date": plan["session_date"], "starting_balance": start, "ending_balance": start,
-            "portfolio_curve": {k: start for k in evaluator.CURVE_KEYS}, "trades": [], "rejected": []}
-        try:
-            with open(os.path.join(self.plans, f"{FRI}.json"), "w") as f:
-                json.dump({"session_date": FRI.isoformat(), "market_open": at(FRI, 9, 30).isoformat(),
-                           "market_close": at(FRI, 16, 0).isoformat(), "targets": []}, f)
+    def test_a_failed_candidate_log_is_written_by_the_next_run(self):
+        p = v2_plan(FRI, target("LLL"))
+        c = trade_day(p, exit_px=101.0)
+        self.write_day(FRI, p)
+        good = bars_for(FRI, {"LLL": 101.0, "AAA": 102.0, "BBB": 50.5, "CCC": 99.0, "XLK": 50.5})
+        calls = []
+
+        def second_download_fails(symbols, start, end):
+            calls.append(symbols)
+            if len(calls) == 2:                                                  # 1st = the trades, 2nd = the log
+                raise TimeoutError("bars timed out")
+            return good(symbols, start, end)
+        self.assertEqual(self.run_pending(c, second_download_fails, at(FRI, 17, 0)), 1)
+        self.assertFalse(os.path.exists(os.path.join(self.cands, f"{FRI}.csv")))
+        self.assertEqual(self.run_pending(c, second_download_fails, at(MON, 8, 0)), 0)   # nothing new to record
+        self.assertTrue(os.path.exists(os.path.join(self.cands, f"{FRI}.csv")))
+        with open(self.conf) as f:
+            self.assertEqual(json.load(f)["candidate_sessions"], 1)
+
+    def test_a_damaged_results_file_stops_the_job_and_is_not_overwritten(self):
+        with open(self.results, "w") as f:
+            f.write('[{"date": "2026-11-1')
+        with self.assertRaises(json.JSONDecodeError):
             self.run_pending(FakeClient(), None, at(FRI, 17, 0))
-        finally:
-            evaluator._evaluate_plan = original
-        self.assertEqual(called, [FRI.isoformat()])
-        self.assertFalse(os.path.exists(self.conf))
+        with open(self.results) as f:
+            self.assertEqual(f.read(), '[{"date": "2026-11-1')
+
+
+class ConfirmationPeriodTest(unittest.TestCase):
+    def test_sessions_after_the_pre_registered_period_never_change_the_verdict(self):
+        with tempfile.TemporaryDirectory() as d:
+            prereg = os.path.join(d, "prereg.json")
+            with open(prereg, "w") as f:
+                json.dump({"live_confirmation": {"length": "the later of 3 sessions and 4 trades"}}, f)
+            results, confs = [], []
+            for i, trades in enumerate((1, 1, 1, 1, 5)):                         # 3 sessions, then the 4th trade
+                day = f"2026-12-0{i + 1}"
+                results.append({"date": day, "strategy": "v2", "trades": [
+                    {"performance_pct_net": {"EOD": 1.0 if i < 4 else -9.0}}] * trades})
+                targets = [(1, 2, 3, 4), (1, 2, 4, 3)][i % 2] if i < 4 else (4, 3, 2, 1)
+                pd.DataFrame({"session_date": day, "score": (1, 2, 3, 4), "target": targets}).to_csv(
+                    os.path.join(d, f"{day}.csv"), index=False)
+                confs.append(ev2.update_confirmation(results, d, os.path.join(d, "c.json"), prereg))
+        self.assertEqual([c["status"] for c in confs], ["in progress"] * 3 + ["passed"] * 2)
+        self.assertEqual(confs[4], confs[3])
 
 
 if __name__ == "__main__":

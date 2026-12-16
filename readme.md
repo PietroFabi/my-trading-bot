@@ -58,14 +58,17 @@ edge. Every result, including the negative ones, is published in this repository
 
 ## Changes after the freeze
 
-The model, the features, the gates, the threshold, the entry and the stop are exactly as pre-registered. Changes made
-since, each in a dated commit:
+The model, the features, the gates, the threshold and the entry are exactly as pre-registered. The stop uses the
+pre-registered distance (0.75 × ATR) but is measured from a different price than in the backtest (16 Dec row). Changes
+and corrections since, each in a dated commit:
 
 | Date | Change | Effect on the pre-registered test |
 |---|---|---|
 | 29 Nov 2026 | Exit job waits for slow stop-loss cancels and retries closing orders; workflows check out the current branch tip; the safety net leaves an already-queued late exit alone | none: execution fixes (the 23-25 Nov trades were closed the next morning) |
 | 29 Nov 2026 | Confirmation judges each trade at the close (`performance_pct_net_close`), not at a late exit's next-morning price | keeps the secondary criterion as pre-registered |
 | 30 Nov 2026 | **Live sizing raised** (user decision): `equity × 0.25% ÷ ATR%`, between 5% and 10% of equity per stock, at most 30% per day (was 0.06%, max 4%, 20%). Each plan and target records the sizing it used (`sizing`) | none on the criteria (IC and mean net return **per trade** do not depend on size); gains, losses and drawdowns are about 4-6x larger. The frozen model file still records the research sizing and is unchanged, so its hash still matches |
+| 16 Dec 2026 | **Difference found, live behaviour unchanged:** the backtest measures the stop from the real opening price; live measures it from the 08:55 price, because the order is sent before the open. If the price moves in between, the live stop sits closer or further than tested (11 Dec, APP: 0.56% away instead of 4.41%) | none on the primary criterion (the IC ignores stops). It can change single trades, so it affects the secondary one. Replaying the frozen model on the 92 exploration sessions with the 08:55 price changed 15 of 94 trades, by +0.02% per trade on average (t 0.39, no measurable difference) |
+| 16 Dec 2026 | Confirmation stops counting at the session that completes the period; a candidate log that failed to download is written by the next run; the exit job tries a second time; an order whose reply was lost is recorded | keeps the pre-registered length; otherwise execution fixes |
 
 ## Daily lifecycle
 
@@ -162,7 +165,7 @@ used for sizing), `coverage` (data coverage shares), `candidates` (every gated s
 **Confirmation** (`data/confirmation.json`): `sessions` and `trades` so far, `required` (60 sessions, 150 trades,
 IC t > 2), `progress` (0–1 each), `ic` and `ic_t` (daily rank correlation of score vs outcome over all gated stocks),
 `mean_net_per_trade_pct` and `mean_net_t` (from `performance_pct_net_close`), `primary_passed` and `secondary_passed` (null until complete), `status`
-("in progress" | "passed" | "failed"), `first_session`, `updated_after`.
+("in progress" | "passed" | "failed"; final once the period is complete), `first_session`, `updated_after`.
 
 **Research files:**
 - `data/preregistration.json`: `frozen_on`, `frozen_model_file`, `frozen_model_sha256`, `hypotheses` (A and fade, with
@@ -267,8 +270,8 @@ src/
   sentiment.py       FinBERT scoring and the rolling score cache
   broker.py          orders: OTO entries, stop-aware exits, leftover clean-up
   exits.py           exit job (light: alpaca-py + python-dotenv)
-  evaluator.py       afternoon job: v1 sessions, dispatches v2 to evaluator_v2.py
-  evaluator_v2.py    v2 results, would-have-traded log, confirmation progress
+  evaluator.py       afternoon job: finds sessions to record, balances, late exits
+  evaluator_v2.py    scores a session, would-have-traded log, confirmation progress
   alerts.py          coverage and score-drift notices
   market_session.py  Alpaca market calendar helpers
   storage.py         file paths and JSON helpers

@@ -10,6 +10,7 @@ from alpaca.common.exceptions import APIError
 
 import tests  # noqa: F401
 import broker
+import exits
 
 DAY = "2026-11-20"
 
@@ -142,6 +143,33 @@ class EntryTest(unittest.TestCase):
         p = plan(target("LLL"))
         broker.place_entries(p, client=c, skip_tickers={"LLL"})
         self.assertEqual((c.submitted, p["targets"][0]["skip_reason"]), ([], "leftover position being closed"))
+
+
+    def test_an_accepted_order_whose_reply_is_lost_is_still_recorded(self):
+        c = FakeClient()
+        original = c.submit_order
+
+        def reply_lost(order_data):
+            original(order_data)
+            raise TimeoutError("read timed out")
+        c.submit_order = reply_lost
+        p = plan(target("LLL"))
+        broker.place_entries(p, client=c)
+        self.assertEqual(p["targets"][0]["order_id"], c.by_cid[f"{DAY}-LLL"].id)
+
+    def test_an_order_that_never_reached_alpaca_still_fails_the_job(self):
+        c = FakeClient()
+
+        def refused(order_data):
+            raise ConnectionError("no route")
+        c.submit_order = refused
+        p = plan(target("LLL"))
+        with self.assertRaises(RuntimeError):
+            broker.place_entries(p, client=c)
+        self.assertNotIn("order_id", p["targets"][0])
+
+    def test_requests_to_alpaca_have_a_time_limit(self):
+        self.assertEqual(broker.trading_client._session.request.keywords["timeout"], 20)
 
 
 class ExitTest(unittest.TestCase):
@@ -330,6 +358,70 @@ class SlowCancelTest(unittest.TestCase):
         c.get_order_by_id = flaky
         self.assertTrue(broker.place_exit_orders(p, client=c, sleep=lambda s: None))
         self.assertEqual(self.exits(c), [f"{DAY}-APP-exit"])
+
+
+class ExitJobTest(unittest.TestCase):
+    def run_job(self, finished_at):
+        """The exit job at 15:55 when the first request for LLL times out; the first pass ends at `finished_at`."""
+        import json
+        import tempfile
+        from unittest import mock
+        ny = exits.now_ny().tzinfo
+        c = FakeClient()
+        p = {**plan(target("LLL"), target("MMM")), "market_close": dt.datetime(2026, 11, 20, 16, tzinfo=ny).isoformat()}
+        broker.place_entries(p, client=c)
+        for t in p["targets"]:
+            c.fill(c.orders[t["order_id"]], 10, position_sign=1)
+        ExitTest.close_fills(c)
+        original, failed = c.get_order_by_id, []
+
+        def first_read_fails(oid, filter=None):
+            if not failed:
+                failed.append(oid)
+                raise TimeoutError("read timed out")
+            return original(oid, filter)
+        c.get_order_by_id = first_read_fails
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(broker, "trading_client", c), \
+                mock.patch.object(exits, "now_ny", lambda: dt.datetime(2026, 11, 20, *finished_at, tzinfo=ny)):
+            with open(os.path.join(d, f"{DAY}.json"), "w") as f:
+                json.dump(p, f)
+            code = exits.run_exits(dt.datetime(2026, 11, 20, 15, 55, tzinfo=ny), plans_dir=d)
+        return code, c
+
+    def test_one_failed_request_is_retried_before_the_close(self):
+        code, c = self.run_job((15, 56))
+        self.assertEqual((code, c.positions), (0, {"LLL": 0, "MMM": 0}))
+        self.assertEqual(sorted(o.client_order_id for o in c.submitted if o.client_order_id.endswith("-exit")),
+                         [f"{DAY}-LLL-exit", f"{DAY}-MMM-exit"])                    # MMM is not sold twice
+
+    def test_there_is_no_second_try_too_close_to_the_close(self):
+        code, c = self.run_job((15, 59, 30))
+        self.assertEqual((code, c.positions), (1, {"LLL": 10, "MMM": 0}))
+
+    def test_a_damaged_plan_fails_the_job_instead_of_looking_like_a_holiday(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, f"{DAY}.json"), "w") as f:
+                f.write('{"session_date": "2026-11-20", "targ')
+            with self.assertRaises(ValueError):
+                exits.run_exits(dt.datetime(2026, 11, 20, 15, 55, tzinfo=exits.now_ny().tzinfo), plans_dir=d)
+
+    def test_a_failed_read_while_waiting_for_the_fill_does_not_abort_the_job(self):
+        c = FakeClient()
+        p = plan(target("LLL"))
+        broker.place_entries(p, client=c)
+        c.fill(c.orders[p["targets"][0]["order_id"]], 10, position_sign=1)
+        ExitTest.close_fills(c)
+        original, failed = c.get_order_by_id, []
+
+        def flaky(oid, filter=None):
+            if oid == getattr(c.by_cid.get(f"{DAY}-LLL-exit"), "id", None) and not failed:
+                failed.append(oid)
+                raise ConnectionError("read timed out")
+            return original(oid, filter)
+        c.get_order_by_id = flaky
+        self.assertTrue(broker.place_exit_orders(p, client=c, sleep=lambda s: None))
+        self.assertTrue(failed)
 
 
 class LeftoverTest(unittest.TestCase):

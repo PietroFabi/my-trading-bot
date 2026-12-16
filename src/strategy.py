@@ -70,7 +70,9 @@ def position_size(atr_pct: float, ref_price: float, equity: float, risk_per_atr:
 
 
 def stop_price(entry: float, sign: int, k: float, atr_pct: float) -> float:
-    """k x ATR against the trade, in whole cents (as an Alpaca stop order must be)."""
+    """k x ATR against the trade, in whole cents (as an Alpaca stop order must be). The backtest passes the real entry
+    price; the live job passes the 08:55 reference price, because the order is sent before the open (see readme.md,
+    "Changes after the freeze")."""
     return round(entry * (1 - sign * k * atr_pct / 100.0), 2)
 
 

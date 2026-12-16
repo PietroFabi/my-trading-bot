@@ -7,6 +7,7 @@ stop) are treated as longs, so old plans still exit and revise exactly as before
 """
 import os
 import time
+from functools import partial
 
 from alpaca.common.exceptions import APIError
 from alpaca.trading.client import TradingClient
@@ -22,6 +23,8 @@ SECRET_KEY = os.getenv("ALPACA_SECRET_KEY")
 
 # paper=True is critical: it always targets paper-api.alpaca.markets
 trading_client = TradingClient(API_KEY, SECRET_KEY, paper=True)
+# alpaca-py sets no time limit on requests: one stuck connection would hang the job past the close.
+trading_client._session.request = partial(trading_client._session.request, timeout=20)
 
 FUND_SIZE_USD = 100_000.00  # starting value of the fund shown on the site (v1 results); v2 sizes from account equity
 
@@ -89,9 +92,14 @@ def place_entries(plan: dict, client=None, skip_tickers=()) -> None:
             else:
                 stop = target.get("stop_price")
                 extra = {"order_class": OrderClass.OTO, "stop_loss": StopLossRequest(stop_price=stop)} if stop else {}
-                order = client.submit_order(order_data=MarketOrderRequest(
-                    symbol=ticker, qty=qty, side=OrderSide.BUY if side == "long" else OrderSide.SELL,
-                    time_in_force=TimeInForce.DAY, client_order_id=cid, **extra))
+                try:
+                    order = client.submit_order(order_data=MarketOrderRequest(
+                        symbol=ticker, qty=qty, side=OrderSide.BUY if side == "long" else OrderSide.SELL,
+                        time_in_force=TimeInForce.DAY, client_order_id=cid, **extra))
+                except Exception:
+                    order = existing_order(cid, client)  # Alpaca may have accepted it and only the reply was lost
+                    if order is None:
+                        raise
                 print(f"✅ QUEUED FOR THE OPEN: {'buy' if side == 'long' else 'short'} {qty} {ticker}"
                       f"{f' with a stop at ${stop:,.2f}' if stop else ''} (Order ID: {order.id})")
             target["order_id"] = str(order.id)
@@ -258,7 +266,12 @@ def place_exit_orders(plan: dict, client=None, sleep=time.sleep) -> bool:
     while pending and waited < FILL_TIMEOUT_S:
         still = []
         for ticker, oid in pending:
-            o = client.get_order_by_id(oid)
+            try:
+                o = client.get_order_by_id(oid)
+            except Exception as e:
+                print(f"   could not read {ticker}'s exit order ({e}); will retry")
+                still.append((ticker, oid))
+                continue
             if status_of(o) == "filled":
                 print(f"✅ CLOSED: {o.filled_qty} {ticker} at ${float(o.filled_avg_price):,.2f}")
             elif status_of(o) in FINAL_STATUSES:
