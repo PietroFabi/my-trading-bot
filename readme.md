@@ -136,6 +136,7 @@ This calls the real GitHub API unless you pass `--var GITHUB_API:<fake server>`.
 | File | Written by | Purpose |
 |---|---|---|
 | `data/results.json` | Afternoon | One entry per session, oldest first, never trimmed. **Read by the portfolio site: fields are only ever added, never renamed** |
+| `data/summary.json` | Afternoon | `results.json` without headlines, rejections and holding periods, rewritten with it. **Read by the portfolio home page** |
 | `data/plans/<date>.json` | Morning | The day's decision (v2 keys below) |
 | `data/scores/<date>.csv` | Morning | Every scanned stock (~503 rows): its features, gates, `score` and `decision`. No article text |
 | `data/candidates/<date>.csv` | Afternoon | The would-have-traded log: the realised outcome of every gated stock, traded or not (feeds the IC) |

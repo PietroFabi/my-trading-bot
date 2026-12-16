@@ -240,6 +240,21 @@ def revise_missed_exits(results: list, plans_dir=PLANS_DIR, client=None) -> bool
     return changed
 
 
+def save_results(results_file, results) -> None:
+    """
+    Write results.json and, next to it, summary.json: the same sessions with only what the portfolio's
+    home page draws. results.json grows by ~17 KB a session, too much to download for one chart.
+    """
+    save_json(results_file, results)
+    keys = ("date", "starting_balance", "ending_balance", "ending_balance_net", "strategy")
+    save_json(os.path.join(os.path.dirname(results_file), "summary.json"), [
+        {**{k: r[k] for k in keys if k in r},
+         "trades": [{"ticker": t.get("ticker"), "side": t.get("side", "long"),
+                     "pnl_usd": {"EOD": (t.get("pnl_usd") or {}).get("EOD")}} for t in r.get("trades", [])]}
+        for r in results
+    ])
+
+
 def evaluate_pending(now=None, plans_dir=PLANS_DIR, results_file=RESULTS_FILE, client=None, bars_fn=None,
                      scores_dir=SCORES_DIR, candidates_dir=CANDIDATES_DIR, confirmation_file=CONFIRMATION_FILE,
                      prereg_file=PREREG_FILE, score_band_file=SCORE_BAND_FILE) -> int:
@@ -258,7 +273,7 @@ def evaluate_pending(now=None, plans_dir=PLANS_DIR, results_file=RESULTS_FILE, c
     # First correct earlier sessions whose exit was missed and has since been sold for real,
     # so new sessions carry forward the corrected balance.
     if revise_missed_exits(results, plans_dir, client):
-        save_json(results_file, results)
+        save_results(results_file, results)
 
     written = 0
     for path in all_plan_paths(plans_dir):
@@ -282,7 +297,7 @@ def evaluate_pending(now=None, plans_dir=PLANS_DIR, results_file=RESULTS_FILE, c
             print(f"Not ready yet: {e}. Try later.")
             break
         results.append(entry)
-        save_json(results_file, results)
+        save_results(results_file, results)
         if v2:
             try:
                 evaluator_v2.log_candidates(plan, entry, bars_fn, scores_dir, candidates_dir)

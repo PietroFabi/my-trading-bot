@@ -299,6 +299,11 @@ class PendingTest(unittest.TestCase):
         with open(self.results) as f:
             results = json.load(f)
         self.assertEqual((results[-1]["strategy"], results[-1]["starting_balance"]), ("v2", 99_000.0))  # user: option b
+        with open(os.path.join(self.dir.name, "summary.json")) as f:
+            summary = json.load(f)
+        self.assertEqual([r["ending_balance"] for r in summary], [r["ending_balance"] for r in results])
+        self.assertEqual(summary[-1]["trades"], [{"ticker": "LLL", "side": "long",
+                                                  "pnl_usd": {"EOD": results[-1]["trades"][0]["pnl_usd"]["EOD"]}}])
 
         with open(os.path.join(self.cands, f"{FRI}.csv")) as f:
             cands = {r["symbol"]: r for r in csv.DictReader(f)}
