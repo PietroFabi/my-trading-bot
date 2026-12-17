@@ -368,5 +368,28 @@
                 }
             }
         ]
+    },
+    {
+        "date": "2026-12-17",
+        "starting_balance": 99848.39,
+        "ending_balance": 99552.62,
+        "ending_balance_net": 99541.48,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "APP",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": -195.8
+                }
+            },
+            {
+                "ticker": "BMY",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -99.97
+                }
+            }
+        ]
     }
 ]
