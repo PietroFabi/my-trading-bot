@@ -1,0 +1,317 @@
+{
+    "session_date": "2026-12-18",
+    "market_open": "2026-12-18T09:30:00-05:00",
+    "market_close": "2026-12-18T16:00:00-05:00",
+    "planned_at": "2026-12-18T08:56:10.002818-05:00",
+    "scan_as_of": "2026-12-18T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99548.98,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.66,
+        "news": 0.243,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "ACN",
+            "gate": "long",
+            "score": -0.0031152869804991937,
+            "decision": "below threshold",
+            "gap_percent": 1.425366856715593,
+            "sentiment_score": 0.7582334689795972
+        },
+        {
+            "ticker": "AAPL",
+            "gate": "long",
+            "score": -0.00212683149742992,
+            "decision": "below threshold",
+            "gap_percent": 0.17643658929820116,
+            "sentiment_score": 0.1489320715796045
+        },
+        {
+            "ticker": "ANET",
+            "gate": "short",
+            "score": 0.0004396593777289175,
+            "decision": "below threshold",
+            "gap_percent": -1.2473255337551725,
+            "sentiment_score": -0.03345995955169201
+        },
+        {
+            "ticker": "BLK",
+            "gate": "short",
+            "score": -0.0029698864772629303,
+            "decision": "below threshold",
+            "gap_percent": 0.06495645173094644,
+            "sentiment_score": -0.006513483326369619
+        },
+        {
+            "ticker": "C",
+            "gate": "long",
+            "score": -0.0009262013413822362,
+            "decision": "below threshold",
+            "gap_percent": 0.32326590930082943,
+            "sentiment_score": 0.7863416643813252
+        },
+        {
+            "ticker": "COST",
+            "gate": "long",
+            "score": -0.0017398104506526472,
+            "decision": "below threshold",
+            "gap_percent": 0.37363930567813064,
+            "sentiment_score": 0.9248539097607137
+        },
+        {
+            "ticker": "CRWD",
+            "gate": "long",
+            "score": -0.002611620798055782,
+            "decision": "below threshold",
+            "gap_percent": 1.9432600580671977,
+            "sentiment_score": 0.0043478552252054214
+        },
+        {
+            "ticker": "DRI",
+            "gate": "long",
+            "score": -0.007358073394013083,
+            "decision": "below threshold",
+            "gap_percent": 7.317178523605894,
+            "sentiment_score": 0.8092922634025261
+        },
+        {
+            "ticker": "FTNT",
+            "gate": "long",
+            "score": -0.00047544183690765646,
+            "decision": "below threshold",
+            "gap_percent": 1.069757075997324,
+            "sentiment_score": 0.2935294434428215
+        },
+        {
+            "ticker": "GS",
+            "gate": "short",
+            "score": -0.0008911047612148098,
+            "decision": "below threshold",
+            "gap_percent": -0.06261433254348692,
+            "sentiment_score": -0.2056793704027941
+        },
+        {
+            "ticker": "MRVL",
+            "gate": "short",
+            "score": 0.0010218632930376619,
+            "decision": "below threshold",
+            "gap_percent": -2.368622124119202,
+            "sentiment_score": -0.0687460396438837
+        },
+        {
+            "ticker": "MCD",
+            "gate": "long",
+            "score": -0.0012947705596261,
+            "decision": "below threshold",
+            "gap_percent": 0.11441647597254523,
+            "sentiment_score": 0.07812038250267506
+        },
+        {
+            "ticker": "MSFT",
+            "gate": "long",
+            "score": -0.002111258610034179,
+            "decision": "below threshold",
+            "gap_percent": 0.43488160291440536,
+            "sentiment_score": 0.11727147363126278
+        },
+        {
+            "ticker": "NEM",
+            "gate": "short",
+            "score": 0.0010537674411933685,
+            "decision": "below threshold",
+            "gap_percent": -2.674052144016803,
+            "sentiment_score": -0.7455892488360405
+        },
+        {
+            "ticker": "NKE",
+            "gate": "short",
+            "score": 0.003489418764905482,
+            "decision": "below threshold",
+            "gap_percent": -3.1461334901499605,
+            "sentiment_score": -0.9414959760764325
+        },
+        {
+            "ticker": "OKTA",
+            "gate": "long",
+            "score": -0.001656964329956911,
+            "decision": "below threshold",
+            "gap_percent": 0.8130845513935281,
+            "sentiment_score": 0.8766327742487192
+        },
+        {
+            "ticker": "PANW",
+            "gate": "long",
+            "score": -0.00024996714282816534,
+            "decision": "below threshold",
+            "gap_percent": 2.148114766411302,
+            "sentiment_score": 0.8280937021344925
+        },
+        {
+            "ticker": "PEP",
+            "gate": "short",
+            "score": 0.00011007029249378265,
+            "decision": "below threshold",
+            "gap_percent": 0.06594856012309691,
+            "sentiment_score": -0.8374340608716011
+        },
+        {
+            "ticker": "PNW",
+            "gate": "long",
+            "score": -0.003608227033884558,
+            "decision": "below threshold",
+            "gap_percent": 1.761846901579589,
+            "sentiment_score": 0.47969899512827396
+        },
+        {
+            "ticker": "PG",
+            "gate": "short",
+            "score": -0.0017029271359176555,
+            "decision": "below threshold",
+            "gap_percent": 0.20942408376962707,
+            "sentiment_score": -0.002811962738633156
+        },
+        {
+            "ticker": "QCOM",
+            "gate": "short",
+            "score": -0.004072513850310522,
+            "decision": "selected",
+            "gap_percent": -1.4707457889411413,
+            "sentiment_score": -0.8240273533986964
+        },
+        {
+            "ticker": "REGN",
+            "gate": "long",
+            "score": -0.0009227692188031553,
+            "decision": "below threshold",
+            "gap_percent": 0.40538428476535326,
+            "sentiment_score": 0.7028793358599801
+        },
+        {
+            "ticker": "SNDK",
+            "gate": "short",
+            "score": 8.158908360327e-05,
+            "decision": "below threshold",
+            "gap_percent": -5.9627136198860615,
+            "sentiment_score": -0.5646102185770405
+        },
+        {
+            "ticker": "NOW",
+            "gate": "short",
+            "score": -0.0015843846731331706,
+            "decision": "below threshold",
+            "gap_percent": -0.6823351023502733,
+            "sentiment_score": -0.3057635426521301
+        },
+        {
+            "ticker": "V",
+            "gate": "long",
+            "score": -0.002587176577168782,
+            "decision": "below threshold",
+            "gap_percent": 0.41072608818808476,
+            "sentiment_score": 0.54742712418394
+        },
+        {
+            "ticker": "VST",
+            "gate": "short",
+            "score": -0.0001782359957810981,
+            "decision": "below threshold",
+            "gap_percent": -1.1070110701106972,
+            "sentiment_score": -0.9595075389370322
+        },
+        {
+            "ticker": "DIS",
+            "gate": "long",
+            "score": -0.0015374140132588063,
+            "decision": "below threshold",
+            "gap_percent": 0.019150114742427782,
+            "sentiment_score": 0.4158641468848513
+        },
+        {
+            "ticker": "WFC",
+            "gate": "long",
+            "score": -0.001218397211507034,
+            "decision": "below threshold",
+            "gap_percent": 0.6237816764132598,
+            "sentiment_score": 0.3139033056795597
+        }
+    ],
+    "targets": [
+        {
+            "ticker": "QCOM",
+            "side": "short",
+            "sector": "Information Technology",
+            "score": -0.004072513850310522,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 165.539,
+            "prev_close": 168.01,
+            "atr_pct": 5.098940865251491,
+            "qty": 30,
+            "stop_price": 171.87,
+            "features": {
+                "gap_pct": -1.4707457889411413,
+                "excess_gap_pct": -0.4413073764852915,
+                "gap_atr": -0.08654883203151745,
+                "rvol": 0.445620817970777,
+                "trend": -0.016619083431648307,
+                "dist_52w_high": -0.3631155740227763,
+                "news_today": -0.8240273533986964,
+                "baseline": 0.5399118266788424,
+                "surprise": -0.8183635080465234,
+                "news_volume": 0.5108256237659907,
+                "n_fresh": 3.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Qualcomm to Reduce Alphawave Workforce by About 5%",
+                    "url": "https://ch.marketscreener.com/boerse-nachrichten/qualcomm-will-belegschaft-von-alphawave-um-rund-5-reduzieren-ce7850ddd180fe24",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-18T06:32:26-05:00",
+                    "score": -0.9583,
+                    "price_move": false
+                },
+                {
+                    "headline": "Qualcomm Insider Sold Shares Worth $2.57 Million",
+                    "url": "https://www.marketscreener.com/news/qualcomm-insider-sold-shares-worth-2-572-505-according-to-a-recent-sec-filing-ce7850dddd80f724",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-17T20:02:23-05:00",
+                    "score": -0.0286,
+                    "price_move": false
+                },
+                {
+                    "headline": "Qualcomm Insider Executes Stock Sale",
+                    "url": "https://de.marketscreener.com/boerse-nachrichten/qualcomm-insider-verkaufte-laut-aktueller-sec-meldung-aktien-im-wert-von-1-241-411-usd-ce7850dddd81ff26",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-17T17:31:52-05:00",
+                    "score": -0.0468,
+                    "price_move": false
+                }
+            ],
+            "order_id": "29f84ee9-e7aa-4fdb-bc8a-ec2bdd94a200",
+            "stop_order_id": "7e6152ee-bb0b-46ab-b931-ac988cf41e82"
+        }
+    ]
+}
