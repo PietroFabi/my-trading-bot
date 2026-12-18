@@ -391,5 +391,21 @@
                 }
             }
         ]
+    },
+    {
+        "date": "2026-12-18",
+        "starting_balance": 99552.62,
+        "ending_balance": 99451.97,
+        "ending_balance_net": 99446.97,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "QCOM",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -100.65
+                }
+            }
+        ]
     }
 ]

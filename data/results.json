@@ -11811,5 +11811,431 @@
                 }
             }
         }
+    },
+    {
+        "date": "2026-12-18",
+        "starting_balance": 99552.62,
+        "ending_balance": 99451.97,
+        "portfolio_curve": {
+            "Open": 99552.62,
+            "1_min": 99570.82,
+            "10_min": 99514.27,
+            "30_min": 99528.22,
+            "1_hour": 99543.52,
+            "5_hour": 99406.0,
+            "EOD": 99451.97
+        },
+        "invested_usd": 4953.2,
+        "sentiment_threshold": null,
+        "trades": [
+            {
+                "ticker": "QCOM",
+                "sentiment_score": -0.8240273533986964,
+                "gap_percent": -1.4707457889411413,
+                "headlines": [
+                    {
+                        "headline": "Qualcomm to Reduce Alphawave Workforce by About 5%",
+                        "url": "https://ch.marketscreener.com/boerse-nachrichten/qualcomm-will-belegschaft-von-alphawave-um-rund-5-reduzieren-ce7850ddd180fe24",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-18T06:32:26-05:00",
+                        "score": -0.9583,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Qualcomm Insider Sold Shares Worth $2.57 Million",
+                        "url": "https://www.marketscreener.com/news/qualcomm-insider-sold-shares-worth-2-572-505-according-to-a-recent-sec-filing-ce7850dddd80f724",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-17T20:02:23-05:00",
+                        "score": -0.0286,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Qualcomm Insider Executes Stock Sale",
+                        "url": "https://de.marketscreener.com/boerse-nachrichten/qualcomm-insider-verkaufte-laut-aktueller-sec-meldung-aktien-im-wert-von-1-241-411-usd-ce7850dddd81ff26",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-17T17:31:52-05:00",
+                        "score": -0.0468,
+                        "price_move": false
+                    }
+                ],
+                "qty": 30.0,
+                "allocation_usd": 4953.2,
+                "open_price": 165.11,
+                "exit_price": 168.46,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": 0.37,
+                    "10_min": -0.77,
+                    "30_min": -0.49,
+                    "1_hour": -0.18,
+                    "5_hour": -2.96,
+                    "EOD": -2.03
+                },
+                "pnl_usd": {
+                    "1_min": 18.2,
+                    "10_min": -38.35,
+                    "30_min": -24.4,
+                    "1_hour": -9.1,
+                    "5_hour": -146.62,
+                    "EOD": -100.65
+                },
+                "side": "short",
+                "score": -0.004072513850310522,
+                "features": {
+                    "gap_pct": -1.4707457889411413,
+                    "excess_gap_pct": -0.4413073764852915,
+                    "gap_atr": -0.08654883203151745,
+                    "rvol": 0.445620817970777,
+                    "trend": -0.016619083431648307,
+                    "dist_52w_high": -0.3631155740227763,
+                    "news_today": -0.8240273533986964,
+                    "baseline": 0.5399118266788424,
+                    "surprise": -0.8183635080465234,
+                    "news_volume": 0.5108256237659907,
+                    "n_fresh": 3.0
+                },
+                "stop_price": 171.87,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": 0.27,
+                    "10_min": -0.87,
+                    "30_min": -0.59,
+                    "1_hour": -0.28,
+                    "5_hour": -3.06,
+                    "EOD": -2.13
+                },
+                "pnl_usd_net": {
+                    "1_min": 13.26,
+                    "10_min": -43.32,
+                    "30_min": -29.37,
+                    "1_hour": -14.06,
+                    "5_hour": -151.64,
+                    "EOD": -105.65
+                },
+                "performance_pct_net_close": -2.13,
+                "bars_incomplete": false
+            }
+        ],
+        "rejected": [
+            {
+                "ticker": "ACN",
+                "gap_percent": 1.425366856715593,
+                "sentiment_score": 0.7582334689795972,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0031152869804991937
+            },
+            {
+                "ticker": "AAPL",
+                "gap_percent": 0.17643658929820116,
+                "sentiment_score": 0.1489320715796045,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.00212683149742992
+            },
+            {
+                "ticker": "ANET",
+                "gap_percent": -1.2473255337551725,
+                "sentiment_score": -0.03345995955169201,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0004396593777289175
+            },
+            {
+                "ticker": "BLK",
+                "gap_percent": 0.06495645173094644,
+                "sentiment_score": -0.006513483326369619,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0029698864772629303
+            },
+            {
+                "ticker": "C",
+                "gap_percent": 0.32326590930082943,
+                "sentiment_score": 0.7863416643813252,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0009262013413822362
+            },
+            {
+                "ticker": "COST",
+                "gap_percent": 0.37363930567813064,
+                "sentiment_score": 0.9248539097607137,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0017398104506526472
+            },
+            {
+                "ticker": "CRWD",
+                "gap_percent": 1.9432600580671977,
+                "sentiment_score": 0.0043478552252054214,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002611620798055782
+            },
+            {
+                "ticker": "DRI",
+                "gap_percent": 7.317178523605894,
+                "sentiment_score": 0.8092922634025261,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.007358073394013083
+            },
+            {
+                "ticker": "FTNT",
+                "gap_percent": 1.069757075997324,
+                "sentiment_score": 0.2935294434428215,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.00047544183690765646
+            },
+            {
+                "ticker": "GS",
+                "gap_percent": -0.06261433254348692,
+                "sentiment_score": -0.2056793704027941,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0008911047612148098
+            },
+            {
+                "ticker": "MRVL",
+                "gap_percent": -2.368622124119202,
+                "sentiment_score": -0.0687460396438837,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0010218632930376619
+            },
+            {
+                "ticker": "MCD",
+                "gap_percent": 0.11441647597254523,
+                "sentiment_score": 0.07812038250267506,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0012947705596261
+            },
+            {
+                "ticker": "MSFT",
+                "gap_percent": 0.43488160291440536,
+                "sentiment_score": 0.11727147363126278,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002111258610034179
+            },
+            {
+                "ticker": "NEM",
+                "gap_percent": -2.674052144016803,
+                "sentiment_score": -0.7455892488360405,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0010537674411933685
+            },
+            {
+                "ticker": "NKE",
+                "gap_percent": -3.1461334901499605,
+                "sentiment_score": -0.9414959760764325,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.003489418764905482
+            },
+            {
+                "ticker": "OKTA",
+                "gap_percent": 0.8130845513935281,
+                "sentiment_score": 0.8766327742487192,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001656964329956911
+            },
+            {
+                "ticker": "PANW",
+                "gap_percent": 2.148114766411302,
+                "sentiment_score": 0.8280937021344925,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.00024996714282816534
+            },
+            {
+                "ticker": "PEP",
+                "gap_percent": 0.06594856012309691,
+                "sentiment_score": -0.8374340608716011,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.00011007029249378265
+            },
+            {
+                "ticker": "PNW",
+                "gap_percent": 1.761846901579589,
+                "sentiment_score": 0.47969899512827396,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.003608227033884558
+            },
+            {
+                "ticker": "PG",
+                "gap_percent": 0.20942408376962707,
+                "sentiment_score": -0.002811962738633156,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0017029271359176555
+            },
+            {
+                "ticker": "REGN",
+                "gap_percent": 0.40538428476535326,
+                "sentiment_score": 0.7028793358599801,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0009227692188031553
+            },
+            {
+                "ticker": "SNDK",
+                "gap_percent": -5.9627136198860615,
+                "sentiment_score": -0.5646102185770405,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 8.158908360327e-05
+            },
+            {
+                "ticker": "NOW",
+                "gap_percent": -0.6823351023502733,
+                "sentiment_score": -0.3057635426521301,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0015843846731331706
+            },
+            {
+                "ticker": "V",
+                "gap_percent": 0.41072608818808476,
+                "sentiment_score": 0.54742712418394,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002587176577168782
+            },
+            {
+                "ticker": "VST",
+                "gap_percent": -1.1070110701106972,
+                "sentiment_score": -0.9595075389370322,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0001782359957810981
+            },
+            {
+                "ticker": "DIS",
+                "gap_percent": 0.019150114742427782,
+                "sentiment_score": 0.4158641468848513,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0015374140132588063
+            },
+            {
+                "ticker": "WFC",
+                "gap_percent": 0.6237816764132598,
+                "sentiment_score": 0.3139033056795597,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001218397211507034
+            }
+        ],
+        "strategy": "v2",
+        "strategy_name": "A",
+        "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+        "score_thresholds": {
+            "long": 0.0030626992545541637,
+            "short": -0.0030626992545541637
+        },
+        "costs_bps": 5,
+        "portfolio_curve_net": {
+            "Open": 99552.62,
+            "1_min": 99565.88,
+            "10_min": 99509.3,
+            "30_min": 99523.25,
+            "1_hour": 99538.56,
+            "5_hour": 99400.98,
+            "EOD": 99446.97
+        },
+        "ending_balance_net": 99446.97,
+        "by_side": {
+            "long": {
+                "trades": 0,
+                "invested_usd": 0.0,
+                "pnl_usd": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "pnl_usd_net": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "return_pct": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                }
+            },
+            "short": {
+                "trades": 1,
+                "invested_usd": 4953.2,
+                "pnl_usd": {
+                    "1_min": 18.2,
+                    "10_min": -38.35,
+                    "30_min": -24.4,
+                    "1_hour": -9.1,
+                    "5_hour": -146.62,
+                    "EOD": -100.65
+                },
+                "pnl_usd_net": {
+                    "1_min": 13.26,
+                    "10_min": -43.32,
+                    "30_min": -29.37,
+                    "1_hour": -14.06,
+                    "5_hour": -151.64,
+                    "EOD": -105.65
+                },
+                "return_pct": {
+                    "1_min": 0.37,
+                    "10_min": -0.77,
+                    "30_min": -0.49,
+                    "1_hour": -0.18,
+                    "5_hour": -2.96,
+                    "EOD": -2.03
+                }
+            }
+        }
     }
 ]
