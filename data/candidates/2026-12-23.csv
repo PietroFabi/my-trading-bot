@@ -1,0 +1,20 @@
+session_date,symbol,gate,sector,sector_etf,beta,score,decision,gap_atr,news_today,surprise,target,traded
+2026-12-23,GOOG,long,Communication Services,XLC,1.18295,-0.000963494,below threshold,0.104453,0.281098,0.0642004,-0.00151486,False
+2026-12-23,AMZN,long,Consumer Discretionary,XLY,1.24013,-0.00023105,below threshold,0.132033,0.872218,0.300714,-0.000786761,False
+2026-12-23,BA,long,Industrials,XLI,0.909696,-8.80191e-05,below threshold,0.144659,0.928595,0.265809,-0.0153668,False
+2026-12-23,CCL,long,Consumer Discretionary,XLY,1.59198,-0.00173215,below threshold,0.362062,0.0590689,-0.114964,-0.0135008,False
+2026-12-23,CVX,long,Energy,XLE,0.988398,-0.00303994,below threshold,0.101849,0.890349,0.181634,-0.000713052,False
+2026-12-23,CSCO,long,Information Technology,XLK,0.699439,-0.000265082,below threshold,0.0856652,0.871664,0.161591,-0.0077094,False
+2026-12-23,KO,short,Consumer Staples,XLP,0.877148,-0.00279209,below threshold,-0.124909,-0.304863,-0.381482,0.000877862,False
+2026-12-23,COST,long,Consumer Staples,XLP,0.854674,-0.00195387,below threshold,0.0370349,0.887158,0.132935,-0.00428186,False
+2026-12-23,DDOG,long,Information Technology,XLK,0.929777,-0.00181205,below threshold,0.00828745,0.922743,0.269541,-0.013123,False
+2026-12-23,F,long,Consumer Discretionary,XLY,0.801376,-0.000461968,below threshold,0.128074,0.831164,0.305583,-0.00114217,False
+2026-12-23,MU,short,Information Technology,XLK,2.13185,0.000492652,below threshold,-0.0286256,-0.738915,-0.28325,-0.0255799,False
+2026-12-23,MS,short,Financials,XLF,1.31501,-0.000337301,below threshold,-0.0539688,-0.0259388,-0.115958,-0.000420087,False
+2026-12-23,ORCL,short,Information Technology,XLK,1.21818,-0.000132307,below threshold,-0.0188795,-0.0736647,-0.28446,-0.0159009,False
+2026-12-23,PFE,long,Health Care,XLV,0.741244,-0.00290788,below threshold,0.0588335,0.598143,0.125535,0.00113484,False
+2026-12-23,LUV,long,Industrials,XLI,1.14007,-0.00177449,below threshold,0.193005,0.793763,0.0391629,0.0139744,False
+2026-12-23,TSLA,short,Consumer Discretionary,XLY,1.56028,-0.00125912,below threshold,-0.0616936,-0.0972171,-0.227371,0.00473016,False
+2026-12-23,UBER,long,Industrials,XLI,0.412365,-0.00146371,below threshold,0.277137,0.648509,0.122636,-0.00184968,False
+2026-12-23,WMT,long,Consumer Staples,XLP,1.11412,-0.00170892,below threshold,0.0114301,0.851651,0.0987031,-0.000791954,False
+2026-12-23,DIS,long,Communication Services,XLC,0.767915,3.65216e-05,below threshold,0.223359,0.718663,0.352239,0.0108062,False

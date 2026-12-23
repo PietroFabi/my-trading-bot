@@ -423,5 +423,13 @@
         "ending_balance_net": 99451.97,
         "strategy": "v2",
         "trades": []
+    },
+    {
+        "date": "2026-12-23",
+        "starting_balance": 99451.97,
+        "ending_balance": 99451.97,
+        "ending_balance_net": 99451.97,
+        "strategy": "v2",
+        "trades": []
     }
 ]
