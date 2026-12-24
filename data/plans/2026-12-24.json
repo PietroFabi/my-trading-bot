@@ -1,0 +1,136 @@
+{
+    "session_date": "2026-12-24",
+    "market_open": "2026-12-24T09:30:00-05:00",
+    "market_close": "2026-12-24T13:00:00-05:00",
+    "planned_at": "2026-12-24T08:56:13.488531-05:00",
+    "scan_as_of": "2026-12-24T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99448.21,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.521,
+        "news": 0.151,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "ADBE",
+            "gate": "long",
+            "score": -0.0018886082390800495,
+            "decision": "below threshold",
+            "gap_percent": 0.946064566468352,
+            "sentiment_score": 0.13269220665097237
+        },
+        {
+            "ticker": "MO",
+            "gate": "long",
+            "score": -0.0010184994578844666,
+            "decision": "below threshold",
+            "gap_percent": 0.33840947546532885,
+            "sentiment_score": 0.8290033554658294
+        },
+        {
+            "ticker": "BA",
+            "gate": "long",
+            "score": -0.00173531500704138,
+            "decision": "below threshold",
+            "gap_percent": 0.6824244680190938,
+            "sentiment_score": 0.35087701529990417
+        },
+        {
+            "ticker": "AVGO",
+            "gate": "short",
+            "score": 0.0014880991093421067,
+            "decision": "below threshold",
+            "gap_percent": 0.025021894157384317,
+            "sentiment_score": -0.02478514052927494
+        },
+        {
+            "ticker": "COST",
+            "gate": "short",
+            "score": -0.0018119052560903958,
+            "decision": "below threshold",
+            "gap_percent": 0.05541913106625884,
+            "sentiment_score": -0.016171954572200775
+        },
+        {
+            "ticker": "CRWD",
+            "gate": "long",
+            "score": -0.0014195458269302278,
+            "decision": "below threshold",
+            "gap_percent": 0.6535184969074681,
+            "sentiment_score": 0.042238262481987476
+        },
+        {
+            "ticker": "XOM",
+            "gate": "long",
+            "score": -0.0025205390352454273,
+            "decision": "below threshold",
+            "gap_percent": 0.0,
+            "sentiment_score": 0.629899819381535
+        },
+        {
+            "ticker": "GNRC",
+            "gate": "long",
+            "score": 0.0008471559795543627,
+            "decision": "below threshold",
+            "gap_percent": 0.8351101634683777,
+            "sentiment_score": 0.8978840345516802
+        },
+        {
+            "ticker": "META",
+            "gate": "short",
+            "score": -0.0019306944716888513,
+            "decision": "below threshold",
+            "gap_percent": -0.030127906658272696,
+            "sentiment_score": -0.8898636694373724
+        },
+        {
+            "ticker": "NKE",
+            "gate": "short",
+            "score": 0.0007212833761467424,
+            "decision": "below threshold",
+            "gap_percent": 0.17509845501362253,
+            "sentiment_score": -0.4275081753730774
+        },
+        {
+            "ticker": "NVDA",
+            "gate": "short",
+            "score": -0.00113790710144452,
+            "decision": "below threshold",
+            "gap_percent": -0.6368155670762099,
+            "sentiment_score": -0.2760750138391342
+        },
+        {
+            "ticker": "TXN",
+            "gate": "long",
+            "score": -0.0027088240483996665,
+            "decision": "below threshold",
+            "gap_percent": 0.43922369765068137,
+            "sentiment_score": 0.7539301225915552
+        },
+        {
+            "ticker": "VRT",
+            "gate": "short",
+            "score": 0.0009713515995274743,
+            "decision": "below threshold",
+            "gap_percent": -0.2460287746697376,
+            "sentiment_score": -0.027780627831816673
+        }
+    ],
+    "targets": []
+}
