@@ -1,5 +1,5 @@
 {
-    "fetched_on": "2026-12-17",
+    "fetched_on": "2026-12-28",
     "source": "wikipedia",
     "members": [
         {
@@ -79,12 +79,6 @@
             "yahoo": "ALB",
             "sector": "Materials",
             "sector_etf": "XLB"
-        },
-        {
-            "symbol": "ARE",
-            "yahoo": "ARE",
-            "sector": "Real Estate",
-            "sector_etf": "XLRE"
         },
         {
             "symbol": "ALGN",
@@ -583,6 +577,12 @@
             "yahoo": "CHTR",
             "sector": "Communication Services",
             "sector_etf": "XLC"
+        },
+        {
+            "symbol": "LNG",
+            "yahoo": "LNG",
+            "sector": "Energy",
+            "sector_etf": "XLE"
         },
         {
             "symbol": "CVX",
@@ -1923,12 +1923,6 @@
             "sector_etf": "XLF"
         },
         {
-            "symbol": "MOS",
-            "yahoo": "MOS",
-            "sector": "Materials",
-            "sector_etf": "XLB"
-        },
-        {
             "symbol": "MSI",
             "yahoo": "MSI",
             "sector": "Information Technology",
@@ -2365,6 +2359,12 @@
             "yahoo": "ROK",
             "sector": "Industrials",
             "sector_etf": "XLI"
+        },
+        {
+            "symbol": "ROIV",
+            "yahoo": "ROIV",
+            "sector": "Health Care",
+            "sector_etf": "XLV"
         },
         {
             "symbol": "ROL",
