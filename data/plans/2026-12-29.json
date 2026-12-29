@@ -1,0 +1,281 @@
+{
+    "session_date": "2026-12-29",
+    "market_open": "2026-12-29T09:30:00-05:00",
+    "market_close": "2026-12-29T16:00:00-05:00",
+    "planned_at": "2026-12-29T08:56:13.546203-05:00",
+    "scan_as_of": "2026-12-29T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99448.21,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.588,
+        "news": 0.129,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "AAPL",
+            "gate": "long",
+            "score": -0.0019082121036630415,
+            "decision": "below threshold",
+            "gap_percent": 0.07272515708633964,
+            "sentiment_score": 0.8718965528532863
+        },
+        {
+            "ticker": "BLK",
+            "gate": "long",
+            "score": -0.0003523970810315691,
+            "decision": "below threshold",
+            "gap_percent": 0.4914456913090337,
+            "sentiment_score": 0.736563402480969
+        },
+        {
+            "ticker": "CDNS",
+            "gate": "long",
+            "score": -0.0015592100233277782,
+            "decision": "below threshold",
+            "gap_percent": 0.0,
+            "sentiment_score": 0.21408744528889656
+        },
+        {
+            "ticker": "CSCO",
+            "gate": "long",
+            "score": 1.091728171480409e-06,
+            "decision": "below threshold",
+            "gap_percent": -0.12102874432677879,
+            "sentiment_score": 0.21513726375997066
+        },
+        {
+            "ticker": "C",
+            "gate": "long",
+            "score": -0.00244142154944347,
+            "decision": "below threshold",
+            "gap_percent": 0.19634091923248498,
+            "sentiment_score": 0.04566237557782462
+        },
+        {
+            "ticker": "KO",
+            "gate": "long",
+            "score": -0.002160649616992416,
+            "decision": "below threshold",
+            "gap_percent": -0.09614168247944477,
+            "sentiment_score": 0.3847977975383401
+        },
+        {
+            "ticker": "COIN",
+            "gate": "short",
+            "score": 6.76347284454202e-05,
+            "decision": "below threshold",
+            "gap_percent": -0.5934951060358906,
+            "sentiment_score": -0.5053522363305092
+        },
+        {
+            "ticker": "GLW",
+            "gate": "short",
+            "score": 0.001290083209730807,
+            "decision": "below threshold",
+            "gap_percent": -1.074063696647043,
+            "sentiment_score": -0.9673874778673053
+        },
+        {
+            "ticker": "XOM",
+            "gate": "short",
+            "score": -0.0008872062665548243,
+            "decision": "below threshold",
+            "gap_percent": 0.22304832713753164,
+            "sentiment_score": -0.5302971452474594
+        },
+        {
+            "ticker": "GS",
+            "gate": "short",
+            "score": 0.0001880666050163047,
+            "decision": "below threshold",
+            "gap_percent": -0.2899543658318793,
+            "sentiment_score": -0.9364581368863584
+        },
+        {
+            "ticker": "INTU",
+            "gate": "long",
+            "score": 0.0010091854699672397,
+            "decision": "below threshold",
+            "gap_percent": 0.6358959702772227,
+            "sentiment_score": 0.013356227427721024
+        },
+        {
+            "ticker": "JPM",
+            "gate": "short",
+            "score": -0.003841249951379173,
+            "decision": "selected",
+            "gap_percent": 0.05779975595658904,
+            "sentiment_score": -0.7879914144147914
+        },
+        {
+            "ticker": "PANW",
+            "gate": "long",
+            "score": 0.00039380507732571224,
+            "decision": "below threshold",
+            "gap_percent": 0.7778288776469244,
+            "sentiment_score": 0.9009663667529821
+        },
+        {
+            "ticker": "PG",
+            "gate": "long",
+            "score": -0.0019712182564989656,
+            "decision": "below threshold",
+            "gap_percent": -0.01710863986312816,
+            "sentiment_score": 0.2908928841352463
+        },
+        {
+            "ticker": "SKYD",
+            "gate": "long",
+            "score": 0.0031809843046033326,
+            "decision": "selected",
+            "gap_percent": 0.22421524663676085,
+            "sentiment_score": 0.5412484109401703
+        },
+        {
+            "ticker": "SMCI",
+            "gate": "short",
+            "score": 0.001405572911465662,
+            "decision": "below threshold",
+            "gap_percent": -0.8230452674897082,
+            "sentiment_score": -0.9523155028000474
+        },
+        {
+            "ticker": "TSLA",
+            "gate": "short",
+            "score": -0.0019916138522181673,
+            "decision": "below threshold",
+            "gap_percent": -0.26695694995204633,
+            "sentiment_score": -0.47235810636377373
+        },
+        {
+            "ticker": "UBER",
+            "gate": "short",
+            "score": -0.0018856794773171085,
+            "decision": "below threshold",
+            "gap_percent": 0.016431153466966997,
+            "sentiment_score": -0.04383499668117921
+        },
+        {
+            "ticker": "WMT",
+            "gate": "short",
+            "score": -0.0014529797618759166,
+            "decision": "below threshold",
+            "gap_percent": -0.23325022118554362,
+            "sentiment_score": -0.8393079675734043
+        }
+    ],
+    "targets": [
+        {
+            "ticker": "JPM",
+            "side": "short",
+            "sector": "Financials",
+            "score": -0.003841249951379173,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 311.6,
+            "prev_close": 311.42,
+            "atr_pct": 1.9317023433014053,
+            "qty": 31,
+            "stop_price": 316.11,
+            "features": {
+                "gap_pct": 0.05779975595658904,
+                "excess_gap_pct": -0.04708451684927366,
+                "gap_atr": -0.024374623250082696,
+                "rvol": 0.2737348110562158,
+                "trend": -0.03823895255703125,
+                "dist_52w_high": -0.14979536152796724,
+                "news_today": -0.7879914144147914,
+                "baseline": 0.271130967926597,
+                "surprise": -0.5295611911706942,
+                "news_volume": -0.44895022004790336,
+                "n_fresh": 2.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "JPMorgan Chase Facilitates $747 Million Payment for Zain to Syria",
+                    "url": "https://www.moomoo.com/news/post/1008726087/market-chatter-jpmorgan-facilitates-747-million-zain-payment-to-syria",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-29T06:31:29-05:00",
+                    "score": 0.0705,
+                    "price_move": false
+                },
+                {
+                    "headline": "JPMorgan Chase Decreases Holdings in Liontown Resources",
+                    "url": "https://www.marketscreener.com/news/liontown-says-jpmorgan-chase-reduces-stake-shares-fall-4-ce7959d8d98df22c",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-28T22:02:13-05:00",
+                    "score": -0.9504,
+                    "price_move": false
+                }
+            ],
+            "order_id": "12f6a844-214b-4ccc-838b-c77cdb9f2764",
+            "stop_order_id": "99f47334-2012-4d5b-8b9b-4fd634477d79"
+        },
+        {
+            "ticker": "SKYD",
+            "side": "long",
+            "sector": "Communication Services",
+            "score": 0.0031809843046033326,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 8.94,
+            "prev_close": 8.92,
+            "atr_pct": 4.62367532948603,
+            "qty": 601,
+            "stop_price": 8.63,
+            "features": {
+                "gap_pct": 0.22421524663676085,
+                "excess_gap_pct": 0.2795893390869484,
+                "gap_atr": 0.06046906825484818,
+                "rvol": 1.368499035614237,
+                "trend": 0.20297109639916044,
+                "dist_52w_high": -0.3659574468085106,
+                "news_today": 0.5412484109401703,
+                "baseline": -0.028222780694402778,
+                "surprise": 0.18982373054485768,
+                "news_volume": 0.43078291609245417,
+                "n_fresh": 1.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Skydance's 'Harry Potter' Series Reaches 46.8 Million Global Viewers",
+                    "url": "https://www.marketscreener.com/news/skydance-s-harry-potter-series-reportedly-hits-46-8-million-global-viewers-since-debut-ce7959dbd08ff427",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-28T18:02:17-05:00",
+                    "score": 0.5412,
+                    "price_move": false
+                }
+            ],
+            "order_id": "5c0c08e9-4ee8-4308-8325-1cc1b7dc6083",
+            "stop_order_id": "5d11dbf2-d2ed-4463-a7b5-de88b935f814"
+        }
+    ]
+}
