@@ -447,5 +447,28 @@
         "ending_balance_net": 99451.97,
         "strategy": "v2",
         "trades": []
+    },
+    {
+        "date": "2026-12-29",
+        "starting_balance": 99451.97,
+        "ending_balance": 99269.26,
+        "ending_balance_net": 99254.33,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "JPM",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": -2.04
+                }
+            },
+            {
+                "ticker": "SKYD",
+                "side": "long",
+                "pnl_usd": {
+                    "EOD": -180.67
+                }
+            }
+        ]
     }
 ]
