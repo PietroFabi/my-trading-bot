@@ -14344,5 +14344,172 @@
                 }
             }
         }
+    },
+    {
+        "date": "2026-12-30",
+        "starting_balance": 99269.26,
+        "ending_balance": 99269.26,
+        "portfolio_curve": {
+            "Open": 99269.26,
+            "1_min": 99269.26,
+            "10_min": 99269.26,
+            "30_min": 99269.26,
+            "1_hour": 99269.26,
+            "5_hour": 99269.26,
+            "EOD": 99269.26
+        },
+        "invested_usd": 0,
+        "sentiment_threshold": null,
+        "trades": [],
+        "rejected": [
+            {
+                "ticker": "AXP",
+                "gap_percent": 0.0,
+                "sentiment_score": 0.8723209779709578,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0018825492107089263
+            },
+            {
+                "ticker": "BE",
+                "gap_percent": 1.1704474605534587,
+                "sentiment_score": 0.7482772395014763,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0006928314003858846
+            },
+            {
+                "ticker": "COST",
+                "gap_percent": -0.2677819516856972,
+                "sentiment_score": -0.9171276036649942,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0006360133480420184
+            },
+            {
+                "ticker": "CRWD",
+                "gap_percent": 3.4545661840155173,
+                "sentiment_score": 0.9118693731725216,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0020814503671753074
+            },
+            {
+                "ticker": "IBM",
+                "gap_percent": 0.5237074268039876,
+                "sentiment_score": 0.8371369312517345,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0014628634194806655
+            },
+            {
+                "ticker": "META",
+                "gap_percent": -0.23820405223871077,
+                "sentiment_score": -0.9480858612805605,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0001251065956761173
+            },
+            {
+                "ticker": "NVDA",
+                "gap_percent": 0.5995289415459126,
+                "sentiment_score": -0.06295335292816162,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0006481152257189661
+            },
+            {
+                "ticker": "TXN",
+                "gap_percent": 1.0273620766412028,
+                "sentiment_score": 0.2097994489595294,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0020222323403433938
+            }
+        ],
+        "strategy": "v2",
+        "strategy_name": "A",
+        "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+        "score_thresholds": {
+            "long": 0.0030626992545541637,
+            "short": -0.0030626992545541637
+        },
+        "costs_bps": 5,
+        "portfolio_curve_net": {
+            "Open": 99269.26,
+            "1_min": 99269.26,
+            "10_min": 99269.26,
+            "30_min": 99269.26,
+            "1_hour": 99269.26,
+            "5_hour": 99269.26,
+            "EOD": 99269.26
+        },
+        "ending_balance_net": 99269.26,
+        "by_side": {
+            "long": {
+                "trades": 0,
+                "invested_usd": 0.0,
+                "pnl_usd": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "pnl_usd_net": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "return_pct": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                }
+            },
+            "short": {
+                "trades": 0,
+                "invested_usd": 0.0,
+                "pnl_usd": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "pnl_usd_net": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "return_pct": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                }
+            }
+        }
     }
 ]

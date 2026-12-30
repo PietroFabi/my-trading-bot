@@ -1,0 +1,9 @@
+session_date,symbol,gate,sector,sector_etf,beta,score,decision,gap_atr,news_today,surprise,target,traded
+2026-12-30,AXP,long,Financials,XLF,1.23706,-0.00188255,below threshold,0.0768782,0.872321,0.165139,-0.00427216,False
+2026-12-30,BE,long,Industrials,XLI,2.95571,0.000692831,below threshold,0.156178,0.748277,0.208823,0.0198557,False
+2026-12-30,COST,short,Consumer Staples,XLP,0.85262,-0.000636013,below threshold,-0.0744643,-0.917128,-0.476025,0.00797797,False
+2026-12-30,CRWD,long,Information Technology,XLK,0.772188,-0.00208145,below threshold,0.600159,0.911869,0.225777,0.0102959,False
+2026-12-30,IBM,long,Information Technology,XLK,0.282438,-0.00146286,below threshold,0.114192,0.837137,0.066672,0.00568297,False
+2026-12-30,META,short,Communication Services,XLC,1.62117,0.000125107,below threshold,-0.0560642,-0.948086,-0.252376,-0.00383978,False
+2026-12-30,NVDA,short,Information Technology,XLK,1.28415,-0.000648115,below threshold,-0.0573791,-0.0629534,0.00514853,-0.0140668,False
+2026-12-30,TXN,long,Information Technology,XLK,0.964111,-0.00202223,below threshold,0.0813803,0.209799,-0.00270636,-0.0123921,False
