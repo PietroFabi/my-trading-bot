@@ -1,0 +1,96 @@
+{
+    "session_date": "2026-12-30",
+    "market_open": "2026-12-30T09:30:00-05:00",
+    "market_close": "2026-12-30T16:00:00-05:00",
+    "planned_at": "2026-12-30T08:56:15.324686-05:00",
+    "scan_as_of": "2026-12-30T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99265.18,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.571,
+        "news": 0.123,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "AXP",
+            "gate": "long",
+            "score": -0.0018825492107089263,
+            "decision": "below threshold",
+            "gap_percent": 0.0,
+            "sentiment_score": 0.8723209779709578
+        },
+        {
+            "ticker": "BE",
+            "gate": "long",
+            "score": 0.0006928314003858846,
+            "decision": "below threshold",
+            "gap_percent": 1.1704474605534587,
+            "sentiment_score": 0.7482772395014763
+        },
+        {
+            "ticker": "COST",
+            "gate": "short",
+            "score": -0.0006360133480420184,
+            "decision": "below threshold",
+            "gap_percent": -0.2677819516856972,
+            "sentiment_score": -0.9171276036649942
+        },
+        {
+            "ticker": "CRWD",
+            "gate": "long",
+            "score": -0.0020814503671753074,
+            "decision": "below threshold",
+            "gap_percent": 3.4545661840155173,
+            "sentiment_score": 0.9118693731725216
+        },
+        {
+            "ticker": "IBM",
+            "gate": "long",
+            "score": -0.0014628634194806655,
+            "decision": "below threshold",
+            "gap_percent": 0.5237074268039876,
+            "sentiment_score": 0.8371369312517345
+        },
+        {
+            "ticker": "META",
+            "gate": "short",
+            "score": 0.0001251065956761173,
+            "decision": "below threshold",
+            "gap_percent": -0.23820405223871077,
+            "sentiment_score": -0.9480858612805605
+        },
+        {
+            "ticker": "NVDA",
+            "gate": "short",
+            "score": -0.0006481152257189661,
+            "decision": "below threshold",
+            "gap_percent": 0.5995289415459126,
+            "sentiment_score": -0.06295335292816162
+        },
+        {
+            "ticker": "TXN",
+            "gate": "long",
+            "score": -0.0020222323403433938,
+            "decision": "below threshold",
+            "gap_percent": 1.0273620766412028,
+            "sentiment_score": 0.2097994489595294
+        }
+    ],
+    "targets": []
+}
