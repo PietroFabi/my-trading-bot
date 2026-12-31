@@ -478,5 +478,28 @@
         "ending_balance_net": 99269.26,
         "strategy": "v2",
         "trades": []
+    },
+    {
+        "date": "2026-12-31",
+        "starting_balance": 99269.26,
+        "ending_balance": 99367.99,
+        "ending_balance_net": 99348.41,
+        "strategy": "v2",
+        "trades": [
+            {
+                "ticker": "JPM",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 64.39
+                }
+            },
+            {
+                "ticker": "AAPL",
+                "side": "short",
+                "pnl_usd": {
+                    "EOD": 34.34
+                }
+            }
+        ]
     }
 ]

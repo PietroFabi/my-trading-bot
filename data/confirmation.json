@@ -1,25 +1,25 @@
 {
-    "updated_after": "2026-12-30",
+    "updated_after": "2026-12-31",
     "first_session": "2026-11-23",
     "strategy_name": "A",
     "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
-    "sessions": 26,
-    "trades": 28,
+    "sessions": 27,
+    "trades": 30,
     "required": {
         "sessions": 60,
         "trades": 150,
         "ic_t": 2.0
     },
     "progress": {
-        "sessions": 0.433,
-        "trades": 0.187
+        "sessions": 0.45,
+        "trades": 0.2
     },
-    "ic": -0.0146,
-    "ic_t": -0.41,
-    "candidate_rows": 990,
-    "candidate_sessions": 26,
-    "mean_net_per_trade_pct": -0.0643,
-    "mean_net_t": -0.15,
+    "ic": -0.0254,
+    "ic_t": -0.71,
+    "candidate_rows": 1011,
+    "candidate_sessions": 27,
+    "mean_net_per_trade_pct": -0.033,
+    "mean_net_t": -0.08,
     "primary_passed": null,
     "secondary_passed": null,
     "status": "in progress"

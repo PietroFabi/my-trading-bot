@@ -14511,5 +14511,446 @@
                 }
             }
         }
+    },
+    {
+        "date": "2026-12-31",
+        "starting_balance": 99269.26,
+        "ending_balance": 99367.99,
+        "portfolio_curve": {
+            "Open": 99269.26,
+            "1_min": 99237.32,
+            "10_min": 99310.53,
+            "30_min": 99275.58,
+            "1_hour": 99276.38,
+            "5_hour": 99372.51,
+            "EOD": 99367.99
+        },
+        "invested_usd": 19630.69,
+        "sentiment_threshold": null,
+        "trades": [
+            {
+                "ticker": "JPM",
+                "sentiment_score": -0.610198480162529,
+                "gap_percent": -0.3341768866394257,
+                "headlines": [
+                    {
+                        "headline": "JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co.",
+                        "url": "https://de.marketscreener.com/boerse-nachrichten/southwest-airlines-co-jpmorgan-chase-gibt-eine-kauf-bewertung-ab-ce7959d9db88ff2d",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-31T08:01:53-05:00",
+                        "score": 0.2868,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350",
+                        "url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-jpmorgan-to-332-from-350-ce7959d9db89f225",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-31T06:31:43-05:00",
+                        "score": -0.808,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "JPMorgan Chase & Co. Discloses Change in Shareholding in Vistry Group",
+                        "url": "https://www.investegate.co.uk/announcement/rns/vistry-group--vty/holding-s-in-company/9949335",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-30T22:01:42-05:00",
+                        "score": -0.8735,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "JPMorgan Chase & Co. Discloses Change in Shareholding in Burberry Group",
+                        "url": "https://www.investegate.co.uk/announcement/rns/burberry-group--brby/holding-s-in-company/9948500",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-30T22:01:42-05:00",
+                        "score": -0.3496,
+                        "price_move": false
+                    }
+                ],
+                "qty": 32.0,
+                "allocation_usd": 9825.55,
+                "open_price": 307.05,
+                "exit_price": 305.04,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": -0.15,
+                    "10_min": 0.2,
+                    "30_min": 0.21,
+                    "1_hour": 0.23,
+                    "5_hour": 0.64,
+                    "EOD": 0.66
+                },
+                "pnl_usd": {
+                    "1_min": -14.93,
+                    "10_min": 19.57,
+                    "30_min": 20.43,
+                    "1_hour": 22.83,
+                    "5_hour": 62.99,
+                    "EOD": 64.39
+                },
+                "side": "short",
+                "score": -0.004160846694433991,
+                "features": {
+                    "gap_pct": -0.3341768866394257,
+                    "excess_gap_pct": -0.10157789451301916,
+                    "gap_atr": -0.0561161761793021,
+                    "rvol": 0.25976545180455796,
+                    "trend": -0.0486887767015306,
+                    "dist_52w_high": -0.16182810368349254,
+                    "news_today": -0.610198480162529,
+                    "baseline": -0.04245640728767875,
+                    "surprise": -0.37849471524990014,
+                    "news_volume": 0.1508228897345837,
+                    "n_fresh": 4.0
+                },
+                "stop_price": 311.36,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": -0.25,
+                    "10_min": 0.1,
+                    "30_min": 0.11,
+                    "1_hour": 0.13,
+                    "5_hour": 0.54,
+                    "EOD": 0.56
+                },
+                "pnl_usd_net": {
+                    "1_min": -24.76,
+                    "10_min": 9.75,
+                    "30_min": 10.61,
+                    "1_hour": 13.02,
+                    "5_hour": 53.2,
+                    "EOD": 54.6
+                },
+                "performance_pct_net_close": 0.56,
+                "bars_incomplete": false
+            },
+            {
+                "ticker": "AAPL",
+                "sentiment_score": -0.3234672719194771,
+                "gap_percent": -0.2558974057297547,
+                "headlines": [
+                    {
+                        "headline": "Apple to Offer Free Repairs for iOS 18 Green Screen Issues",
+                        "url": "https://htsyndication.com/hindustan-delhi/article/iphone-%E0%A4%AF%E0%A5%82%E0%A4%9C%E0%A4%B0%E0%A5%8D%E0%A4%B8-%E0%A4%95%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%8F-%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A5%80-%E0%A4%96%E0%A4%AC%E0%A4%B0--ios-18-%E0%A4%85%E0%A4%AA%E0%A4%A1%E0%A5%87%E0%A4%9F-%E0%A4%95%E0%A5%87-%E0%A4%AC%E0%A4%BE%E0%A4%A6-%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8-%E0%A4%B9%E0%A5%81%E0%A4%88-%E0%A4%A4%E0%A5%8B-apple-%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%97%E0%A5%80-%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A5%8D%E0%A4%A4-%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0-/107566669",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-31T07:31:17-05:00",
+                        "score": -0.3442,
+                        "price_move": false
+                    },
+                    {
+                        "headline": "Apple General Counsel Jennifer Newstead Sells Shares Worth $853,715",
+                        "url": "https://www.marketscreener.com/news/apple-insider-sold-shares-worth-853-715-according-to-a-recent-sec-filing-ce7959d9d88ffe23",
+                        "source": "fiscal.ai",
+                        "created_at": "2026-12-31T06:31:50-05:00",
+                        "score": -0.0043,
+                        "price_move": false
+                    }
+                ],
+                "qty": 29.0,
+                "allocation_usd": 9805.14,
+                "open_price": 338.11,
+                "exit_price": 336.92,
+                "exit_status": "filled",
+                "performance_pct": {
+                    "1_min": -0.17,
+                    "10_min": 0.22,
+                    "30_min": -0.14,
+                    "1_hour": -0.16,
+                    "5_hour": 0.41,
+                    "EOD": 0.35
+                },
+                "pnl_usd": {
+                    "1_min": -17.01,
+                    "10_min": 21.7,
+                    "30_min": -14.11,
+                    "1_hour": -15.71,
+                    "5_hour": 40.26,
+                    "EOD": 34.34
+                },
+                "side": "short",
+                "score": -0.0032781078868090274,
+                "features": {
+                    "gap_pct": -0.2558974057297547,
+                    "excess_gap_pct": -0.16093089649550812,
+                    "gap_atr": -0.08759454029209982,
+                    "rvol": 0.3032739387025595,
+                    "trend": -0.018958622451385243,
+                    "dist_52w_high": -0.06019455145082164,
+                    "news_today": -0.3234672719194771,
+                    "baseline": 0.2866900804753333,
+                    "surprise": -0.3050786761974052,
+                    "news_volume": -0.16833531481921463,
+                    "n_fresh": 2.0
+                },
+                "stop_price": 343.78,
+                "exit_reason": "close",
+                "performance_pct_net": {
+                    "1_min": -0.27,
+                    "10_min": 0.12,
+                    "30_min": -0.24,
+                    "1_hour": -0.26,
+                    "5_hour": 0.31,
+                    "EOD": 0.25
+                },
+                "pnl_usd_net": {
+                    "1_min": -26.82,
+                    "10_min": 11.91,
+                    "30_min": -23.93,
+                    "1_hour": -25.52,
+                    "5_hour": 30.47,
+                    "EOD": 24.55
+                },
+                "performance_pct_net_close": 0.25,
+                "bars_incomplete": false
+            }
+        ],
+        "rejected": [
+            {
+                "ticker": "BIIB",
+                "gap_percent": -0.561797752808979,
+                "sentiment_score": -0.03797765076160431,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0012565118736822612
+            },
+            {
+                "ticker": "COP",
+                "gap_percent": 2.2349158176169004,
+                "sentiment_score": 0.02644091285765171,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0010209685449909481
+            },
+            {
+                "ticker": "CRWD",
+                "gap_percent": 0.6982726938625339,
+                "sentiment_score": 0.0005509015172719955,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0007395847041821455
+            },
+            {
+                "ticker": "DAL",
+                "gap_percent": -2.154611104534143,
+                "sentiment_score": -0.16843800247256563,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.00026136516030604757
+            },
+            {
+                "ticker": "FCX",
+                "gap_percent": 10.253847691385154,
+                "sentiment_score": 0.15425732731819153,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.007026936380071167
+            },
+            {
+                "ticker": "GS",
+                "gap_percent": -0.7743831079903396,
+                "sentiment_score": -0.7806859235754348,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.002838783419259244
+            },
+            {
+                "ticker": "LLY",
+                "gap_percent": -0.11200298674631792,
+                "sentiment_score": 0.3453501285985112,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0028296856222261167
+            },
+            {
+                "ticker": "LMT",
+                "gap_percent": 0.029953808074933974,
+                "sentiment_score": 0.8909681830555201,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.001400745155979708
+            },
+            {
+                "ticker": "META",
+                "gap_percent": -0.7331357506487723,
+                "sentiment_score": 0.794662304787626,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0011481450226236522
+            },
+            {
+                "ticker": "MU",
+                "gap_percent": -2.078141559966773,
+                "sentiment_score": -0.41017165780067444,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.00036683768284693867
+            },
+            {
+                "ticker": "MSFT",
+                "gap_percent": -0.46519678906030704,
+                "sentiment_score": -0.24112915247678757,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0017127332702896111
+            },
+            {
+                "ticker": "NFLX",
+                "gap_percent": -0.3161528580603701,
+                "sentiment_score": 0.7884167977103893,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0013247265932060247
+            },
+            {
+                "ticker": "PLTR",
+                "gap_percent": 0.054104828104462044,
+                "sentiment_score": 0.9365432290360332,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.00012646401644989512
+            },
+            {
+                "ticker": "PANW",
+                "gap_percent": 0.30214946836992773,
+                "sentiment_score": 0.8952836468815802,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": 0.0013416258826538076
+            },
+            {
+                "ticker": "RDDT",
+                "gap_percent": -1.2919416302630382,
+                "sentiment_score": -0.44442999362945557,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0021761026653393683
+            },
+            {
+                "ticker": "RTX",
+                "gap_percent": 0.15766841853797064,
+                "sentiment_score": 0.6576130511239171,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.0016779247843166918
+            },
+            {
+                "ticker": "TSLA",
+                "gap_percent": -0.5522010631160756,
+                "sentiment_score": 0.02692391013070719,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "long",
+                "score": -0.002767216572583093
+            },
+            {
+                "ticker": "USB",
+                "gap_percent": -1.3305455236647057,
+                "sentiment_score": -0.8083459436893463,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": 0.0019788009026800663
+            },
+            {
+                "ticker": "UNH",
+                "gap_percent": -0.2603719599427845,
+                "sentiment_score": -0.7731731571257113,
+                "headlines": [],
+                "reason": "below threshold",
+                "side": "short",
+                "score": -0.0018747101700994514
+            }
+        ],
+        "strategy": "v2",
+        "strategy_name": "A",
+        "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+        "score_thresholds": {
+            "long": 0.0030626992545541637,
+            "short": -0.0030626992545541637
+        },
+        "costs_bps": 5,
+        "portfolio_curve_net": {
+            "Open": 99269.26,
+            "1_min": 99217.68,
+            "10_min": 99290.92,
+            "30_min": 99255.95,
+            "1_hour": 99256.75,
+            "5_hour": 99352.93,
+            "EOD": 99348.41
+        },
+        "ending_balance_net": 99348.41,
+        "by_side": {
+            "long": {
+                "trades": 0,
+                "invested_usd": 0.0,
+                "pnl_usd": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "pnl_usd_net": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                },
+                "return_pct": {
+                    "1_min": 0.0,
+                    "10_min": 0.0,
+                    "30_min": 0.0,
+                    "1_hour": 0.0,
+                    "5_hour": 0.0,
+                    "EOD": 0.0
+                }
+            },
+            "short": {
+                "trades": 2,
+                "invested_usd": 19630.69,
+                "pnl_usd": {
+                    "1_min": -31.94,
+                    "10_min": 41.27,
+                    "30_min": 6.32,
+                    "1_hour": 7.12,
+                    "5_hour": 103.25,
+                    "EOD": 98.73
+                },
+                "pnl_usd_net": {
+                    "1_min": -51.58,
+                    "10_min": 21.66,
+                    "30_min": -13.31,
+                    "1_hour": -12.51,
+                    "5_hour": 83.67,
+                    "EOD": 79.15
+                },
+                "return_pct": {
+                    "1_min": -0.16,
+                    "10_min": 0.21,
+                    "30_min": 0.03,
+                    "1_hour": 0.04,
+                    "5_hour": 0.53,
+                    "EOD": 0.5
+                }
+            }
+        }
     }
 ]
