@@ -1,0 +1,321 @@
+{
+    "session_date": "2026-12-31",
+    "market_open": "2026-12-31T09:30:00-05:00",
+    "market_close": "2026-12-31T16:00:00-05:00",
+    "planned_at": "2026-12-31T08:55:52.874524-05:00",
+    "scan_as_of": "2026-12-31T08:55:00-05:00",
+    "strategy": "v2",
+    "strategy_name": "A",
+    "model_sha256": "da5aaaabc664b635f69bb805ab8e44d435f07e0a40982b9c153f6f9340e64744",
+    "entry": "open",
+    "stop_k": 0.75,
+    "score_threshold": 0.0030626992545541637,
+    "dry_run": false,
+    "equity": 99265.18,
+    "coverage": {
+        "daily": 1.0,
+        "premarket": 0.529,
+        "news": 0.141,
+        "members": 503
+    },
+    "sizing": {
+        "risk_per_atr": 0.0025,
+        "min_stock": 0.05,
+        "max_stock": 0.1,
+        "max_day": 0.3,
+        "since": "2026-11-30"
+    },
+    "scanned": 503,
+    "candidates": [
+        {
+            "ticker": "AAPL",
+            "gate": "short",
+            "score": -0.0032781078868090274,
+            "decision": "selected",
+            "gap_percent": -0.2558974057297547,
+            "sentiment_score": -0.3234672719194771
+        },
+        {
+            "ticker": "BIIB",
+            "gate": "short",
+            "score": 0.0012565118736822612,
+            "decision": "below threshold",
+            "gap_percent": -0.561797752808979,
+            "sentiment_score": -0.03797765076160431
+        },
+        {
+            "ticker": "COP",
+            "gate": "long",
+            "score": -0.0010209685449909481,
+            "decision": "below threshold",
+            "gap_percent": 2.2349158176169004,
+            "sentiment_score": 0.02644091285765171
+        },
+        {
+            "ticker": "CRWD",
+            "gate": "long",
+            "score": -0.0007395847041821455,
+            "decision": "below threshold",
+            "gap_percent": 0.6982726938625339,
+            "sentiment_score": 0.0005509015172719955
+        },
+        {
+            "ticker": "DAL",
+            "gate": "short",
+            "score": 0.00026136516030604757,
+            "decision": "below threshold",
+            "gap_percent": -2.154611104534143,
+            "sentiment_score": -0.16843800247256563
+        },
+        {
+            "ticker": "FCX",
+            "gate": "long",
+            "score": -0.007026936380071167,
+            "decision": "below threshold",
+            "gap_percent": 10.253847691385154,
+            "sentiment_score": 0.15425732731819153
+        },
+        {
+            "ticker": "GS",
+            "gate": "short",
+            "score": -0.002838783419259244,
+            "decision": "below threshold",
+            "gap_percent": -0.7743831079903396,
+            "sentiment_score": -0.7806859235754348
+        },
+        {
+            "ticker": "JPM",
+            "gate": "short",
+            "score": -0.004160846694433991,
+            "decision": "selected",
+            "gap_percent": -0.3341768866394257,
+            "sentiment_score": -0.610198480162529
+        },
+        {
+            "ticker": "LLY",
+            "gate": "long",
+            "score": -0.0028296856222261167,
+            "decision": "below threshold",
+            "gap_percent": -0.11200298674631792,
+            "sentiment_score": 0.3453501285985112
+        },
+        {
+            "ticker": "LMT",
+            "gate": "long",
+            "score": -0.001400745155979708,
+            "decision": "below threshold",
+            "gap_percent": 0.029953808074933974,
+            "sentiment_score": 0.8909681830555201
+        },
+        {
+            "ticker": "META",
+            "gate": "long",
+            "score": 0.0011481450226236522,
+            "decision": "below threshold",
+            "gap_percent": -0.7331357506487723,
+            "sentiment_score": 0.794662304787626
+        },
+        {
+            "ticker": "MU",
+            "gate": "short",
+            "score": 0.00036683768284693867,
+            "decision": "below threshold",
+            "gap_percent": -2.078141559966773,
+            "sentiment_score": -0.41017165780067444
+        },
+        {
+            "ticker": "MSFT",
+            "gate": "short",
+            "score": -0.0017127332702896111,
+            "decision": "below threshold",
+            "gap_percent": -0.46519678906030704,
+            "sentiment_score": -0.24112915247678757
+        },
+        {
+            "ticker": "NFLX",
+            "gate": "long",
+            "score": 0.0013247265932060247,
+            "decision": "below threshold",
+            "gap_percent": -0.3161528580603701,
+            "sentiment_score": 0.7884167977103893
+        },
+        {
+            "ticker": "PLTR",
+            "gate": "long",
+            "score": 0.00012646401644989512,
+            "decision": "below threshold",
+            "gap_percent": 0.054104828104462044,
+            "sentiment_score": 0.9365432290360332
+        },
+        {
+            "ticker": "PANW",
+            "gate": "long",
+            "score": 0.0013416258826538076,
+            "decision": "below threshold",
+            "gap_percent": 0.30214946836992773,
+            "sentiment_score": 0.8952836468815802
+        },
+        {
+            "ticker": "RDDT",
+            "gate": "short",
+            "score": 0.0021761026653393683,
+            "decision": "below threshold",
+            "gap_percent": -1.2919416302630382,
+            "sentiment_score": -0.44442999362945557
+        },
+        {
+            "ticker": "RTX",
+            "gate": "long",
+            "score": -0.0016779247843166918,
+            "decision": "below threshold",
+            "gap_percent": 0.15766841853797064,
+            "sentiment_score": 0.6576130511239171
+        },
+        {
+            "ticker": "TSLA",
+            "gate": "long",
+            "score": -0.002767216572583093,
+            "decision": "below threshold",
+            "gap_percent": -0.5522010631160756,
+            "sentiment_score": 0.02692391013070719
+        },
+        {
+            "ticker": "USB",
+            "gate": "short",
+            "score": 0.0019788009026800663,
+            "decision": "below threshold",
+            "gap_percent": -1.3305455236647057,
+            "sentiment_score": -0.8083459436893463
+        },
+        {
+            "ticker": "UNH",
+            "gate": "short",
+            "score": -0.0018747101700994514,
+            "decision": "below threshold",
+            "gap_percent": -0.2603719599427845,
+            "sentiment_score": -0.7731731571257113
+        }
+    ],
+    "targets": [
+        {
+            "ticker": "JPM",
+            "side": "short",
+            "sector": "Financials",
+            "score": -0.004160846694433991,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 307.19,
+            "prev_close": 308.22,
+            "atr_pct": 1.8101357118214545,
+            "qty": 32,
+            "stop_price": 311.36,
+            "features": {
+                "gap_pct": -0.3341768866394257,
+                "excess_gap_pct": -0.10157789451301916,
+                "gap_atr": -0.0561161761793021,
+                "rvol": 0.25976545180455796,
+                "trend": -0.0486887767015306,
+                "dist_52w_high": -0.16182810368349254,
+                "news_today": -0.610198480162529,
+                "baseline": -0.04245640728767875,
+                "surprise": -0.37849471524990014,
+                "news_volume": 0.1508228897345837,
+                "n_fresh": 4.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co.",
+                    "url": "https://de.marketscreener.com/boerse-nachrichten/southwest-airlines-co-jpmorgan-chase-gibt-eine-kauf-bewertung-ab-ce7959d9db88ff2d",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-31T08:01:53-05:00",
+                    "score": 0.2868,
+                    "price_move": false
+                },
+                {
+                    "headline": "Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350",
+                    "url": "https://www.marketscreener.com/news/citigroup-adjusts-price-target-on-jpmorgan-to-332-from-350-ce7959d9db89f225",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-31T06:31:43-05:00",
+                    "score": -0.808,
+                    "price_move": false
+                },
+                {
+                    "headline": "JPMorgan Chase & Co. Discloses Change in Shareholding in Vistry Group",
+                    "url": "https://www.investegate.co.uk/announcement/rns/vistry-group--vty/holding-s-in-company/9949335",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-30T22:01:42-05:00",
+                    "score": -0.8735,
+                    "price_move": false
+                },
+                {
+                    "headline": "JPMorgan Chase & Co. Discloses Change in Shareholding in Burberry Group",
+                    "url": "https://www.investegate.co.uk/announcement/rns/burberry-group--brby/holding-s-in-company/9948500",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-30T22:01:42-05:00",
+                    "score": -0.3496,
+                    "price_move": false
+                }
+            ],
+            "order_id": "17dae41f-1378-41b5-a6fe-01eaab6c0c72",
+            "stop_order_id": "530b55e4-868f-4162-b57e-428baf7ed6b2"
+        },
+        {
+            "ticker": "AAPL",
+            "side": "short",
+            "sector": "Information Technology",
+            "score": -0.0032781078868090274,
+            "threshold": 0.0030626992545541637,
+            "ref_price": 339.11,
+            "prev_close": 339.98,
+            "atr_pct": 1.837225196443237,
+            "qty": 29,
+            "stop_price": 343.78,
+            "features": {
+                "gap_pct": -0.2558974057297547,
+                "excess_gap_pct": -0.16093089649550812,
+                "gap_atr": -0.08759454029209982,
+                "rvol": 0.3032739387025595,
+                "trend": -0.018958622451385243,
+                "dist_52w_high": -0.06019455145082164,
+                "news_today": -0.3234672719194771,
+                "baseline": 0.2866900804753333,
+                "surprise": -0.3050786761974052,
+                "news_volume": -0.16833531481921463,
+                "n_fresh": 2.0
+            },
+            "sizing": {
+                "risk_per_atr": 0.0025,
+                "min_stock": 0.05,
+                "max_stock": 0.1,
+                "max_day": 0.3,
+                "since": "2026-11-30"
+            },
+            "headlines": [
+                {
+                    "headline": "Apple to Offer Free Repairs for iOS 18 Green Screen Issues",
+                    "url": "https://htsyndication.com/hindustan-delhi/article/iphone-%E0%A4%AF%E0%A5%82%E0%A4%9C%E0%A4%B0%E0%A5%8D%E0%A4%B8-%E0%A4%95%E0%A5%87-%E0%A4%B2%E0%A4%BF%E0%A4%8F-%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A5%80-%E0%A4%96%E0%A4%AC%E0%A4%B0--ios-18-%E0%A4%85%E0%A4%AA%E0%A4%A1%E0%A5%87%E0%A4%9F-%E0%A4%95%E0%A5%87-%E0%A4%AC%E0%A4%BE%E0%A4%A6-%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8-%E0%A4%B9%E0%A5%81%E0%A4%88-%E0%A4%A4%E0%A5%8B-apple-%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%97%E0%A5%80-%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A5%8D%E0%A4%A4-%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%87%E0%A4%AF%E0%A4%B0-/107566669",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-31T07:31:17-05:00",
+                    "score": -0.3442,
+                    "price_move": false
+                },
+                {
+                    "headline": "Apple General Counsel Jennifer Newstead Sells Shares Worth $853,715",
+                    "url": "https://www.marketscreener.com/news/apple-insider-sold-shares-worth-853-715-according-to-a-recent-sec-filing-ce7959d9d88ffe23",
+                    "source": "fiscal.ai",
+                    "created_at": "2026-12-31T06:31:50-05:00",
+                    "score": -0.0043,
+                    "price_move": false
+                }
+            ],
+            "order_id": "d5b9570b-5bf5-43fe-9cb6-cfaafa052d7b",
+            "stop_order_id": "3268be79-f776-43bf-ae2c-d90b89b5d841"
+        }
+    ]
+}
